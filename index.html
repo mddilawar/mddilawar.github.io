@@ -52,6 +52,8 @@
     @media(hover:none){.card{transform:none!important}.card:after{display:none}.skill-card{cursor:pointer}.skill-card:hover .skill-popups:not(.is-open){opacity:0;transform:translateY(12px) scale(.97)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-reveal{opacity:1;transform:none}}
   </style>
+  <link rel="stylesheet" href="assets/motion.css">
+  <script src="assets/motion.js" defer></script>
 </head>
 <body>
   <canvas id="ambient" aria-hidden="true"></canvas>
@@ -155,7 +157,6 @@
     // Touch users can tap a skill card to toggle its floating badges.
     document.querySelectorAll('.skill-card').forEach(card => {
       const toggle = () => {
-        if (!touchDevice) return;
         const open = card.classList.toggle('is-open');
         card.setAttribute('aria-expanded', String(open));
       };
@@ -163,7 +164,7 @@
         if (touchDevice) { event.preventDefault(); toggle(); }
       });
       card.addEventListener('keydown', event => {
-        if ((event.key === 'Enter' || event.key === ' ') && touchDevice) { event.preventDefault(); toggle(); }
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
         if (event.key === 'Escape') { card.classList.remove('is-open'); card.setAttribute('aria-expanded', 'false'); }
       });
     });
@@ -172,84 +173,7 @@
       document.querySelectorAll('.skill-card.is-open').forEach(card => { card.classList.remove('is-open'); card.setAttribute('aria-expanded', 'false'); });
     });
 
-    // Pointer-driven card lighting and restrained perspective tilt (mouse/pen only).
-    if (!reduceMotion && finePointer) {
-      document.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('pointermove', event => {
-          const box = card.getBoundingClientRect();
-          const x = (event.clientX - box.left) / box.width;
-          const y = (event.clientY - box.top) / box.height;
-          card.style.setProperty('--glow-x', `${x * 100}%`);
-          card.style.setProperty('--glow-y', `${y * 100}%`);
-          if (!card.classList.contains('project')) {
-            card.style.setProperty('--ry', `${(x - .5) * 3}deg`);
-            card.style.setProperty('--rx', `${(.5 - y) * 3}deg`);
-          }
-        });
-        card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
-      });
-    }
-
-    // Cursor aura and subtle ambient parallax; pointer events are coalesced to animation frames.
-    if (!reduceMotion && finePointer) {
-      let pointerFrame = 0;
-      window.addEventListener('pointermove', event => {
-        if (pointerFrame) return;
-        pointerFrame = requestAnimationFrame(() => {
-          document.documentElement.style.setProperty('--cursor-x', `${event.clientX}px`);
-          document.documentElement.style.setProperty('--cursor-y', `${event.clientY}px`);
-          document.documentElement.style.setProperty('--aura-opacity', '1');
-          pointerFrame = 0;
-        });
-      }, { passive: true });
-      window.addEventListener('pointerleave', () => document.documentElement.style.setProperty('--aura-opacity', '0'));
-    }
-
-    // Lightweight interactive particle network. It pauses when hidden and is capped on touch devices.
-    const canvas = document.getElementById('ambient');
-    const ctx = canvas && canvas.getContext('2d', { alpha: true });
-    let width = 0, height = 0, frame = 0, points = [], dpr = 1;
-    let pointer = { x: -1000, y: -1000, active: false };
-    const colors = ['76,229,239', '168,137,255', '255,112,189', '255,215,106'];
-    function resizeCanvas() {
-      if (!ctx) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      width = window.innerWidth; height = window.innerHeight;
-      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(touchDevice ? 24 : 38, Math.max(14, Math.floor(width / 34)));
-      points = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.5 + .5, c: Math.floor(Math.random() * colors.length) }));
-    }
-    function drawAmbient() {
-      if (!ctx || document.hidden) { frame = 0; return; }
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        if (pointer.active) {
-          const dx = p.x - pointer.x, dy = p.y - pointer.y, distance = Math.hypot(dx, dy);
-          if (distance < 150 && distance > 1) { const force = (1 - distance / 150) * .012; p.vx += dx / distance * force; p.vy += dy / distance * force; }
-        }
-        p.vx *= .995; p.vy *= .995; p.x += p.vx; p.y += p.vy;
-        if (p.x < -8 || p.x > width + 8) p.vx *= -1;
-        if (p.y < -8 || p.y > height + 8) p.vy *= -1;
-        const color = colors[p.c];
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${color},.58)`; ctx.fill();
-        for (let j = i + 1; j < points.length; j++) {
-          const q = points[j], dx = p.x - q.x, dy = p.y - q.y, distance = Math.hypot(dx, dy);
-          if (distance < 125) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.strokeStyle = `rgba(${color},${(1 - distance / 125) * .11})`; ctx.lineWidth = .7; ctx.stroke(); }
-        }
-      }
-      frame = requestAnimationFrame(drawAmbient);
-    }
-    function startAmbient() { if (!reduceMotion && ctx && !frame) { resizeCanvas(); frame = requestAnimationFrame(drawAmbient); } }
-    function stopAmbient() { if (frame) { cancelAnimationFrame(frame); frame = 0; } }
-    if (!reduceMotion && ctx) {
-      startAmbient();
-      window.addEventListener('resize', resizeCanvas, { passive: true });
-      window.addEventListener('pointermove', event => { pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true; }, { passive: true });
-      window.addEventListener('pointerout', event => { if (!event.relatedTarget) pointer.active = false; }, { passive: true });
-      document.addEventListener('visibilitychange', () => document.hidden ? stopAmbient() : startAmbient());
-    }
+    // Pointer, orbital, and canvas effects live in assets/motion.js (one shared animation loop).
   </script>
 </body>
 </html>

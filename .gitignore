@@ -1,0 +1,2 @@
+# Local browser tooling and QA artifacts (not part of the static site).
+.cache/
