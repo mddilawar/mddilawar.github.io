@@ -50,13 +50,13 @@
   }
 
   // Add small category markers, not invented project claims or replacement text.
-  const cards = [...document.querySelectorAll('.card, .contact-panel')];
+  const cards = [...document.querySelectorAll('.card, .contact-panel, .contact-entry')];
   cards.forEach((card, index) => {
     card.classList.add('motion-card');
     card.style.setProperty('--reveal-delay', `${index % 4 * 55}ms`);
     card.style.setProperty('--detail-delay', `${index % 4 * .035}s`);
     make('span', 'card-beam', card);
-    if (!card.querySelector('.motion-detail')) {
+    if (!card.matches('.contact-entry') && !card.querySelector('.motion-detail')) {
       const label = card.closest('section')?.querySelector('.section-head > .tag')?.textContent || 'Portfolio';
       const detail = make('span', 'motion-detail', null);
       detail.textContent = `${String(index + 1).padStart(2, '0')} / ${label}`;
@@ -121,29 +121,34 @@
     toast.classList.add('is-shown');
     toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 3000);
   }
+  async function copyContact(value, label, trigger) {
+    let copied = false;
+    try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(value); copied = true; } } catch (_) { /* Browser permission denied: use selection fallback. */ }
+    if (!copied) {
+      const input = document.createElement('textarea');
+      input.value = value;
+      input.setAttribute('readonly', '');
+      input.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.append(input);
+      input.select();
+      try { copied = document.execCommand('copy'); } catch (_) { /* Report honestly below. */ }
+      input.remove();
+      trigger.focus({ preventScroll: true });
+    }
+    notify(copied ? `${label} copied to clipboard` : `Please copy: ${value}`);
+  }
   const mail = document.querySelector('.contact a[href^="mailto:"]');
   if (mail) {
     const copy = make('button', 'button copy-email', mail.parentElement, false);
     copy.type = 'button';
     copy.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 7V3H3v9h4"/></svg> Copy email';
-    copy.addEventListener('click', async () => {
-      const email = mail.getAttribute('href').slice(7).split('?')[0];
-      let copied = false;
-      try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(email); copied = true; } } catch (_) { /* Browser permission denied: use selection fallback. */ }
-      if (!copied) {
-        const input = document.createElement('textarea');
-        input.value = email;
-        input.setAttribute('readonly', '');
-        input.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
-        document.body.append(input);
-        input.select();
-        try { copied = document.execCommand('copy'); } catch (_) { /* Report honestly below. */ }
-        input.remove();
-        copy.focus({ preventScroll: true });
-      }
-      notify(copied ? 'Email copied to clipboard' : `Please copy: ${email}`);
-    });
+    copy.addEventListener('click', () => copyContact(mail.getAttribute('href').slice(7).split('?')[0], 'Email', copy));
   }
+  document.querySelectorAll('[data-copy-value]').forEach(button => {
+    button.addEventListener('click', () => copyContact(button.dataset.copyValue, button.dataset.copyLabel, button));
+    // Action links remain useful without JS; copy controls appear only when ready.
+    button.hidden = false;
+  });
 
   let activeCard = null, cardRect = null, magnet = null, magnetRect = null;
   let cardDirty = false, magnetDirty = false;

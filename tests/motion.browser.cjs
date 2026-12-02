@@ -20,7 +20,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     await setup(page);
     await page.goto(url, { waitUntil: 'load' });
     assert.equal(await page.locator('.orbit-track').count(), 4);
-    assert.equal(await page.locator('.motion-card').count(), 20);
+    assert.equal(await page.locator('.motion-card').count(), 23);
     assert.equal(await page.locator('.portrait img').getAttribute('src'), 'staff_1_1fa0420a.png');
     const photoBefore = await page.locator('.portrait img').boundingBox();
     await page.locator('.portrait').hover();
@@ -47,6 +47,31 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.waitForFunction(() => document.querySelector('.motion-toast').classList.contains('is-shown'));
     assert.match(await page.locator('.motion-toast').textContent(), /copied|Please copy:/);
     assert.equal(await page.locator('.contact a[href^="mailto:"]').getAttribute('href'), 'mailto:mdhdilawardeo@gmail.com');
+    const contactValues = ['+923040010809', '+44 7927 458449', 'https://www.linkedin.com/in/muhammad-dilawar-vhr'];
+    // Stub only the clipboard API so exact values are checked without OS permissions.
+    await page.evaluate(() => {
+      window.copiedContacts = [];
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async value => window.copiedContacts.push(value) } });
+    });
+    for (const value of contactValues) {
+      const copy = page.locator(`[data-copy-value="${value}"]`);
+      assert.equal(await copy.isVisible(), true);
+      await copy.click();
+      await page.waitForFunction(expected => window.copiedContacts.includes(expected), value);
+    }
+    assert.deepEqual(await page.evaluate(() => window.copiedContacts), contactValues);
+    assert.equal(await page.locator('.contact-directory a[href^="tel:"]').count(), 2);
+    const linkedin = page.locator('.contact-directory a[href^="https:"]');
+    assert.equal(await linkedin.getAttribute('href'), contactValues[2]);
+    assert.equal(await linkedin.getAttribute('target'), '_blank');
+    assert.match(await linkedin.getAttribute('rel'), /noopener/);
+    // Failure feedback must not claim success when both clipboard mechanisms fail.
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async () => { throw new Error('denied'); };
+      document.execCommand = () => false;
+    });
+    await page.locator('.contact-copy').first().click();
+    await page.waitForFunction(() => document.querySelector('.motion-toast').textContent === 'Please copy: +923040010809');
     await page.locator('.back-to-top').click();
     await page.waitForFunction(() => scrollY < 5);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'home');
@@ -76,6 +101,8 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await setup(staticPage); await staticPage.goto(url);
     assert.equal(await staticPage.locator('.card').count(), 19);
+    assert.equal(await staticPage.locator('.contact-directory a').count(), 3);
+    assert.equal(await staticPage.locator('.contact-copy:visible').count(), 0);
     assert.equal(await staticPage.locator('section.content').count(), 5);
     assert.equal(await staticPage.locator('.section-head').first().isVisible(), true);
     assert.equal(await staticPage.locator('.contact a[href^="mailto:"]').isVisible(), true);
