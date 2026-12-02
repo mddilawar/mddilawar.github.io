@@ -4,9 +4,9 @@ The production entry point is still `index.html`. There is no build step, runtim
 
 ## Preservation
 
-- All original body markup before the inline controller is **byte-for-byte unchanged**: sections, copy, headings, image, grids, classes, IDs, navigation, project URLs, and mail links.
+- All pre-existing body markup before the inline controller is **byte-for-byte unchanged** after excluding the explicitly marked, user-requested contact addition: sections, copy, headings, image, grids, classes, IDs, navigation, project URLs, and mail links.
 - `staff_1_1fa0420a.png`, the legacy `Porftlio Dilawar.html`, verification file, and sitemap are unchanged.
-- `assets/motion.css` is an additive stylesheet. `assets/motion.js` progressively inserts only decorations and the new copy/back-to-top controls.
+- `assets/motion.css` is an additive stylesheet. `assets/contact.css` styles only the added phone/LinkedIn entries. `assets/motion.js` progressively inserts only decorations and the new copy/back-to-top controls.
 - The old pointer/canvas handlers were consolidated into the new controller to avoid competing listeners and animation loops. Existing navigation/reveal/skill-popup behavior remains in the inline script. Skill toggles now also work with Enter/Space on desktop.
 - The original responsive grids remain. The portrait reserves room for its outer rings at intermediate widths; circular clipping contains the rotating elements' otherwise oversized rectangular overflow bounds.
 
@@ -46,7 +46,7 @@ BROWSER_EXECUTABLE_PATH=/path/to/chromium node tests/motion.browser.cjs
 # BROWSER_ARGS may supply space-separated extra flags if the test environment needs them.
 ```
 
-Browser checks cover photo stability on hover, ring acceleration (including after changing motion preferences), project tilt, preserved destinations, keyboard/touch popups, email feedback, back-to-top/focus, no horizontal overflow across twelve widths (320–1920px), reduced motion, no-JavaScript content, and browser runtime errors. Font CDNs are deliberately blocked in these checks to verify independence from them. Local browser binaries/screenshots/tooling stay in ignored `.cache/`.
+Browser checks also verify the exact values passed to the clipboard for both phone numbers and LinkedIn, safe external-link attributes, failure feedback, and useful action links with copy controls hidden when JavaScript is disabled. Browser checks cover photo stability on hover, ring acceleration (including after changing motion preferences), project tilt, preserved destinations, keyboard/touch popups, email feedback, back-to-top/focus, no horizontal overflow across twelve widths (320–1920px), reduced motion, no-JavaScript content, and browser runtime errors. Font CDNs are deliberately blocked in these checks to verify independence from them. Local browser binaries/screenshots/tooling stay in ignored `.cache/`.
 
 The checks validate behavior in Chromium; physical iOS/Android devices and device-specific frame rates still warrant a manual check before release. No fixed 60fps guarantee is possible across all hardware.
 
@@ -59,3 +59,7 @@ The checks validate behavior in Chromium; physical iOS/Android devices and devic
 - Aurora opacity and blur: `.aurora-blob` and its mobile overrides.
 
 To disable the enhancement layer, remove its stylesheet/script references from the head. Original content remains intact (the superseded original animation handlers are available in Git history).
+
+## Added contact information
+
+The existing contact section now additionally contains `+923040010809`, `+44 7927 458449`, and `https://www.linkedin.com/in/muhammad-dilawar-vhr`. Phone links use normalized `tel:` destinations; copy buttons retain the supplied display formatting. LinkedIn opens in a new tab with `noopener noreferrer`. Copy controls reuse the existing clipboard fallback and live-region toast, and the new entries reuse the existing tilt/light-sweep controller. Existing email/GitHub actions and all other portfolio information remain unchanged.
