@@ -1,0 +1,123 @@
+/* npm install --prefix .cache/browser --no-save playwright-core; see CHATBOT.md. */
+const assert = require('node:assert/strict');
+const { chromium } = require(require.resolve('playwright-core', { paths: [process.cwd(), `${process.cwd()}/.cache/browser`] }));
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE_PATH || undefined, args: ['--no-sandbox', ...(process.env.BROWSER_ARGS || '').split(' ').filter(Boolean)], headless: true });
+  const errors = [];
+  const external = [];
+  const base = process.env.TEST_URL || 'http://127.0.0.1:8000/';
+  async function setup(page) {
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route(/https:\/\/(fonts\.|cdnjs\.)/, r => r.abort());
+    page.on('request', r => { if (!r.url().startsWith(base) && !/https:\/\/(fonts\.|cdnjs\.)/.test(r.url())) external.push(r.url()); });
+  }
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await setup(page); await page.goto(base);
+    assert.equal(await page.locator('dialog').isVisible(), false);
+    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('knowledge.json'))), false, 'Knowledge must load lazily');
+    const photo = await page.locator('.portrait img').boundingBox();
+    const open = page.getByRole('button', { name: 'Open project assistant' });
+    await open.click();
+    const dialog = page.getByRole('dialog');
+    await page.getByText('Hi! I’m Dilawar’s local project guide.', { exact: false }).waitFor();
+    assert.deepEqual(await page.locator('.portrait img').boundingBox(), photo, 'Opening desktop widget must not shift layout');
+    const input = page.getByRole('textbox', { name: 'Ask about a website or project' });
+    async function ask(text) {
+      await input.fill(text); await input.press('Enter');
+      await page.locator('#portfolio-chat-widget .send:not(:disabled)').waitFor({ state: 'attached' });
+    }
+    await ask('Price for a doctor website and how many pages?');
+    const reply = page.locator('#portfolio-chat-widget .received').last();
+    assert.match(await reply.textContent(), /Clinic website/);
+    for (const term of ['Suggested pages', 'Key features', 'USD 150', 'Starter', 'Business', 'Custom', 'working days', 'Provisional']) assert.ok((await reply.textContent()).includes(term), term);
+    await ask('how long?');
+    assert.match(await page.locator('#portfolio-chat-widget .received').last().textContent(), /Clinic website/);
+    await ask('<img src=x onerror=alert(1)> quantum teleportation');
+    assert.equal(await page.locator('#portfolio-chat-widget .sent img').count(), 0, 'User content must be text, never HTML');
+    const handoff = page.getByRole('link', { name: 'Chat on WhatsApp', exact: false }).last();
+    const fallbackURL = new URL(await handoff.getAttribute('href'));
+    assert.equal(fallbackURL.origin, 'https://wa.me');
+    assert.ok(fallbackURL.searchParams.get('text').includes('quantum teleportation'));
+    await ask('speak to the developer');
+    assert.match(await page.locator('#portfolio-chat-widget .received').last().textContent(), /No message is sent automatically/);
+    await ask('I want to order a dental website');
+    await page.getByRole('heading', { name: 'Tell me about your project' }).waitFor();
+    assert.equal(await page.locator('#portfolio-chat-widget #website-types option').count(), 241);
+    const name = page.getByLabel('Full name', { exact: true });
+    await name.fill('Test Client'); await page.getByLabel('WhatsApp number', { exact: true }).fill('+92 300 1234567');
+    await page.getByLabel('Website type / category').fill('Not a supported entry');
+    await page.getByRole('button', { name: 'Review WhatsApp summary' }).click();
+    assert.equal(await page.getByLabel('Website type / category').evaluate(e => e.validity.valid), false);
+    await page.getByLabel('Website type / category').fill('Dental practice website');
+    await page.getByLabel('Home', { exact: true }).check();
+    await page.getByLabel('Payment gateway', { exact: true }).check();
+    await page.getByLabel('Estimated / agreed budget').fill('USD 800 — estimated');
+    await page.getByLabel('Custom requirements', { exact: true }).fill('Booking & reminders <script>alert(1)</script>');
+    const attachment = page.getByLabel('Project document or image');
+    await attachment.setInputFiles({ name: 'requirements.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('test') });
+    assert.equal(await attachment.evaluate(e => e.validity.valid), false);
+    await attachment.setInputFiles({ name: 'requirements.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF test') });
+    assert.equal(await attachment.evaluate(e => e.validity.valid), true);
+    await page.getByRole('button', { name: 'Review WhatsApp summary' }).click();
+    const orderLink = page.getByRole('link', { name: 'Send Order via WhatsApp', exact: false });
+    await orderLink.waitFor();
+    const orderURL = new URL(await orderLink.getAttribute('href'));
+    const summary = orderURL.searchParams.get('text');
+    for (const value of ['Test Client', '+92 300 1234567', 'Dental practice website', 'Home', 'Payment gateway', 'USD 800', 'Booking & reminders <script>alert(1)</script>', 'requirements.pdf']) assert.ok(summary.includes(value), value);
+    assert.equal(await page.locator('#portfolio-chat-widget .received script').count(), 0);
+    const reminder = page.locator('#portfolio-chat-widget .file-reminder');
+    assert.equal(await reminder.textContent(), 'Please attach your selected file (requirements.pdf) directly in the WhatsApp chat after it opens.');
+    assert.equal(await reminder.evaluate(e => e.nextElementSibling.textContent), 'Send Order via WhatsApp');
+    await page.keyboard.press('Escape');
+    assert.equal(await dialog.isVisible(), false);
+    assert.equal(await open.evaluate(e => e.getRootNode().activeElement === e), true, 'Focus returns to launcher');
+    await open.click();
+    assert.equal(await page.getByRole('link', { name: 'Send Order via WhatsApp', exact: false }).count(), 1, 'Conversation persists while tab stays open');
+    await page.screenshot({ path: '.cache/qa/chat-desktop.png' });
+    await page.getByRole('button', { name: 'Close project assistant' }).click();
+    // Test catalog failure + retry with no external API fallback.
+    const failed = await browser.newPage(); await setup(failed);
+    await failed.route('**/chatbot/knowledge.json', r => r.fulfill({ status: 503, body: 'Unavailable' }));
+    await failed.goto(base); await failed.getByRole('button', { name: 'Open project assistant' }).click();
+    await failed.getByRole('button', { name: 'Retry catalog' }).waitFor();
+    assert.equal(await failed.getByRole('link', { name: 'Chat on WhatsApp', exact: false }).count(), 1);
+    await failed.unroute('**/chatbot/knowledge.json');
+    await failed.getByRole('button', { name: 'Retry catalog' }).click();
+    await failed.getByText('Explore 240 website', { exact: false }).waitFor();
+    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await setup(mobile); await mobile.goto(base);
+    await mobile.getByRole('button', { name: 'Open project assistant' }).tap();
+    await mobile.getByText('Explore 240 website', { exact: false }).waitFor();
+    assert.equal(await mobile.locator('#portfolio-chat-widget dialog').evaluate(e => e.matches(':modal')), true);
+    for (const width of [320, 390, 600]) {
+      await mobile.setViewportSize({ width, height: 844 });
+      const box = await mobile.getByRole('dialog').boundingBox();
+      assert.equal(Math.round(box.width), width); assert.equal(Math.round(box.height), 844);
+      assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    }
+    // Touch order intent, full-height scrolling form, no file also works.
+    await mobile.getByRole('button', { name: 'Get a custom quote', exact: true }).tap();
+    await mobile.getByRole('heading', { name: 'Tell me about your project' }).waitFor();
+    await mobile.getByLabel('Full name', { exact: true }).fill('Mobile Client');
+    await mobile.getByLabel('WhatsApp number', { exact: true }).fill('123');
+    await mobile.getByLabel('Website type / category').fill('Custom');
+    await mobile.getByRole('button', { name: 'Review WhatsApp summary' }).tap();
+    assert.equal(await mobile.getByLabel('WhatsApp number', { exact: true }).evaluate(e => e.validity.valid), false);
+    await mobile.getByLabel('WhatsApp number', { exact: true }).fill('+447927458449');
+    await mobile.getByRole('button', { name: 'Review WhatsApp summary' }).tap();
+    const mobileOrder = mobile.getByRole('link', { name: 'Send Order via WhatsApp', exact: false });
+    await mobileOrder.waitFor();
+    assert.ok(new URL(await mobileOrder.getAttribute('href')).searchParams.get('text').includes('Selected file: None'));
+    assert.equal(await mobile.locator('#portfolio-chat-widget .file-reminder').count(), 0);
+    await mobile.setViewportSize({ width: 390, height: 844 });
+    await mobile.screenshot({ path: '.cache/qa/chat-mobile.png' });
+    await mobile.getByRole('button', { name: 'Close project assistant' }).tap();
+    await mobile.emulateMedia({ reducedMotion: 'reduce' });
+    await mobile.getByRole('button', { name: 'Open project assistant' }).tap();
+    assert.equal(await mobile.locator('#portfolio-chat-widget dialog').evaluate(e => getComputedStyle(e).animationName), 'none');
+    assert.deepEqual(errors, [], 'No runtime errors');
+    assert.deepEqual(external, [], 'No third-party AI/API or file upload requests');
+    console.log('PASS: lazy local KB, unchanged desktop layout, structured multi-question answers, context, XSS safety, human/uncertain handoff, automatic form, validation, file handling/reminder, encoded summaries, no-file submission, keyboard focus, mobile modal sizing, reduced motion, failed fetch retry, and no external API requests.');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
