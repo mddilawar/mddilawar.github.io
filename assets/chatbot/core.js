@@ -57,8 +57,68 @@
     if (!/^\d{8,15}$/.test(number)) throw new Error('Configure WHATSAPP_NUMBER as international digits only.');
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   }
+  /* ---- Live quote engine (pure, testable) --------------------------------
+     Total_Build_Cost = Math.round((B + P_extra + F_add + API_add) * M)
+     Ongoing_Cost     = Maint_Cost + Domain_Cost + Hosting_Cost
+     Grand_Total_Now  = Total_Build_Cost + Ongoing_Cost          ---- */
+  function calculateQuote(selection, pc) {
+    const base = Math.max(0, Math.round(Number(selection.basePrice) || 0));
+    const includedPages = Math.max(1, Math.round(Number(selection.includedPages) || pc.INCLUDED_PAGES));
+    const selectedPages = Math.max(0, Math.round(Number(selection.selectedPages) || 0));
+    const extraPagesCount = Math.max(0, selectedPages - includedPages);
+    const extraPages = extraPagesCount * pc.PER_EXTRA_PAGE;
+    const features = (selection.features || []).map(name => ({ name, price: pc.FEATURE_PRICES[name] ?? 0 }));
+    const featuresTotal = features.reduce((sum, f) => sum + f.price, 0);
+    const apis = (selection.apis || []).map(name => ({ name, price: pc.API_PRICES[name] ?? 0 }));
+    const apisTotal = apis.reduce((sum, a) => sum + a.price, 0);
+    const complexityMultiplier = pc.COMPLEXITY_MULTIPLIER[selection.complexity] ?? 1;
+    const multiplier = complexityMultiplier * (selection.rush ? pc.RUSH_MULTIPLIER : 1);
+    const buildCost = Math.round((base + extraPages + featuresTotal + apisTotal) * multiplier);
+    const maintenance = pc.MAINTENANCE[selection.maintenance] ?? pc.MAINTENANCE.none;
+    const domain = pc.DOMAINS[selection.domain] ?? pc.DOMAINS.skip;
+    const hosting = pc.HOSTING[selection.hosting] ?? pc.HOSTING.skip;
+    const ongoingCost = (maintenance.price || 0) + (domain.price || 0) + (hosting.price || 0);
+    return {
+      base, includedPages, selectedPages, extraPagesCount, perExtraPage: pc.PER_EXTRA_PAGE, extraPages,
+      features, featuresTotal, apis, apisTotal,
+      complexity: selection.complexity || 'standard', complexityMultiplier, rush: !!selection.rush, multiplier: Math.round(multiplier * 10000) / 10000,
+      buildCost, maintenance, domain, hosting, ongoingCost, grandTotal: buildCost + ongoingCost
+    };
+  }
+  // Converts a USD amount into the configured foreign currency reference rate (PKR).
+  function convertCurrency(amount, rate) { return Math.round((Number(amount) || 0) * (Number(rate) || 0)); }
   function orderSummary(data) {
-    return `PORTFOLIO PROJECT ENQUIRY\n\nName: ${data.name}\nWhatsApp: ${data.phone}\nCategory: ${data.category}\nSubcategory: ${data.subcategory}\nPages: ${data.pages.join(', ') || 'To discuss'}\nFeatures: ${data.features.join(', ') || 'To discuss'}\nBudget / agreed rate (client supplied): ${data.budget || 'To discuss'}\nCustom requirements: ${data.notes || 'None provided'}\nSelected file: ${data.file || 'None'}\n\nThis is a request for a quote, not an accepted order or confirmed price. Please confirm scope, delivery and final rate.${data.file ? '\nI will attach the selected file manually in this WhatsApp chat.' : ''}`;
+    const pagesText = `${(data.pages || []).join(', ') || 'To discuss'}${data.extraPages ? ` (+${data.extraPages} extra custom page${data.extraPages > 1 ? 's' : ''})` : ''}`;
+    const lines = [
+      'PORTFOLIO PROJECT ENQUIRY', '',
+      `Name: ${data.name}`,
+      `WhatsApp: ${data.phone}`,
+      `Category: ${data.category}`,
+      `Subcategory: ${data.subcategory}`,
+      `Pages: ${pagesText}`,
+      `Features: ${(data.features || []).join(', ') || 'To discuss'}`,
+      `API integrations: ${(data.apis || []).join(', ') || 'None selected'}`,
+      `Rush delivery: ${data.rush ? 'Yes (priority build)' : 'No'}`,
+      `Maintenance: ${data.maintenanceText || 'To discuss'}`,
+      `Domain: ${data.domainText || 'To discuss'}`,
+      `Hosting: ${data.hostingText || 'To discuss'}`,
+      `Auto estimate (provisional): ${data.estimateText || 'To discuss'}`,
+      `Apni Marzi ki Price (client budget): ${data.budget || 'To discuss'}`,
+      `Custom requirements: ${data.notes || 'None provided'}`
+    ];
+    if (data.file) {
+      lines.push('',
+        `File Name: ${data.file.name} (${data.file.sizeText})`,
+        'Locked Status: Yes (File Pass Protected)',
+        `File Pass: ${data.file.pass}`,
+        `Upload Reference: ${data.file.ref}`,
+        `Target Path / Reference: ${data.file.targetPath}`);
+    } else {
+      lines.push('', 'File Name: None', 'Locked Status: No file selected');
+    }
+    lines.push('', 'This is a request for a quote, not an accepted order or confirmed price. The auto estimate is a live calculation from selected options, not a fixed quote. Please confirm scope, delivery and final rate.');
+    if (data.file) lines.push('I will attach the selected file manually in this WhatsApp chat.');
+    return lines.join('\n');
   }
   // Validates the hierarchical catalog (Main Category -> Subcategory) and flattens it
   // into the searchable type list used everywhere else. Throws on any invalid entry.
@@ -76,14 +136,16 @@
             typeof sub.id !== 'string' || !sub.id || typeof sub.scopeNote !== 'string' || !sub.scopeNote) {
           throw new Error(`Invalid subcategory "${category.name}" #${si}.`);
         }
+        if (sub.basePrice !== undefined && (typeof sub.basePrice !== 'number' || !(sub.basePrice > 0))) throw new Error(`Invalid basePrice for "${sub.name}".`);
+        if (sub.complexity !== undefined && typeof sub.complexity !== 'string') throw new Error(`Invalid complexity for "${sub.name}".`);
         if (ids.has(sub.id) || names.has(sub.name)) throw new Error(`Duplicate id or name: ${sub.id}`);
         ids.add(sub.id); names.add(sub.name);
-        types.push({ id: sub.id, name: sub.name, category: category.name, aliases: [...sub.aliases], pages: [...sub.pages], features: [...sub.features], pricingProfile: sub.pricingProfile, scopeNote: sub.scopeNote });
+        types.push({ id: sub.id, name: sub.name, category: category.name, aliases: [...sub.aliases], pages: [...sub.pages], features: [...sub.features], pricingProfile: sub.pricingProfile, scopeNote: sub.scopeNote, basePrice: sub.basePrice, complexity: sub.complexity });
       });
     });
     return types;
   }
-  const api = { normalize, search, match, intents, describe, whatsappUrl, orderSummary, flattenCatalog };
+  const api = { normalize, search, match, intents, describe, whatsappUrl, orderSummary, flattenCatalog, calculateQuote, convertCurrency };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else scope.PortfolioChatCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

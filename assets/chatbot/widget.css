@@ -51,6 +51,28 @@ input::placeholder,textarea::placeholder{color:#92a8a0;opacity:1}
 .order-form input[type=file]::file-selector-button{padding:6px 9px;margin-right:8px;background:#24533e;color:#dcf7e7;border:1px solid #428366;border-radius:6px;cursor:pointer}
 .order-form fieldset{border:1px solid #344f46;border-radius:9px;margin:0;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .order-form legend{padding:0 5px;color:#cae7d7;font-size:12px;font-weight:650}
+.extra-pages{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:11px;color:#b5cbc0}
+.extra-pages input{width:74px!important;padding:7px 9px!important}
+.estimate{position:sticky;top:-17px;z-index:2;margin:4px -4px 4px;padding:12px 14px;border:1px solid #2d6f56;border-radius:12px;background:#0d221bee;box-shadow:0 6px 18px #0004}
+.estimate-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#d9efe2;font-size:13px}
+.currency-toggle{display:inline-flex;border:1px solid #2d6f56;border-radius:16px;overflow:hidden}
+.currency-btn{border:0;background:#15382f;color:#b9efd6;font-size:11px;font-weight:700;padding:6px 12px}
+.currency-btn[aria-pressed="true"]{background:#25d366;color:#063322}
+.estimate-rows{display:flex;flex-direction:column;gap:4px}
+.estimate-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;line-height:1.5;color:#c3d6cb}
+.estimate-row .estimate-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+.estimate-row.estimate-muted{color:#8ba398}
+.estimate-row.estimate-total{border-top:1px dashed #2d6f56;padding-top:5px;margin-top:2px;font-weight:700;color:#e2f4e8}
+.estimate-row.estimate-grand{font-weight:800;font-size:13px;color:#8af5cc}
+.estimate-note{margin:8px 0 0;font-size:9px;color:#9db5aa}
+.extra-group{border:1px solid #344f46;border-radius:9px;padding:9px 12px;margin:0}
+.extra-group summary{cursor:pointer;color:#cae7d7;font-size:12px;font-weight:650;list-style:none}
+.extra-group summary::before{content:'▸ ';color:#6ec99f}
+.extra-group[open] summary::before{content:'▾ '}
+.extra-group-body{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.extra-group .hint{margin:10px 0 0}
+.rush-check{display:flex;align-items:center;gap:7px;font-size:12px;color:#d1e5db}
+.rush-check input{accent-color:#25d366;width:16px;height:16px;margin:0}
 .check{display:flex;align-items:center;gap:7px;font-size:11px;line-height:1.5;color:#b5cbc0}
 .check input{accent-color:#25d366;flex-shrink:0;width:16px;height:16px;margin:0}
 .form-error{color:#ffb3a8;font-size:11px;margin:0}
