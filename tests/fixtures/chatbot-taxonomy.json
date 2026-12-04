@@ -1,0 +1,290 @@
+[
+  {
+    "name": "E-Commerce & Retail",
+    "subcategories": [
+      "Single-Product Store",
+      "Multi-Vendor Marketplace",
+      "Fashion & Clothing Store",
+      "Electronics & Gadgets Store",
+      "Grocery & Supermarket Delivery",
+      "Digital Products Store (eBooks, templates, software)",
+      "Dropshipping Store",
+      "Wholesale / B2B E-Commerce Portal",
+      "Subscription Box Website",
+      "Jewelry & Luxury Goods Store",
+      "Cosmetics & Skincare Store",
+      "Furniture & Home Decor Store",
+      "Auto Parts & Accessories Store",
+      "Bookstore & Stationery Store",
+      "Sports & Fitness Gear Store"
+    ]
+  },
+  {
+    "name": "Business & Corporate",
+    "subcategories": [
+      "Corporate / Company Profile Website",
+      "Digital Marketing & SEO Agency",
+      "Law Firm & Legal Consultancy",
+      "Accounting, Audit & Tax Firm",
+      "Logistics, Courier & Cargo Tracking",
+      "Manufacturing & Industrial Company",
+      "Import / Export Trading Website",
+      "Business Consulting & Advisory",
+      "Security Services & Guarding Company",
+      "Staffing, HR & Recruitment Agency",
+      "Insurance Agency & Policy Portal",
+      "Financial Services & Investment Firm",
+      "Printing & Packaging Company",
+      "Solar Energy & Green Tech Company",
+      "Telecom & Internet Service Provider (ISP)"
+    ]
+  },
+  {
+    "name": "Healthcare & Medical",
+    "subcategories": [
+      "Doctor / Personal Clinic Website",
+      "Hospital & Medical Center Portal",
+      "Dental Clinic & Orthodontics Site",
+      "Online Pharmacy & Medicine Delivery",
+      "Telemedicine & Video Consultation",
+      "Diagnostic Lab & Report Download Portal",
+      "Physiotherapy & Rehab Center",
+      "Mental Health & Therapy Practice",
+      "Veterinary Clinic & Pet Care",
+      "Eye Care & Optical Store"
+    ]
+  },
+  {
+    "name": "Real Estate & Construction",
+    "subcategories": [
+      "Real Estate Property Listing Portal",
+      "Construction & Builders Company",
+      "Architecture & Interior Design Studio",
+      "Property Management & Rental Portal",
+      "Housing Society / Scheme Portal",
+      "Home Renovation & Contracting",
+      "Commercial Real Estate & Coworking Space",
+      "Land Surveying & Civil Engineering Firm",
+      "Building Materials & Hardware Supplier",
+      "Smart Home & Automation Installer"
+    ]
+  },
+  {
+    "name": "Education & E-Learning",
+    "subcategories": [
+      "Learning Management System (LMS)",
+      "School, College & University Website",
+      "Coaching Center & Tuition Academy",
+      "Online Quiz & Exam Preparation Portal",
+      "Tutor Booking & Live Classes Platform",
+      "Digital Library & Study Notes Portal",
+      "Language Learning Website",
+      "Kids Learning & Educational Games Site",
+      "Vocational & Technical Training Institute",
+      "Academic Journal & Research Publishing Site"
+    ]
+  },
+  {
+    "name": "Hospitality, Food & Travel",
+    "subcategories": [
+      "Restaurant & Online Food Ordering",
+      "Cafe, Bakery & Juice Bar Website",
+      "Hotel & Resort Booking Website",
+      "Travel Agency & Tour Packages",
+      "Catering & Event Food Service",
+      "Cab, Rent-a-Car & Transport Booking",
+      "Cloud Kitchen & Tiffin Delivery Service",
+      "Flight & Bus Ticket Booking Portal",
+      "Hostel & Guest House Booking",
+      "Food Blog & Recipe Website",
+      "Visa & Immigration Consultancy",
+      "Hajj, Umrah & Religious Tour Portal"
+    ]
+  },
+  {
+    "name": "Personal, Creative & Media",
+    "subcategories": [
+      "Personal Portfolio & Resume Website",
+      "Photography & Videography Showcase",
+      "Blog & Personal Magazine",
+      "News & Journalism Portal",
+      "Link-in-Bio / Creator Landing Page",
+      "Podcast & Audio Streaming Site",
+      "Author & Book Launch Website",
+      "Music Artist, Band & DJ Website",
+      "Graphic Design & Branding Studio",
+      "Video Editing & Production Agency",
+      "Influencer & Media Kit Website",
+      "Fan Club & Community Forum"
+    ]
+  },
+  {
+    "name": "Services & Local Booking",
+    "subcategories": [
+      "Salon, Spa & Beauty Parlor Booking",
+      "Fitness, Gym & Personal Trainer Site",
+      "Event Management & Wedding Planner",
+      "Home Repair, Plumbing & Electrician",
+      "Car Wash & Auto Detailing Booking",
+      "Cleaning & Pest Control Services",
+      "Laundry & Dry Cleaning Pickup/Delivery",
+      "Tailoring & Custom Stitching Service",
+      "Moving, Packers & Shifting Service",
+      "Gardening & Landscaping Service",
+      "Appliance Repair & AC Maintenance",
+      "Photography Studio & Event Booth Rental"
+    ]
+  },
+  {
+    "name": "Web Apps, SaaS & Automation",
+    "subcategories": [
+      "Custom SaaS (Software as a Service) App",
+      "CRM / Client Management Dashboard",
+      "Data Collection & Web Scraping Dashboard",
+      "Online Utility & Free Tools Website (calculators, converters)",
+      "AI Tool & Chatbot Integration Platform",
+      "Inventory & POS (Point of Sale) Web App",
+      "Project Management & Team Task Tracker",
+      "Invoice, Billing & Expense Tracker",
+      "Appointment & Queue Management System",
+      "URL Shortener & QR Code Generator",
+      "File Converter & PDF Utility Web App",
+      "Social Media Scheduling & Analytics Tool",
+      "Survey, Poll & Feedback Collection App",
+      "Membership & Paid Community Portal",
+      "Non-Profit, Charity & Donation Website",
+      "Classifieds & Local Buy/Sell Marketplace"
+    ]
+  },
+  {
+    "name": "Automotive & Mobility",
+    "subcategories": [
+      "Car Dealership (New & Used Cars)",
+      "Motorcycle & Bike Showroom",
+      "Driving School & License Prep",
+      "Auto Repair & Mechanic Garage",
+      "EV Charging Station Locator",
+      "Fleet & Vehicle Tracking Portal",
+      "Car Rental Comparison Aggregator",
+      "Tire & Battery Replacement Service",
+      "Heavy Machinery & Tractor Rental",
+      "Boat, Yacht & Marine Charter"
+    ]
+  },
+  {
+    "name": "Agriculture, Pets & Environment",
+    "subcategories": [
+      "AgriTech & Smart Farming Portal",
+      "Dairy Farm & Fresh Milk Delivery",
+      "Plant Nursery & Gardening Store",
+      "Livestock & Poultry Trading Site",
+      "Pet Adoption & Animal Shelter",
+      "Pet Grooming, Boarding & Daycare",
+      "Organic Produce & Farm-to-Table Store",
+      "Recycling & Waste Management Service",
+      "Weather Forecast & Climate Portal",
+      "Water Filtration & RO Plant Service"
+    ]
+  },
+  {
+    "name": "Entertainment, Gaming & Sports",
+    "subcategories": [
+      "Esports & Gaming Tournament Portal",
+      "Gaming Clan, Guild & Server Website",
+      "Sports Club & Cricket/Football Academy",
+      "Live Score & Match Stats Portal",
+      "Cinema & Concert Ticket Booking",
+      "OTT / Video Streaming Platform",
+      "Online Radio & Live Broadcast Site",
+      "Meme, Humor & Viral Content Site",
+      "Escape Room & Gaming Zone Booking",
+      "Bowling Alley & Arcade Center",
+      "Fantasy Sports League Platform",
+      "Martial Arts & Boxing Dojo"
+    ]
+  },
+  {
+    "name": "Finance, Crypto & Fintech",
+    "subcategories": [
+      "Loan, Mortgage & EMI Calculator Portal",
+      "Crowdfunding & Fundraising Platform",
+      "Crypto Portfolio & Price Tracker",
+      "NFT Marketplace & Minting Site",
+      "Stock Market & Trading Signal Dashboard",
+      "Currency Converter & Forex Rates Site",
+      "Microfinance & Committee/Chit Fund App",
+      "Debt Collection & Credit Repair Agency",
+      "Payroll & Employee Salary Portal",
+      "Personal Budget & Expense Manager"
+    ]
+  },
+  {
+    "name": "Community, Civic & Matrimonial",
+    "subcategories": [
+      "Matrimonial & Matchmaking Website",
+      "Mosque, Church & Religious Community Site",
+      "Alumni Association & Reunion Portal",
+      "Chamber of Commerce & Trade Union",
+      "Local City Guide & Business Directory",
+      "Public Complaint & Grievance Portal",
+      "Volunteer & Blood Donation Network",
+      "Lost & Found Community Portal",
+      "Neighborhood Watch & Society Noticeboard",
+      "Political Campaign & Candidate Site",
+      "Co-op Housing & Utility Billing Portal",
+      "Senior Care & Assisted Living Directory"
+    ]
+  },
+  {
+    "name": "B2B, Tech & Marketplaces",
+    "subcategories": [
+      "Freelance & Gig Services Marketplace",
+      "Job Board & Resume Builder Portal",
+      "Online Auction & Live Bidding Site",
+      "Web Hosting & Domain Reseller Store",
+      "Cybersecurity & IT Support Agency",
+      "Software Documentation & Knowledge Base",
+      "API Marketplace & Developer Portal",
+      "Yellow Pages & Local Service Directory",
+      "Coworking Space & Desk Booking",
+      "Warehouse & Cold Storage Rental",
+      "Event Ticketing & QR Check-in System",
+      "SaaS Product Waitlist & Launch Page",
+      "Affiliate Marketing & Coupon/Deals Site",
+      "Price Comparison & Review Aggregator",
+      "Textile, Garment & Export Factory Site",
+      "Packaging, Box & Label Customizer"
+    ]
+  },
+  {
+    "name": "Niche, Lifestyle & Personal Services",
+    "subcategories": [
+      "Digital Wedding Invitation & RSVP Site",
+      "Gift Basket, Bouquet & Flower Delivery",
+      "Art Gallery & Online Art Auctions",
+      "Antique, Collectibles & Vintage Store",
+      "Tattoo & Piercing Studio Portfolio",
+      "Life Coach & Motivational Speaker Site",
+      "Astrology, Horoscope & Numerology Site",
+      "Book Club & Reading Community",
+      "Genealogy & Family Tree Builder",
+      "Memorial & Tribute Website",
+      "Interior Painting & Wallpaper Service",
+      "Custom T-Shirt & Merch Print-on-Demand",
+      "Watch, Luxury Pen & Accessories Store",
+      "Perfume & Fragrance Boutique",
+      "Baby Gear & Toy Rental/Store",
+      "Maternity & Parenting Advice Blog",
+      "Dietitian, Nutritionist & Meal Planner",
+      "Yoga, Meditation & Mindfulness Studio",
+      "Dance, Music & Acting Academy",
+      "Career Counseling & Study Abroad Agency",
+      "Translation & Localization Agency",
+      "Voiceover & Audio Production Studio",
+      "3D Printing & Prototyping Service",
+      "Drone Photography & Mapping Service",
+      "Private Investigator & Background Check",
+      "Locksmith & Emergency Key Service"
+    ]
+  }
+]

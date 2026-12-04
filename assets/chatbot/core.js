@@ -6,9 +6,17 @@
   const tokens = text => normalize(text).split(' ').filter(t => t && !filler.has(t));
   function search(text, types) {
     const query = ` ${normalize(text)} `;
+    const trimmed = normalize(text);
     const qTokens = new Set(tokens(text));
     return types.map(type => {
-      let score = normalize(text) === normalize(type.name) ? 200 : 0;
+      let score = trimmed === normalize(type.name) ? 200 : 0;
+      // Mentioning the main category surfaces its subcategories; partial word
+      // coverage scores below the alias threshold so specific aliases win.
+      const catTokens = tokens(type.category);
+      if (trimmed.length >= 4 && catTokens.length) {
+        const covered = catTokens.filter(t => qTokens.has(t) || qTokens.has(`${t}s`) || (t.endsWith('s') && qTokens.has(t.slice(0, -1)))).length;
+        if (covered) score = Math.max(score, Math.round(60 + 40 * (covered / catTokens.length)));
+      }
       for (const phrase of [type.name, ...type.aliases]) {
         const normalized = normalize(phrase);
         const keyTokens = tokens(phrase);
@@ -43,16 +51,39 @@
   function describe(type, config) {
     const packages = config.PRICING[type.pricingProfile];
     const tiers = packages.map(t => `${t.name} — from ${config.CURRENCY} ${t.price.toLocaleString('en-US')} · ${t.delivery}\n${t.scope}`).join('\n\n');
-    return `${type.name}\n${type.category}\n\nSuggested pages / screens (${type.pages.length}):\n${type.pages.join(', ')}\n\nKey features to scope:\n${type.features.join(' · ')}\n\nEstimated packages & delivery:\n${tiers}\n\nPage/screen counts above describe the full suggested structure, not a promise that every tier includes every page or feature. Starter is an MVP; the selected tier determines included scope.\n\n${type.scopeNote}\n\n${config.PRICE_NOTE}`;
+    return `${type.name}\nCategory: ${type.category}\n\nSuggested pages / screens (${type.pages.length}):\n${type.pages.join(', ')}\n\nKey features to scope:\n${type.features.join(' · ')}\n\nEstimated packages & delivery:\n${tiers}\n\nPage/screen counts above describe the full suggested structure, not a promise that every tier includes every page or feature. Starter is an MVP; the selected tier determines included scope.\n\n${type.scopeNote}\n\n${config.PRICE_NOTE}`;
   }
   function whatsappUrl(number, message) {
     if (!/^\d{8,15}$/.test(number)) throw new Error('Configure WHATSAPP_NUMBER as international digits only.');
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   }
   function orderSummary(data) {
-    return `PORTFOLIO PROJECT ENQUIRY\n\nName: ${data.name}\nWhatsApp: ${data.phone}\nWebsite type: ${data.type}\nPages: ${data.pages.join(', ') || 'To discuss'}\nFeatures: ${data.features.join(', ') || 'To discuss'}\nBudget / agreed rate (client supplied): ${data.budget || 'To discuss'}\nCustom requirements: ${data.notes || 'None provided'}\nSelected file: ${data.file || 'None'}\n\nThis is a request for a quote, not an accepted order or confirmed price. Please confirm scope, delivery and final rate.${data.file ? '\nI will attach the selected file manually in this WhatsApp chat.' : ''}`;
+    return `PORTFOLIO PROJECT ENQUIRY\n\nName: ${data.name}\nWhatsApp: ${data.phone}\nCategory: ${data.category}\nSubcategory: ${data.subcategory}\nPages: ${data.pages.join(', ') || 'To discuss'}\nFeatures: ${data.features.join(', ') || 'To discuss'}\nBudget / agreed rate (client supplied): ${data.budget || 'To discuss'}\nCustom requirements: ${data.notes || 'None provided'}\nSelected file: ${data.file || 'None'}\n\nThis is a request for a quote, not an accepted order or confirmed price. Please confirm scope, delivery and final rate.${data.file ? '\nI will attach the selected file manually in this WhatsApp chat.' : ''}`;
   }
-  const api = { normalize, search, match, intents, describe, whatsappUrl, orderSummary };
+  // Validates the hierarchical catalog (Main Category -> Subcategory) and flattens it
+  // into the searchable type list used everywhere else. Throws on any invalid entry.
+  function flattenCatalog(data) {
+    if (!data || !Array.isArray(data.categories) || !data.categories.length) throw new Error('Catalog must contain a categories array.');
+    const types = [];
+    const ids = new Set(), names = new Set();
+    data.categories.forEach((category, ci) => {
+      if (typeof category?.name !== 'string' || !category.name.trim() || !Array.isArray(category.subcategories) || !category.subcategories.length) {
+        throw new Error(`Invalid category at position ${ci}.`);
+      }
+      category.subcategories.forEach((sub, si) => {
+        if (typeof sub?.name !== 'string' || !sub.name.trim() || !Array.isArray(sub.aliases) || !sub.aliases.length ||
+            !Array.isArray(sub.pages) || sub.pages.length < 5 || !Array.isArray(sub.features) || sub.features.length < 4 ||
+            typeof sub.id !== 'string' || !sub.id || typeof sub.scopeNote !== 'string' || !sub.scopeNote) {
+          throw new Error(`Invalid subcategory "${category.name}" #${si}.`);
+        }
+        if (ids.has(sub.id) || names.has(sub.name)) throw new Error(`Duplicate id or name: ${sub.id}`);
+        ids.add(sub.id); names.add(sub.name);
+        types.push({ id: sub.id, name: sub.name, category: category.name, aliases: [...sub.aliases], pages: [...sub.pages], features: [...sub.features], pricingProfile: sub.pricingProfile, scopeNote: sub.scopeNote });
+      });
+    });
+    return types;
+  }
+  const api = { normalize, search, match, intents, describe, whatsappUrl, orderSummary, flattenCatalog };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else scope.PortfolioChatCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

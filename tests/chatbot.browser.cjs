@@ -21,6 +21,7 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await open.click();
     const dialog = page.getByRole('dialog');
     await page.getByText('Hi! I’m Dilawar’s local project guide.', { exact: false }).waitFor();
+    assert.match(await page.locator('#portfolio-chat-widget .received').first().textContent(), /Explore 16 categories and 208 website types/);
     assert.deepEqual(await page.locator('.portrait img').boundingBox(), photo, 'Opening desktop widget must not shift layout');
     const input = page.getByRole('textbox', { name: 'Ask about a website or project' });
     async function ask(text) {
@@ -29,10 +30,10 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     }
     await ask('Price for a doctor website and how many pages?');
     const reply = page.locator('#portfolio-chat-widget .received').last();
-    assert.match(await reply.textContent(), /Clinic website/);
-    for (const term of ['Suggested pages', 'Key features', 'USD 150', 'Starter', 'Business', 'Custom', 'working days', 'Provisional']) assert.ok((await reply.textContent()).includes(term), term);
+    assert.match(await reply.textContent(), /Doctor \/ Personal Clinic Website/);
+    for (const term of ['Category: Healthcare & Medical', 'Suggested pages', 'Key features', 'USD 150', 'Starter', 'Business', 'Custom', 'working days', 'Provisional']) assert.ok((await reply.textContent()).includes(term), term);
     await ask('how long?');
-    assert.match(await page.locator('#portfolio-chat-widget .received').last().textContent(), /Clinic website/);
+    assert.match(await page.locator('#portfolio-chat-widget .received').last().textContent(), /Doctor \/ Personal Clinic Website/);
     await ask('<img src=x onerror=alert(1)> quantum teleportation');
     assert.equal(await page.locator('#portfolio-chat-widget .sent img').count(), 0, 'User content must be text, never HTML');
     const handoff = page.getByRole('link', { name: 'Chat on WhatsApp', exact: false }).last();
@@ -43,13 +44,21 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     assert.match(await page.locator('#portfolio-chat-widget .received').last().textContent(), /No message is sent automatically/);
     await ask('I want to order a dental website');
     await page.getByRole('heading', { name: 'Tell me about your project' }).waitFor();
-    assert.equal(await page.locator('#portfolio-chat-widget #website-types option').count(), 241);
+    const mainCat = page.locator('#portfolio-chat-widget #order-category');
+    const subCat = page.locator('#portfolio-chat-widget #order-subcategory');
+    assert.equal(await page.locator('#portfolio-chat-widget #website-types').count(), 0, 'Datalist must be replaced by dependent selects');
+    assert.equal(await mainCat.inputValue(), 'Healthcare & Medical');
+    assert.equal(await subCat.inputValue(), 'Dental Clinic & Orthodontics Site');
+    assert.equal(await mainCat.locator('option').count(), 18, 'Placeholder + 16 categories + Custom');
+    // Changing the main category filters and resets the subcategory select.
+    await mainCat.selectOption({ label: 'Education & E-Learning' });
+    assert.equal(await subCat.inputValue(), '');
+    assert.equal(await subCat.locator('option').count(), 12, 'Placeholder + 10 subcategories + Custom');
+    await page.getByRole('button', { name: 'Review WhatsApp summary' }).click();
+    assert.equal(await subCat.evaluate(e => e.validity.valid), false, 'Subcategory is required');
+    await subCat.selectOption({ label: 'Learning Management System (LMS)' });
     const name = page.getByLabel('Full name', { exact: true });
     await name.fill('Test Client'); await page.getByLabel('WhatsApp number', { exact: true }).fill('+92 300 1234567');
-    await page.getByLabel('Website type / category').fill('Not a supported entry');
-    await page.getByRole('button', { name: 'Review WhatsApp summary' }).click();
-    assert.equal(await page.getByLabel('Website type / category').evaluate(e => e.validity.valid), false);
-    await page.getByLabel('Website type / category').fill('Dental practice website');
     await page.getByLabel('Home', { exact: true }).check();
     await page.getByLabel('Payment gateway', { exact: true }).check();
     await page.getByLabel('Estimated / agreed budget').fill('USD 800 — estimated');
@@ -64,7 +73,7 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await orderLink.waitFor();
     const orderURL = new URL(await orderLink.getAttribute('href'));
     const summary = orderURL.searchParams.get('text');
-    for (const value of ['Test Client', '+92 300 1234567', 'Dental practice website', 'Home', 'Payment gateway', 'USD 800', 'Booking & reminders <script>alert(1)</script>', 'requirements.pdf']) assert.ok(summary.includes(value), value);
+    for (const value of ['Test Client', '+92 300 1234567', 'Category: Education & E-Learning', 'Subcategory: Learning Management System (LMS)', 'Home', 'Payment gateway', 'USD 800', 'Booking & reminders <script>alert(1)</script>', 'requirements.pdf']) assert.ok(summary.includes(value), value);
     assert.equal(await page.locator('#portfolio-chat-widget .received script').count(), 0);
     const reminder = page.locator('#portfolio-chat-widget .file-reminder');
     assert.equal(await reminder.textContent(), 'Please attach your selected file (requirements.pdf) directly in the WhatsApp chat after it opens.');
@@ -74,8 +83,30 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     assert.equal(await open.evaluate(e => e.getRootNode().activeElement === e), true, 'Focus returns to launcher');
     await open.click();
     assert.equal(await page.getByRole('link', { name: 'Send Order via WhatsApp', exact: false }).count(), 1, 'Conversation persists while tab stays open');
+    await page.waitForTimeout(300); // let the entry animation settle for the QA screenshot
     await page.screenshot({ path: '.cache/qa/chat-desktop.png' });
     await page.getByRole('button', { name: 'Close project assistant' }).click();
+    // Contact-triggered auto-open: original link action preserved, 5000 ms timer, welcome message.
+    const contact = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await setup(contact); await contact.goto(base);
+    const contactLink = contact.getByRole('link', { name: 'Contact', exact: true });
+    await contactLink.click();
+    await contact.waitForTimeout(600);
+    assert.equal(await contact.evaluate(() => location.hash), '#contact', 'Original Contact link action must still run');
+    assert.equal(await contact.locator('#portfolio-chat-widget dialog').isVisible(), false);
+    await contact.waitForTimeout(4200);
+    assert.equal(await contact.locator('#portfolio-chat-widget dialog').isVisible(), false, 'Widget must not open before 5000 ms');
+    await contact.getByText('👋 Welcome!', { exact: false }).waitFor({ timeout: 4000 });
+    assert.equal(await contact.locator('#portfolio-chat-widget dialog').isVisible(), true);
+    await contact.getByRole('button', { name: 'Close project assistant' }).click();
+    // Clicking again inside the 5 s window restarts the timer.
+    await contactLink.click();
+    await contact.waitForTimeout(4000);
+    await contactLink.click();
+    await contact.waitForTimeout(1600);
+    assert.equal(await contact.locator('#portfolio-chat-widget dialog').isVisible(), false, 'Second click must restart the 5000 ms timer');
+    await contact.getByText('👋 Welcome!', { exact: false }).waitFor({ timeout: 4500 });
+    await contact.getByRole('button', { name: 'Close project assistant' }).click();
     // Test catalog failure + retry with no external API fallback.
     const failed = await browser.newPage(); await setup(failed);
     await failed.route('**/chatbot/knowledge.json', r => r.fulfill({ status: 503, body: 'Unavailable' }));
@@ -84,11 +115,11 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     assert.equal(await failed.getByRole('link', { name: 'Chat on WhatsApp', exact: false }).count(), 1);
     await failed.unroute('**/chatbot/knowledge.json');
     await failed.getByRole('button', { name: 'Retry catalog' }).click();
-    await failed.getByText('Explore 240 website', { exact: false }).waitFor();
+    await failed.getByText('Explore 16 categories', { exact: false }).waitFor();
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     await setup(mobile); await mobile.goto(base);
     await mobile.getByRole('button', { name: 'Open project assistant' }).tap();
-    await mobile.getByText('Explore 240 website', { exact: false }).waitFor();
+    await mobile.getByText('Explore 16 categories', { exact: false }).waitFor();
     assert.equal(await mobile.locator('#portfolio-chat-widget dialog').evaluate(e => e.matches(':modal')), true);
     for (const width of [320, 390, 600]) {
       await mobile.setViewportSize({ width, height: 844 });
@@ -96,21 +127,29 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
       assert.equal(Math.round(box.width), width); assert.equal(Math.round(box.height), 844);
       assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     }
-    // Touch order intent, full-height scrolling form, no file also works.
+    // Touch order intent, Custom category locks the subcategory, no file also works.
     await mobile.getByRole('button', { name: 'Get a custom quote', exact: true }).tap();
     await mobile.getByRole('heading', { name: 'Tell me about your project' }).waitFor();
+    const mobileMain = mobile.locator('#portfolio-chat-widget #order-category');
+    const mobileSub = mobile.locator('#portfolio-chat-widget #order-subcategory');
+    assert.equal(await mobileSub.evaluate(e => e.disabled), true);
+    await mobileMain.selectOption('Custom');
+    assert.equal(await mobileSub.inputValue(), 'Custom', 'Custom category locks the subcategory to Custom');
     await mobile.getByLabel('Full name', { exact: true }).fill('Mobile Client');
     await mobile.getByLabel('WhatsApp number', { exact: true }).fill('123');
-    await mobile.getByLabel('Website type / category').fill('Custom');
     await mobile.getByRole('button', { name: 'Review WhatsApp summary' }).tap();
     assert.equal(await mobile.getByLabel('WhatsApp number', { exact: true }).evaluate(e => e.validity.valid), false);
     await mobile.getByLabel('WhatsApp number', { exact: true }).fill('+447927458449');
     await mobile.getByRole('button', { name: 'Review WhatsApp summary' }).tap();
     const mobileOrder = mobile.getByRole('link', { name: 'Send Order via WhatsApp', exact: false });
     await mobileOrder.waitFor();
-    assert.ok(new URL(await mobileOrder.getAttribute('href')).searchParams.get('text').includes('Selected file: None'));
+    const mobileSummary = new URL(await mobileOrder.getAttribute('href')).searchParams.get('text');
+    assert.ok(mobileSummary.includes('Category: Custom'));
+    assert.ok(mobileSummary.includes('Subcategory: Custom'));
+    assert.ok(mobileSummary.includes('Selected file: None'));
     assert.equal(await mobile.locator('#portfolio-chat-widget .file-reminder').count(), 0);
     await mobile.setViewportSize({ width: 390, height: 844 });
+    await mobile.waitForTimeout(300); // let the layout settle for the QA screenshot
     await mobile.screenshot({ path: '.cache/qa/chat-mobile.png' });
     await mobile.getByRole('button', { name: 'Close project assistant' }).tap();
     await mobile.emulateMedia({ reducedMotion: 'reduce' });
@@ -118,6 +157,6 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     assert.equal(await mobile.locator('#portfolio-chat-widget dialog').evaluate(e => getComputedStyle(e).animationName), 'none');
     assert.deepEqual(errors, [], 'No runtime errors');
     assert.deepEqual(external, [], 'No third-party AI/API or file upload requests');
-    console.log('PASS: lazy local KB, unchanged desktop layout, structured multi-question answers, context, XSS safety, human/uncertain handoff, automatic form, validation, file handling/reminder, encoded summaries, no-file submission, keyboard focus, mobile modal sizing, reduced motion, failed fetch retry, and no external API requests.');
+    console.log('PASS: lazy local KB, unchanged desktop layout, structured multi-question answers, context, XSS safety, human/uncertain handoff, automatic form with dependent category->subcategory selects, validation, file handling/reminder, encoded summaries, no-file submission, contact-click 5000 ms auto-open with reset + preserved link action, keyboard focus, mobile modal sizing, reduced motion, failed fetch retry, and no external API requests.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
