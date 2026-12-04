@@ -39,7 +39,9 @@
       "Countdown / stock-scarcity displays"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "multi-vendor-marketplace",
@@ -69,7 +71,9 @@
       "Split-payout payment gateway"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 800,
+     "complexity": "application"
     },
     {
      "id": "fashion-clothing-store",
@@ -106,7 +110,9 @@
       "Wishlist & back-in-stock alerts"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "electronics-gadgets-store",
@@ -143,7 +149,9 @@
       "Serial / IMEI lookup"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "grocery-supermarket-delivery",
@@ -181,7 +189,9 @@
       "Live delivery tracking"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "digital-products-store-ebooks-templates-software",
@@ -220,7 +230,9 @@
       "Piracy protection (watermarking)"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "dropshipping-store",
@@ -257,7 +269,9 @@
       "Per-supplier shipping rules"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "wholesale-b2b-e-commerce-portal",
@@ -296,7 +310,9 @@
       "Credit terms & invoicing"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "subscription-box-website",
@@ -334,7 +350,9 @@
       "Churn-saving offers"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "jewelry-luxury-goods-store",
@@ -372,7 +390,9 @@
       "Insured shipping workflows"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "cosmetics-skincare-store",
@@ -410,7 +430,9 @@
       "Before / after galleries"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "furniture-home-decor-store",
@@ -448,7 +470,9 @@
       "White-glove assembly option"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "auto-parts-accessories-store",
@@ -486,7 +510,9 @@
       "Bulk trade enquiries"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "bookstore-stationery-store",
@@ -524,7 +550,9 @@
       "Review & recommendation widgets"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     },
     {
      "id": "sports-fitness-gear-store",
@@ -560,7 +588,9 @@
       "Team / club bulk quotes"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price."
+     "scopeNote": "Payment gateway choice, shipping zones and taxes are scoped during quotation. Platform (WooCommerce, Shopify or custom build) affects the final price.",
+     "basePrice": 300,
+     "complexity": "commerce"
     }
    ]
   },
@@ -601,7 +631,9 @@
       "Press & media kit downloads"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "digital-marketing-seo-agency",
@@ -637,7 +669,9 @@
       "Campaign result showcases"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "law-firm-legal-consultancy",
@@ -676,7 +710,9 @@
       "Compliance disclaimers"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "General legal information only — no attorney–client relationship is created through the website; bar-council advertising rules apply to copy."
+     "scopeNote": "General legal information only — no attorney–client relationship is created through the website; bar-council advertising rules apply to copy.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "accounting-audit-tax-firm",
@@ -713,7 +749,9 @@
       "Service package tables"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Regulated professional services; tax advice copy must be reviewed by a licensed practitioner before publishing."
+     "scopeNote": "Regulated professional services; tax advice copy must be reviewed by a licensed practitioner before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "logistics-courier-cargo-tracking",
@@ -746,7 +784,9 @@
       "Client account dashboards"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "application"
     },
     {
      "id": "manufacturing-industrial-company",
@@ -782,7 +822,9 @@
       "RFQ / capacity enquiry workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "import-export-trading-website",
@@ -818,7 +860,9 @@
       "Incoterm-aware quote requests"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "business-consulting-advisory",
@@ -854,7 +898,9 @@
       "Book-a-strategy-call workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "security-services-guarding-company",
@@ -890,7 +936,9 @@
       "Incident report request workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "staffing-hr-recruitment-agency",
@@ -923,7 +971,9 @@
       "Client reporting"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "application"
     },
     {
      "id": "insurance-agency-policy-portal",
@@ -955,7 +1005,9 @@
       "Document vault (scoped)"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Policy wording and advice must come from licensed agents; the portal presents plans and captures enquiries only."
+     "scopeNote": "Policy wording and advice must come from licensed agents; the portal presents plans and captures enquiries only.",
+     "basePrice": 180,
+     "complexity": "application"
     },
     {
      "id": "financial-services-investment-firm",
@@ -991,7 +1043,9 @@
       "Regulatory disclosure blocks"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "No investment advice is provided through the website; risk disclosures and regulatory wording are required copy."
+     "scopeNote": "No investment advice is provided through the website; risk disclosures and regulatory wording are required copy.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "printing-packaging-company",
@@ -1027,7 +1081,9 @@
       "Sample request workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "solar-energy-green-tech-company",
@@ -1063,7 +1119,9 @@
       "Site-survey booking workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "telecom-internet-service-provider-isp",
@@ -1096,7 +1154,9 @@
       "Customer account portal"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing."
+     "scopeNote": "Copywriting and compliance wording are supplied by the client; regulated-industry claims require client-side review before publishing.",
+     "basePrice": 180,
+     "complexity": "application"
     }
    ]
   },
@@ -1139,7 +1199,9 @@
       "Clinic timings & location map"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Health information is general and never a diagnosis; patient data stays out of the website unless a compliant portal is separately scoped."
+     "scopeNote": "Health information is general and never a diagnosis; patient data stays out of the website unless a compliant portal is separately scoped.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "hospital-medical-center-portal",
@@ -1177,7 +1239,9 @@
       "Insurance & billing info pages"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules."
+     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "dental-clinic-orthodontics-site",
@@ -1214,7 +1278,9 @@
       "Consultation booking"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules."
+     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "online-pharmacy-medicine-delivery",
@@ -1244,7 +1310,9 @@
       "Order & delivery tracking"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Operates only under a licensed pharmacy; prescription medicines require a verification workflow and local regulatory approval."
+     "scopeNote": "Operates only under a licensed pharmacy; prescription medicines require a verification workflow and local regulatory approval.",
+     "basePrice": 450,
+     "complexity": "commerce"
     },
     {
      "id": "telemedicine-video-consultation",
@@ -1274,7 +1342,9 @@
       "No-emergency disclaimers"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Video consultations must meet health-privacy rules; emergency cases always route to local emergency services, never to the website."
+     "scopeNote": "Video consultations must meet health-privacy rules; emergency cases always route to local emergency services, never to the website.",
+     "basePrice": 550,
+     "complexity": "application"
     },
     {
      "id": "diagnostic-lab-report-download-portal",
@@ -1307,7 +1377,9 @@
       "Branch locator"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Reports are delivered through authenticated access only; result interpretation remains with the treating doctor."
+     "scopeNote": "Reports are delivered through authenticated access only; result interpretation remains with the treating doctor.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "physiotherapy-rehab-center",
@@ -1343,7 +1415,9 @@
       "Progress resource downloads"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules."
+     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "mental-health-therapy-practice",
@@ -1382,7 +1456,9 @@
       "Resource library"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Therapy sites need confidentiality-first enquiry flows and crisis-line signposting; no diagnosis or therapy happens through the website."
+     "scopeNote": "Therapy sites need confidentiality-first enquiry flows and crisis-line signposting; no diagnosis or therapy happens through the website.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "veterinary-clinic-pet-care",
@@ -1418,7 +1494,9 @@
       "Species-specific service pages"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules."
+     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "eye-care-optical-store",
@@ -1454,7 +1532,9 @@
       "Lens package comparison"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules."
+     "scopeNote": "Medical content is general information, never diagnosis or treatment advice; patient-data flows must follow applicable health-privacy rules.",
+     "basePrice": 220,
+     "complexity": "standard"
     }
    ]
   },
@@ -1489,7 +1569,9 @@
       "Mortgage / affordability calculators"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "construction-builders-company",
@@ -1525,7 +1607,9 @@
       "Build-quote enquiry workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "architecture-interior-design-studio",
@@ -1561,7 +1645,9 @@
       "Consultation & site-visit booking"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "property-management-rental-portal",
@@ -1594,7 +1680,9 @@
       "Rent collection gateway hooks"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "housing-society-scheme-portal",
@@ -1626,7 +1714,9 @@
       "Document downloads (bylaws, NOC)"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "home-renovation-contracting",
@@ -1662,7 +1752,9 @@
       "Estimate request with photos"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "commercial-real-estate-coworking-space",
@@ -1698,7 +1790,9 @@
       "Tour booking workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "land-surveying-civil-engineering-firm",
@@ -1734,7 +1828,9 @@
       "Quote request with plot details"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "building-materials-hardware-supplier",
@@ -1766,7 +1862,9 @@
       "Site-delivery scheduling"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 220,
+     "complexity": "commerce"
     },
     {
      "id": "smart-home-automation-installer",
@@ -1802,7 +1900,9 @@
       "Demo & site-survey booking"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility."
+     "scopeNote": "Listing feeds, maps and agent workflows are scoped during quotation; property-law disclaimers remain the client’s responsibility.",
+     "basePrice": 220,
+     "complexity": "standard"
     }
    ]
   },
@@ -1837,7 +1937,9 @@
       "Student progress analytics"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "school-college-university-website",
@@ -1876,7 +1978,9 @@
       "Notice board / results area"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "coaching-center-tuition-academy",
@@ -1915,7 +2019,9 @@
       "Demo class booking"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "online-quiz-exam-preparation-portal",
@@ -1949,7 +2055,9 @@
       "Pass / bundle purchases"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "tutor-booking-live-classes-platform",
@@ -1982,7 +2090,9 @@
       "Payout-ready tutor accounts"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "digital-library-study-notes-portal",
@@ -2014,7 +2124,9 @@
       "Contributor uploads with review"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 220,
+     "complexity": "application"
     },
     {
      "id": "language-learning-website",
@@ -2046,7 +2158,9 @@
       "Vocabulary / flashcard tools"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 220,
+     "complexity": "application"
     },
     {
      "id": "kids-learning-educational-games-site",
@@ -2077,7 +2191,9 @@
       "No open chat / moderated interactions"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Child-privacy rules (COPPA / GDPR-K) shape accounts, chat and analytics; parental-consent flows are scoped separately."
+     "scopeNote": "Child-privacy rules (COPPA / GDPR-K) shape accounts, chat and analytics; parental-consent flows are scoped separately.",
+     "basePrice": 220,
+     "complexity": "application"
     },
     {
      "id": "vocational-technical-training-institute",
@@ -2114,7 +2230,9 @@
       "Placement success stories"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "academic-journal-research-publishing-site",
@@ -2151,7 +2269,9 @@
       "Peer-review status tracking"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately."
+     "scopeNote": "Course content, certifications and student-data policies are supplied by the institute; hosting scale for video is estimated separately.",
+     "basePrice": 220,
+     "complexity": "standard"
     }
    ]
   },
@@ -2186,7 +2306,9 @@
       "Coupon / loyalty support"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 200,
+     "complexity": "commerce"
     },
     {
      "id": "cafe-bakery-juice-bar-website",
@@ -2223,7 +2345,9 @@
       "Loyalty card info"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 200,
+     "complexity": "standard"
     },
     {
      "id": "hotel-resort-booking-website",
@@ -2256,7 +2380,9 @@
       "Guest review showcase"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "travel-agency-tour-packages",
@@ -2293,7 +2419,9 @@
       "Photo galleries per destination"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 200,
+     "complexity": "standard"
     },
     {
      "id": "catering-event-food-service",
@@ -2329,7 +2457,9 @@
       "Gallery of past events"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 200,
+     "complexity": "bookingCustom"
     },
     {
      "id": "cab-rent-a-car-transport-booking",
@@ -2362,7 +2492,9 @@
       "Corporate billing enquiries"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "cloud-kitchen-tiffin-delivery-service",
@@ -2391,7 +2523,9 @@
       "Cancel / pause subscription"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 200,
+     "complexity": "commerce"
     },
     {
      "id": "flight-bus-ticket-booking-portal",
@@ -2423,7 +2557,9 @@
       "PNR / booking management"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Agency or aggregator bookings need supplier/API agreements; fare rules and refunds remain supplier-controlled."
+     "scopeNote": "Agency or aggregator bookings need supplier/API agreements; fare rules and refunds remain supplier-controlled.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "hostel-guest-house-booking",
@@ -2455,7 +2591,9 @@
       "House rules & check-in info"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "food-blog-recipe-website",
@@ -2494,7 +2632,9 @@
       "Newsletter / recipe PDF opt-ins"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations."
+     "scopeNote": "Menus, rates and availability change seasonally; booking engines, channel managers and supplier APIs are scoped as integrations.",
+     "basePrice": 200,
+     "complexity": "standard"
     },
     {
      "id": "visa-immigration-consultancy",
@@ -2532,7 +2672,9 @@
       "Consultation booking with fees"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Immigration advice is regulated in many jurisdictions; the site presents services and books consultations only."
+     "scopeNote": "Immigration advice is regulated in many jurisdictions; the site presents services and books consultations only.",
+     "basePrice": 200,
+     "complexity": "standard"
     },
     {
      "id": "hajj-umrah-religious-tour-portal",
@@ -2571,7 +2713,9 @@
       "Installment payment info"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Only government-approved operators may sell Hajj/Umrah packages; approval numbers and refund rules must be displayed."
+     "scopeNote": "Only government-approved operators may sell Hajj/Umrah packages; approval numbers and refund rules must be displayed.",
+     "basePrice": 200,
+     "complexity": "standard"
     }
    ]
   },
@@ -2614,7 +2758,9 @@
       "Contact form with role filter"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "photography-videography-showcase",
@@ -2650,7 +2796,9 @@
       "Showreel embeds"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "blog-personal-magazine",
@@ -2687,7 +2835,9 @@
       "Newsletter integration"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "news-journalism-portal",
@@ -2720,7 +2870,9 @@
       "Archive search"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "application"
     },
     {
      "id": "link-in-bio-creator-landing-page",
@@ -2757,7 +2909,9 @@
       "Sponsorship enquiry CTA"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "podcast-audio-streaming-site",
@@ -2793,7 +2947,9 @@
       "Directory subscribe links"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "author-book-launch-website",
@@ -2830,7 +2986,9 @@
       "Launch-event calendar"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "music-artist-band-dj-website",
@@ -2868,7 +3026,9 @@
       "Booking enquiry form"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "graphic-design-branding-studio",
@@ -2904,7 +3064,9 @@
       "Project kickoff enquiry"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "video-editing-production-agency",
@@ -2940,7 +3102,9 @@
       "Turnaround & revision policy"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "influencer-media-kit-website",
@@ -2977,7 +3141,9 @@
       "Downloadable rate card"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "fan-club-community-forum",
@@ -3009,7 +3175,9 @@
       "Reputation & badge systems"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately."
+     "scopeNote": "Media galleries are optimized for fast loading; large video/audio hosting or streaming budgets are quoted separately.",
+     "basePrice": 150,
+     "complexity": "application"
     }
    ]
   },
@@ -3046,7 +3214,9 @@
       "Reminder notifications"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "application"
     },
     {
      "id": "fitness-gym-personal-trainer-site",
@@ -3084,7 +3254,9 @@
       "Free-trial pass requests"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "event-management-wedding-planner",
@@ -3121,7 +3293,9 @@
       "Date-availability enquiry"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "home-repair-plumbing-electrician",
@@ -3158,7 +3332,9 @@
       "Coverage-area checker"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "car-wash-auto-detailing-booking",
@@ -3189,7 +3365,9 @@
       "Subscription wash plans"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "application"
     },
     {
      "id": "cleaning-pest-control-services",
@@ -3226,7 +3404,9 @@
       "Pest warranty & safety sheets"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "laundry-dry-cleaning-pickup-delivery",
@@ -3257,7 +3437,9 @@
       "Family subscription plans"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "application"
     },
     {
      "id": "tailoring-custom-stitching-service",
@@ -3295,7 +3477,9 @@
       "Bulk (uniform) enquiries"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "moving-packers-shifting-service",
@@ -3332,7 +3516,9 @@
       "Move-day checklist downloads"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "gardening-landscaping-service",
@@ -3368,7 +3554,9 @@
       "Site-visit booking"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "appliance-repair-ac-maintenance",
@@ -3405,7 +3593,9 @@
       "Same-day booking flow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     },
     {
      "id": "photography-studio-event-booth-rental",
@@ -3443,7 +3633,9 @@
       "Backdrop / equipment lists"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons."
+     "scopeNote": "Service-area coverage, staff schedules and pricing policy are client-supplied; online payments for bookings are optional add-ons.",
+     "basePrice": 180,
+     "complexity": "bookingCustom"
     }
    ]
   },
@@ -3478,7 +3670,9 @@
       "Onboarding checklists"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 700,
+     "complexity": "application"
     },
     {
      "id": "crm-client-management-dashboard",
@@ -3513,7 +3707,9 @@
       "CSV import-export"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "data-collection-web-scraping-dashboard",
@@ -3545,7 +3741,9 @@
       "Rate-limit & retry controls"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Scraping must respect target-site terms, robots.txt and local law; the dashboard is built for permitted data collection only."
+     "scopeNote": "Scraping must respect target-site terms, robots.txt and local law; the dashboard is built for permitted data collection only.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "online-utility-free-tools-website-calculators-converters",
@@ -3576,7 +3774,9 @@
       "No-signup required flows"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "ai-tool-chatbot-integration-platform",
@@ -3608,7 +3808,9 @@
       "API keys with rate limits"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 500,
+     "complexity": "application"
     },
     {
      "id": "inventory-pos-point-of-sale-web-app",
@@ -3642,7 +3844,9 @@
       "Daily / monthly sales reports"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "project-management-team-task-tracker",
@@ -3674,7 +3878,9 @@
       "Progress & workload reports"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "invoice-billing-expense-tracker",
@@ -3706,7 +3912,9 @@
       "Multi-currency & tax rates"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "appointment-queue-management-system",
@@ -3738,7 +3946,9 @@
       "Daily load analytics"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "url-shortener-qr-code-generator",
@@ -3768,7 +3978,9 @@
       "Expiration / password rules"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "file-converter-pdf-utility-web-app",
@@ -3799,7 +4011,9 @@
       "Auto-deletion after retention window"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Conversions run on servers you control; size caps and file-retention windows are disclosed to users."
+     "scopeNote": "Conversions run on servers you control; size caps and file-retention windows are disclosed to users.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "social-media-scheduling-analytics-tool",
@@ -3830,7 +4044,9 @@
       "Cross-platform analytics"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "survey-poll-feedback-collection-app",
@@ -3862,7 +4078,9 @@
       "CSV / Sheets export"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "membership-paid-community-portal",
@@ -3893,7 +4111,9 @@
       "Churn-saving win-back flows"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "non-profit-charity-donation-website",
@@ -3933,7 +4153,9 @@
       "Tax-receipt info blocks"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Donation receipts, fund-usage disclosures and local charity registration rules remain the organization’s responsibility."
+     "scopeNote": "Donation receipts, fund-usage disclosures and local charity registration rules remain the organization’s responsibility.",
+     "basePrice": 450,
+     "complexity": "standard"
     },
     {
      "id": "classifieds-local-buy-sell-marketplace",
@@ -3965,7 +4187,9 @@
       "Report & moderation queue"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price."
+     "scopeNote": "Multi-tenant hosting, third-party API costs and data-protection compliance are quoted separately from the build price.",
+     "basePrice": 300,
+     "complexity": "application"
     }
    ]
   },
@@ -4002,7 +4226,9 @@
       "Test-drive scheduling"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "motorcycle-bike-showroom",
@@ -4038,7 +4264,9 @@
       "Service slot booking"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 200,
+     "complexity": "standard"
     },
     {
      "id": "driving-school-license-prep",
@@ -4075,7 +4303,9 @@
       "Student progress notes"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 200,
+     "complexity": "bookingCustom"
     },
     {
      "id": "auto-repair-mechanic-garage",
@@ -4112,7 +4342,9 @@
       "Repair status updates"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 200,
+     "complexity": "bookingCustom"
     },
     {
      "id": "ev-charging-station-locator",
@@ -4143,7 +4375,9 @@
       "Station host onboarding"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "fleet-vehicle-tracking-portal",
@@ -4174,7 +4408,9 @@
       "Device activation workflow"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Tracking features require driver-consent and local transport-law compliance; hardware costs are quoted separately."
+     "scopeNote": "Tracking features require driver-consent and local transport-law compliance; hardware costs are quoted separately.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "car-rental-comparison-aggregator",
@@ -4204,7 +4440,9 @@
       "Supplier commission engine"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "tire-battery-replacement-service",
@@ -4240,7 +4478,9 @@
       "Old-part (scrap) exchange info"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 200,
+     "complexity": "standard"
     },
     {
      "id": "heavy-machinery-tractor-rental",
@@ -4276,7 +4516,9 @@
       "Insured-transport notes"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 200,
+     "complexity": "standard"
     },
     {
      "id": "boat-yacht-marine-charter",
@@ -4313,7 +4555,9 @@
       "Deposit & damage policy display"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation."
+     "scopeNote": "Vehicle data feeds (VIN, listings, tracking APIs) and dealer-management integrations are scoped during quotation.",
+     "basePrice": 200,
+     "complexity": "standard"
     }
    ]
   },
@@ -4350,7 +4594,9 @@
       "Input ordering workflows"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Sensor/IoT integrations depend on on-farm hardware; agronomy advice copy must be reviewed by qualified staff."
+     "scopeNote": "Sensor/IoT integrations depend on on-farm hardware; agronomy advice copy must be reviewed by qualified staff.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "dairy-farm-fresh-milk-delivery",
@@ -4381,7 +4627,9 @@
       "Bulk (café) supply enquiries"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 180,
+     "complexity": "commerce"
     },
     {
      "id": "plant-nursery-gardening-store",
@@ -4412,7 +4660,9 @@
       "Delivery-safe packaging notes"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 180,
+     "complexity": "commerce"
     },
     {
      "id": "livestock-poultry-trading-site",
@@ -4448,7 +4698,9 @@
       "Verified-seller badges"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "pet-adoption-animal-shelter",
@@ -4479,7 +4731,9 @@
       "Donation gateway + wishlists"
      ],
      "pricingProfile": "application",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 250,
+     "complexity": "application"
     },
     {
      "id": "pet-grooming-boarding-daycare",
@@ -4517,7 +4771,9 @@
       "Medication & diet intake forms"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "organic-produce-farm-to-table-store",
@@ -4555,7 +4811,9 @@
       "CSA / community share plans"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 180,
+     "complexity": "commerce"
     },
     {
      "id": "recycling-waste-management-service",
@@ -4591,7 +4849,9 @@
       "Recycling impact counters"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 180,
+     "complexity": "standard"
     },
     {
      "id": "weather-forecast-climate-portal",
@@ -4622,7 +4882,9 @@
       "Severe-weather alert banners"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Forecast disclaimers and data-source attribution are required; official warnings always defer to national met services."
+     "scopeNote": "Forecast disclaimers and data-source attribution are required; official warnings always defer to national met services.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "water-filtration-ro-plant-service",
@@ -4658,7 +4920,9 @@
       "AMC (service) plan tables"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed."
+     "scopeNote": "IoT/sensor feeds and logistics integrations are scoped separately; seasonal content updates remain client-managed.",
+     "basePrice": 180,
+     "complexity": "standard"
     }
    ]
   },
@@ -4694,7 +4958,9 @@
       "Prize-pool displays"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "gaming-clan-guild-server-website",
@@ -4731,7 +4997,9 @@
       "Clip & highlight galleries"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "sports-club-cricket-football-academy",
@@ -4768,7 +5036,9 @@
       "Trial registration forms"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "live-score-match-stats-portal",
@@ -4800,7 +5070,9 @@
       "Data-provider integration (scoped)"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "cinema-concert-ticket-booking",
@@ -4830,7 +5102,9 @@
       "Refund / exchange rules display"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "ott-video-streaming-platform",
@@ -4861,7 +5135,9 @@
       "DRM / geo-restriction options"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Content licensing and DRM requirements are scoped separately; bandwidth costs scale with viewership."
+     "scopeNote": "Content licensing and DRM requirements are scoped separately; bandwidth costs scale with viewership.",
+     "basePrice": 600,
+     "complexity": "application"
     },
     {
      "id": "online-radio-live-broadcast-site",
@@ -4898,7 +5174,9 @@
       "Listener stats for sponsors"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "meme-humor-viral-content-site",
@@ -4936,7 +5214,9 @@
       "Takedown workflow"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 220,
+     "complexity": "standard"
     },
     {
      "id": "escape-room-gaming-zone-booking",
@@ -4972,7 +5252,9 @@
       "Gift vouchers"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 220,
+     "complexity": "bookingCustom"
     },
     {
      "id": "bowling-alley-arcade-center",
@@ -5008,7 +5290,9 @@
       "Membership / reload cards"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 220,
+     "complexity": "bookingCustom"
     },
     {
      "id": "fantasy-sports-league-platform",
@@ -5039,7 +5323,9 @@
       "Fair-play / multi-account checks"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Fantasy platforms must follow local gaming / real-money rules; age gating and fair-play controls are scoped carefully."
+     "scopeNote": "Fantasy platforms must follow local gaming / real-money rules; age gating and fair-play controls are scoped carefully.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "martial-arts-boxing-dojo",
@@ -5076,7 +5362,9 @@
       "Tournament registrations"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning."
+     "scopeNote": "Streaming bandwidth, DRM and content licensing are quoted separately; live features require capacity planning.",
+     "basePrice": 220,
+     "complexity": "standard"
     }
    ]
   },
@@ -5112,7 +5400,9 @@
       "Glossary & educational content"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Calculators are educational tools only; lending is referred to licensed institutions with required disclosures."
+     "scopeNote": "Calculators are educational tools only; lending is referred to licensed institutions with required disclosures.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "crowdfunding-fundraising-platform",
@@ -5143,7 +5433,9 @@
       "Withdrawal request approvals"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client."
+     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "crypto-portfolio-price-tracker",
@@ -5175,7 +5467,9 @@
       "No-custody disclaimers"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Displayed data is informational only and never trading advice; exchange APIs are integrated under their own terms."
+     "scopeNote": "Displayed data is informational only and never trading advice; exchange APIs are integrated under their own terms.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "nft-marketplace-minting-site",
@@ -5207,7 +5501,9 @@
       "Activity history & verification badges"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client."
+     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client.",
+     "basePrice": 500,
+     "complexity": "application"
     },
     {
      "id": "stock-market-trading-signal-dashboard",
@@ -5238,7 +5534,9 @@
       "Risk-disclaimer framework"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Signal services require regulator-compliant disclaimers; performance claims must be verifiable."
+     "scopeNote": "Signal services require regulator-compliant disclaimers; performance claims must be verifiable.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "currency-converter-forex-rates-site",
@@ -5269,7 +5567,9 @@
       "SEO landing pages per pair"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client."
+     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "microfinance-committee-chit-fund-app",
@@ -5300,7 +5600,9 @@
       "Role-based admin & audit logs"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Chit funds / micro-lending are regulated activities; member ledgers and legal compliance are client responsibilities."
+     "scopeNote": "Chit funds / micro-lending are regulated activities; member ledgers and legal compliance are client responsibilities.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "debt-collection-credit-repair-agency",
@@ -5337,7 +5639,9 @@
       "Compliance-first copy framework"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Collection and credit-repair practices are regulated; scripts and claims must follow local law."
+     "scopeNote": "Collection and credit-repair practices are regulated; scripts and claims must follow local law.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "payroll-employee-salary-portal",
@@ -5368,7 +5672,9 @@
       "Employee self-service login"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client."
+     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "personal-budget-expense-manager",
@@ -5405,7 +5711,9 @@
       "Monthly insight charts"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client."
+     "scopeNote": "Figures, calculators and dashboards are informational only; licensed advice, custody and regulatory compliance remain with the client.",
+     "basePrice": 350,
+     "complexity": "application"
     }
    ]
   },
@@ -5442,7 +5750,9 @@
       "Moderation & report tools"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Profiles, privacy and moderation follow local norms; verification reduces fraud but user screening remains the user’s responsibility."
+     "scopeNote": "Profiles, privacy and moderation follow local norms; verification reduces fraud but user screening remains the user’s responsibility.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "mosque-church-religious-community-site",
@@ -5481,7 +5791,9 @@
       "Donation gateway with purpose tags"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "alumni-association-reunion-portal",
@@ -5519,7 +5831,9 @@
       "Membership dues & donations"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "chamber-of-commerce-trade-union",
@@ -5557,7 +5871,9 @@
       "Circular / notice publishing"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "local-city-guide-business-directory",
@@ -5588,7 +5904,9 @@
       "Review & rating moderation"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "public-complaint-grievance-portal",
@@ -5619,7 +5937,9 @@
       "Anonymous filing option"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Grievance portals need SLA displays, reference numbers and data-protection compliance; outcomes remain with the responsible authority."
+     "scopeNote": "Grievance portals need SLA displays, reference numbers and data-protection compliance; outcomes remain with the responsible authority.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "volunteer-blood-donation-network",
@@ -5650,7 +5970,9 @@
       "Certificates & donation history"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Blood-donation eligibility and screening follow medical guidelines; the portal coordinates, it never certifies eligibility."
+     "scopeNote": "Blood-donation eligibility and screening follow medical guidelines; the portal coordinates, it never certifies eligibility.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "lost-found-community-portal",
@@ -5687,7 +6009,9 @@
       "Contact bridge without exposing numbers"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "neighborhood-watch-society-noticeboard",
@@ -5726,7 +6050,9 @@
       "Resident verification on join"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "political-campaign-candidate-site",
@@ -5764,7 +6090,9 @@
       "Press-kit & media contact"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Election advertising, spending disclosure and symbol usage follow the election commission rules of the jurisdiction."
+     "scopeNote": "Election advertising, spending disclosure and symbol usage follow the election commission rules of the jurisdiction.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "co-op-housing-utility-billing-portal",
@@ -5795,7 +6123,9 @@
       "Complaint ticketing & notices"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "senior-care-assisted-living-directory",
@@ -5833,7 +6163,9 @@
       "Tour / enquiry scheduling"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately."
+     "scopeNote": "Moderation policy, member-data privacy and local regulations are client responsibilities; moderation tooling is scoped separately.",
+     "basePrice": 200,
+     "complexity": "application"
     }
    ]
   },
@@ -5869,7 +6201,9 @@
       "Review & rating system"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 400,
+     "complexity": "application"
     },
     {
      "id": "job-board-resume-builder-portal",
@@ -5900,7 +6234,9 @@
       "Email alerts by keyword"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "online-auction-live-bidding-site",
@@ -5931,7 +6267,9 @@
       "Invoice & pickup coordination"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "web-hosting-domain-reseller-store",
@@ -5962,7 +6300,9 @@
       "Uptime & support SLA pages"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 250,
+     "complexity": "commerce"
     },
     {
      "id": "cybersecurity-it-support-agency",
@@ -5999,7 +6339,9 @@
       "Certification & partner badges"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "software-documentation-knowledge-base",
@@ -6031,7 +6373,9 @@
       "Feedback widgets per article"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "api-marketplace-developer-portal",
@@ -6062,7 +6406,9 @@
       "Status page & changelog"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 450,
+     "complexity": "application"
     },
     {
      "id": "yellow-pages-local-service-directory",
@@ -6093,7 +6439,9 @@
       "SEO landing pages per city-category"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "coworking-space-desk-booking",
@@ -6131,7 +6479,9 @@
       "Meeting-room credit rules"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "warehouse-cold-storage-rental",
@@ -6168,7 +6518,9 @@
       "Long-term lease enquiry flow"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "event-ticketing-qr-check-in-system",
@@ -6199,7 +6551,9 @@
       "Settlement reports for organizers"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "saas-product-waitlist-launch-page",
@@ -6237,7 +6591,9 @@
       "Launch-day announcement tooling"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "affiliate-marketing-coupon-deals-site",
@@ -6269,7 +6625,9 @@
       "Category & store SEO pages"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 280,
+     "complexity": "application"
     },
     {
      "id": "price-comparison-review-aggregator",
@@ -6300,7 +6658,9 @@
       "Buying-guide editorial templates"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 350,
+     "complexity": "application"
     },
     {
      "id": "textile-garment-export-factory-site",
@@ -6338,7 +6698,9 @@
       "Buyer enquiry workflows"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 250,
+     "complexity": "application"
     },
     {
      "id": "packaging-box-label-customizer",
@@ -6369,7 +6731,9 @@
       "Bulk trade enquiries"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately."
+     "scopeNote": "Feed formats, partner APIs and listing quality depend on client data; enterprise integrations are quoted separately.",
+     "basePrice": 350,
+     "complexity": "application"
     }
    ]
   },
@@ -6406,7 +6770,9 @@
       "Photo timeline sections"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Couple-supplied personal details are published only with their consent; guest data stays with the couple."
+     "scopeNote": "Couple-supplied personal details are published only with their consent; guest data stays with the couple.",
+     "basePrice": 200,
+     "complexity": "application"
     },
     {
      "id": "gift-basket-bouquet-flower-delivery",
@@ -6437,7 +6803,9 @@
       "Freshness / substitution policy"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "commerce"
     },
     {
      "id": "art-gallery-online-art-auctions",
@@ -6468,7 +6836,9 @@
       "Condition-report request workflow"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "antique-collectibles-vintage-store",
@@ -6499,7 +6869,9 @@
       "Consignment intake workflow"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "commerce"
     },
     {
      "id": "tattoo-piercing-studio-portfolio",
@@ -6536,7 +6908,9 @@
       "Age-limit notices"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "bookingCustom"
     },
     {
      "id": "life-coach-motivational-speaker-site",
@@ -6573,7 +6947,9 @@
       "Speaking-engagement enquiry form"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "bookingCustom"
     },
     {
      "id": "astrology-horoscope-numerology-site",
@@ -6606,7 +6982,9 @@
       "Clear non-guarantee disclaimers"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Presented for guidance and entertainment only; no medical, legal or financial guarantees; consumer-protection copy applies."
+     "scopeNote": "Presented for guidance and entertainment only; no medical, legal or financial guarantees; consumer-protection copy applies.",
+     "basePrice": 150,
+     "complexity": "application"
     },
     {
      "id": "book-club-reading-community",
@@ -6642,7 +7020,9 @@
       "Spoiler-safe discussion zones"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "genealogy-family-tree-builder",
@@ -6673,7 +7053,9 @@
       "Living-person privacy defaults"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 300,
+     "complexity": "application"
     },
     {
      "id": "memorial-tribute-website",
@@ -6711,7 +7093,9 @@
       "Private family access areas"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Delivered with sensitivity; content approvals rest with the family and takedown requests are honored promptly."
+     "scopeNote": "Delivered with sensitivity; content approvals rest with the family and takedown requests are honored promptly.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "interior-painting-wallpaper-service",
@@ -6747,7 +7131,9 @@
       "Before / after galleries"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "bookingCustom"
     },
     {
      "id": "custom-t-shirt-merch-print-on-demand",
@@ -6778,7 +7164,9 @@
       "Shipping estimates per region"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 250,
+     "complexity": "commerce"
     },
     {
      "id": "watch-luxury-pen-accessories-store",
@@ -6815,7 +7203,9 @@
       "Gift wrapping & engraving options"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "commerce"
     },
     {
      "id": "perfume-fragrance-boutique",
@@ -6852,7 +7242,9 @@
       "Refill / engraving services"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "commerce"
     },
     {
      "id": "baby-gear-toy-rental-store",
@@ -6889,7 +7281,9 @@
       "Age-appropriate filters"
      ],
      "pricingProfile": "commerce",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "commerce"
     },
     {
      "id": "maternity-parenting-advice-blog",
@@ -6926,7 +7320,9 @@
       "Medical-review disclaimers"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "dietitian-nutritionist-meal-planner",
@@ -6957,7 +7353,9 @@
       "Evidence-based content standards"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Nutrition content is general guidance, not medical advice; client health data must be handled under privacy rules."
+     "scopeNote": "Nutrition content is general guidance, not medical advice; client health data must be handled under privacy rules.",
+     "basePrice": 150,
+     "complexity": "application"
     },
     {
      "id": "yoga-meditation-mindfulness-studio",
@@ -6994,7 +7392,9 @@
       "Instructor certification displays"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "bookingCustom"
     },
     {
      "id": "dance-music-acting-academy",
@@ -7031,7 +7431,9 @@
       "Exam / grade registration help"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "bookingCustom"
     },
     {
      "id": "career-counseling-study-abroad-agency",
@@ -7067,7 +7469,9 @@
       "Document checklist downloads"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "translation-localization-agency",
@@ -7104,7 +7508,9 @@
       "NDA & confidentiality blocks"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "voiceover-audio-production-studio",
@@ -7141,7 +7547,9 @@
       "IVR / e-learning sample packs"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "3d-printing-prototyping-service",
@@ -7172,7 +7580,9 @@
       "IP / NDA reassurance blocks"
      ],
      "pricingProfile": "application",
-     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review."
+     "scopeNote": "Personalization (names, dates, media) is client-supplied; regulated claims (health, legal, investigation) require client-side compliance review.",
+     "basePrice": 150,
+     "complexity": "application"
     },
     {
      "id": "drone-photography-mapping-service",
@@ -7209,7 +7619,9 @@
       "Regulatory / permission transparency"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Drone operations require aviation-permission compliance; footage deliverables and no-fly constraints are scoped per mission."
+     "scopeNote": "Drone operations require aviation-permission compliance; footage deliverables and no-fly constraints are scoped per mission.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "private-investigator-background-check",
@@ -7246,7 +7658,9 @@
       "Legal-boundary content blocks"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Investigation services operate under licensing and privacy law; the website never promises illegal surveillance or guaranteed outcomes."
+     "scopeNote": "Investigation services operate under licensing and privacy law; the website never promises illegal surveillance or guaranteed outcomes.",
+     "basePrice": 150,
+     "complexity": "standard"
     },
     {
      "id": "locksmith-emergency-key-service",
@@ -7283,7 +7697,9 @@
       "ID-verification on service (anti-fraud)"
      ],
      "pricingProfile": "brochure",
-     "scopeNote": "Emergency-response claims (arrival windows) must be accurate and verifiable; locksmith licensing varies by city."
+     "scopeNote": "Emergency-response claims (arrival windows) must be accurate and verifiable; locksmith licensing varies by city.",
+     "basePrice": 150,
+     "complexity": "standard"
     }
    ]
   }

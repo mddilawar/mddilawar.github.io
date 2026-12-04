@@ -17,14 +17,34 @@ WHATSAPP_NUMBER: '923040010809' // international digits only; no + or spaces
 CURRENCY: 'USD'
 ```
 
-`PRICING` in the same config object defines three tiers for each scope family (`brochure`, `commerce`, `application`). Update `price`, `delivery`, and `scope` there to change all relevant offerings consistently. `PRICE_NOTE` is displayed with estimates.
+`PRICING` in the same config object defines three tiers for each scope family (`brochure`, `commerce`, `application`) used by catalog answers in the chat. `PRICE_NOTE` is displayed with estimates.
+
+### Live quote engine (`PRICING_CONFIG`)
+
+The order form computes a **real-time estimate** while requirements change:
+
+```
+Total_Build_Cost = Math.round((B + P_extra + F_add + API_add) * M)
+Ongoing_Cost     = Maint_Cost + Domain_Cost + Hosting_Cost
+Grand_Total_Now  = Total_Build_Cost + Ongoing_Cost
+```
+
+- **B (base)** resolves per subcategory (`basePrice` in `knowledge.json`) → `PRICING_CONFIG.CATEGORY_BASE` → `FALLBACK_BASE`.
+- **P_extra**: `max(0, selected pages + extra custom pages − INCLUDED_PAGES) × PER_EXTRA_PAGE`.
+- **F_add**: priced feature checkboxes (core list + expandable "More features" group) from `FEATURE_PRICES`.
+- **API_add**: expandable third-party integration charges (`API_PRICES`); provider usage fees are noted separately.
+- **M**: `COMPLEXITY_MULTIPLIER` by subcategory complexity (standard / booking-custom / e-commerce / web-app) × optional `RUSH_MULTIPLIER`.
+- **Ongoing**: maintenance (none / monthly / yearly / lifetime with scope note), domain and hosting reference tiers (`DOMAINS` / `HOSTING`, based on publicly listed Namecheap / Hostinger rates, marked configurable and subject to change).
+- **Currency toggle**: live USD ⇄ PKR via `USD_TO_PKR_RATE`; the summary carries both. **Apni Marzi ki Price**: the customer's own budget field appears alongside the auto estimate in the UI and the summary.
+
+All rates here are provisional planning values — edit them in one place. The pure formula lives in `core.calculateQuote` and is unit-tested against hand-computed cases.
 
 **Important:** The initial USD amounts and delivery ranges are provisional planning examples, not owner-approved published prices, contracts, or agreed rates. Review and set your actual rates before using the assistant commercially. All replies clearly qualify this. Hosting/domains, paid services, taxes, regulated-industry compliance and complex integrations are excluded unless separately agreed. Healthcare, finance, payment and data-collection projects require additional scoping; their presence in the catalog is not a compliance or capability guarantee.
 
 ## Files
 
-- `config.js`: WhatsApp number, currency, pricing tiers, delivery ranges, scope disclaimers.
-- `knowledge.json`: hierarchical catalog — 16 main categories whose 208 subcategory entries each carry a unique ID, exact name, aliases, suggested pages, feature list, scope note and a `pricingProfile` reference. `tests/fixtures/chatbot-taxonomy.json` is the authoritative name list; unit tests verify the catalog matches it exactly, in order.
+- `config.js`: WhatsApp number, currency, tier tables, and the centralized `PRICING_CONFIG` (base/fallback prices, page & feature & API add-ons, multipliers, maintenance/domain/hosting options, `USD_TO_PKR_RATE`, uploads path, optional upload webhook URL).
+- `knowledge.json`: hierarchical catalog — 16 main categories whose 208 subcategory entries each carry a unique ID, exact name, aliases, suggested pages, feature list, scope note, a `pricingProfile` reference, plus `basePrice` and `complexity` for the live quote engine. `tests/fixtures/chatbot-taxonomy.json` is the authoritative name list; unit tests verify the catalog matches it exactly, in order.
 - `core.js`: pure matching, intent detection, response formatting, order summaries and URL encoding. Also usable from Node for tests.
 - `widget.js`: isolated UI, lazy catalog loading, conversation, native dialog behavior, quote form and WhatsApp links.
 - `widget.css`: shadow-scoped styles only.
@@ -39,18 +59,21 @@ To add an offering, add a subcategory record under its main category in `knowled
 - Multiple confidently matched offerings can be answered in the same turn; broad/ambiguous matches offer choices and a human handoff.
 - Unknown questions and explicit human/representative/developer requests offer **Chat on WhatsApp** with the user's question encoded in the pre-filled message.
 - Order/buy/hire/book/quote intent switches to the in-chat project form. This is not an accepted order or confirmed rate.
+- Matched answers show **separate, distinct "Main category" and "Subcategory" chips**: the main-category chip lists that category's subcategories; the subcategory chip re-answers that type; a third chip opens the live-estimate form preselected.
 
 As a local rules-based assistant, this is not universal natural-language understanding. For unusual phrasing, add an alias or let the client use the visible WhatsApp handoff.
 
 ## Quote form and attachments
 
-The form includes full name, WhatsApp number, **dependent Main Category -> Subcategory dropdowns** (covering all 16 categories and 208 subcategories plus `Custom`), page and feature checkboxes, budget/currency text, custom requirements, and an optional document/image selector. Fields have length limits, required validation, category/subcategory pair validation and basic phone validation (not number ownership verification).
+The form includes full name, WhatsApp number, **dependent Main Category -> Subcategory dropdowns** (all 16 categories / 208 subcategories + `Custom`), a **sticky live-estimate panel with USD ⇄ PKR toggle**, page checkboxes plus an extra-custom-pages count, core feature checkboxes, expandable **More features** and **Third-party API integrations** groups, a rush toggle, maintenance/domain/hosting selectors, **Apni Marzi ki Price (client budget)**, custom requirements, and the document/image selector with a **File Pass** field. Fields have length limits, required validation, category/subcategory pair validation and basic phone validation (not number ownership verification).
 
 Allowed files: `.doc`, `.docx`, `.pdf`, `.txt`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif`, `.heic`, up to 10 MB. This is a **local file selection**, not a file transfer. The app does not read file bytes, upload the file, or inspect its contents. Extension/size validation is a convenience, not malware scanning.
 
-On submit, the client reviews a complete summary in the chat containing **Name, Category and Subcategory**, pages, features, budget, notes and the selected filename. The **Send Order via WhatsApp** link contains all of it, pre-filled. When a file is selected, immediately above this button is:
+On submit, the client reviews a complete summary in the chat containing **Name, Category, Subcategory**, pages (+ extra custom pages), features, API integrations, rush flag, maintenance/domain/hosting selections, the **auto estimate** (USD and approx PKR at the reference rate), **Apni Marzi ki Price**, notes and the file block (`File Name`, `Locked Status: Yes (File Pass Protected)`, `File Pass`, `Upload Reference: UP-YYYYMMDD-XXXXXXXX`, `Target Path / Reference: assets/chatbot/uploads/<ref>-<filename>`). The **Send Order via WhatsApp** link contains all of it, pre-filled. Without a file the summary shows `File Name: None` / `Locked Status: No file selected`. When a file is selected, immediately above this button is:
 
 > Please attach your selected file ([filename]) directly in the WhatsApp chat after it opens.
+
+**File Pass & upload architecture (safe by default):** static GitHub Pages cannot safely store a write token in client code, so `UPLOAD_WEBHOOK_URL` in `config.js` is **empty by default**: no upload happens and no network call is made — the file is attached manually in WhatsApp and matched via the File Pass/reference. If the operator later runs their own authenticated commit endpoint (e.g. a GitHub Action backend), setting the URL makes the browser POST the file plus `uploadRef`/`filePass`/`targetPath` there. **Never put a GitHub token or any secret in this frontend file**; the endpoint must authenticate itself.
 
 WhatsApp links open a new tab with `noopener noreferrer`. They do not send anything automatically. The client must review/send the message and attach the actual file in WhatsApp. Encoding preserves spaces, newlines, punctuation and Unicode. Receiving a message or an attachment cannot be verified by this frontend.
 
@@ -80,7 +103,7 @@ BROWSER_EXECUTABLE_PATH=/path/to/chromium node tests/chatbot.browser.cjs
 BROWSER_EXECUTABLE_PATH=/path/to/chromium node tests/motion.browser.cjs
 ```
 
-`TEST_URL` can override `http://127.0.0.1:8000/`. `BROWSER_ARGS` can supply environment-specific flags. Unit tests resolve and search every catalog record and validate tiers, multi-type questions, follow-ups, intent routing, summaries and WhatsApp encoding. Browser tests cover lazy loading, unchanged desktop photo/layout, structured replies, safe user text, human fallback, auto-opening form, type/phone/file validation, attachment reminder placement, complete summaries, no-file submission, keyboard focus, full-height mobile sizing, reduced motion, failed-fetch retry and absence of third-party API/upload requests. Existing motion/responsiveness regression tests also remain applicable.
+`TEST_URL` can override `http://127.0.0.1:8000/`. `BROWSER_ARGS` can supply environment-specific flags. Unit tests resolve and search every catalog record and validate tiers, multi-type questions, follow-ups, intent routing, summaries and WhatsApp encoding. Browser tests cover lazy loading, unchanged desktop photo/layout, structured replies, safe user text, human fallback, auto-opening form, type/phone/file-pass validation, attachment reminder placement, complete summaries, no-file submission, keyboard focus, full-height mobile sizing, reduced motion, failed-fetch retry and absence of third-party API/upload requests. Existing motion/responsiveness regression tests also remain applicable.
 
 Manual checks on physical iOS/Android devices are still recommended for native select behavior, virtual keyboard sizing and the final WhatsApp app handoff.
 
@@ -96,3 +119,9 @@ Any existing "Contact", "Contact Me" or "Hire Me" link/button anywhere in the pa
 ## Catalog structure
 
 `knowledge.json` uses schema 2: `{ schema: 2, categories: [{ name, subcategories: [{ id, name, aliases, pages, features, pricingProfile, scopeNote }] }] }`. `core.flattenCatalog` validates the whole hierarchy (counts, sizes, duplicate names/IDs) and flattens it into the searchable type list used by matching, descriptions and the form. Category-level queries (e.g. "real estate", "healthcare") surface that category's subcategories as choice chips; partial category words yield to specific aliases.
+
+## Live pricing upgrade (this revision)
+
+- Formula implemented exactly as specified, centralized in `PRICING_CONFIG` (config.js) with the pure calculation in `core.calculateQuote`; the widget recomputes **immediately** on every form `input`/`change` event (no animation-frame deferral, no layout thrash — a sticky panel, no continuous loops).
+- `knowledge.json` gained `basePrice` (150–800 USD band; subcategory overrides over category defaults) and `complexity` (`standard`, `bookingCustom`, `commerce`, `application`) for all 208 subcategories; `flattenCatalog` validates and carries both fields, with `CATEGORY_BASE` → `FALLBACK_BASE` as the documented fallback chain.
+- Lifetime maintenance shows what it covers (fixes/updates to delivered modules) vs. what stays separate (new modules, redesigns, third-party fees). Domain/hosting reference tiers are marked as based on publicly listed Namecheap/Hostinger rates, configurable and subject to change.

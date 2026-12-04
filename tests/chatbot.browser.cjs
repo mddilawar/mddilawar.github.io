@@ -32,6 +32,15 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     const reply = page.locator('#portfolio-chat-widget .received').last();
     assert.match(await reply.textContent(), /Doctor \/ Personal Clinic Website/);
     for (const term of ['Category: Healthcare & Medical', 'Suggested pages', 'Key features', 'USD 150', 'Starter', 'Business', 'Custom', 'working days', 'Provisional']) assert.ok((await reply.textContent()).includes(term), term);
+    // Main category and subcategory are separate, distinct controls in chat replies.
+    const lastReply = page.locator('#portfolio-chat-widget .received').last();
+    assert.ok(await lastReply.getByRole('button', { name: 'Main category: Healthcare & Medical' }).isVisible());
+    assert.ok(await lastReply.getByRole('button', { name: 'Subcategory: Doctor / Personal Clinic Website' }).isVisible());
+    assert.ok(await lastReply.getByRole('button', { name: 'Live estimate & order' }).isVisible());
+    await lastReply.getByRole('button', { name: 'Main category: Healthcare & Medical' }).click();
+    const categoryReply = page.locator('#portfolio-chat-widget .received').last();
+    assert.match(await categoryReply.textContent(), /Main category: Healthcare & Medical\n10 subcategories/);
+    assert.equal(await categoryReply.getByRole('button', { name: 'Dental Clinic & Orthodontics Site' }).count(), 1);
     await ask('how long?');
     assert.match(await page.locator('#portfolio-chat-widget .received').last().textContent(), /Doctor \/ Personal Clinic Website/);
     await ask('<img src=x onerror=alert(1)> quantum teleportation');
@@ -54,14 +63,52 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await mainCat.selectOption({ label: 'Education & E-Learning' });
     assert.equal(await subCat.inputValue(), '');
     assert.equal(await subCat.locator('option').count(), 12, 'Placeholder + 10 subcategories + Custom');
-    await page.getByRole('button', { name: 'Review WhatsApp summary' }).click();
-    assert.equal(await subCat.evaluate(e => e.validity.valid), false, 'Subcategory is required');
     await subCat.selectOption({ label: 'Learning Management System (LMS)' });
+    // ---- Live quote engine -----------------------------------------------------
+    const kb = await (await page.request.get(`${base}assets/chatbot/knowledge.json`)).json();
+    const dental = kb.categories.flatMap(c => c.subcategories).find(s => s.name === 'Dental Clinic & Orthodontics Site');
+    await mainCat.selectOption({ label: 'Healthcare & Medical' });
+    await subCat.selectOption({ label: 'Dental Clinic & Orthodontics Site' });
+    const estimate = page.locator('#portfolio-chat-widget .estimate');
+    await estimate.getByText('Grand total (now)').waitFor();
+    const initial = await page.evaluate(basePrice => {
+      const pc = window.PortfolioChatConfig.PRICING_CONFIG;
+      return Math.round(basePrice * pc.COMPLEXITY_MULTIPLIER.standard);
+    }, dental.basePrice);
+    assert.ok((await estimate.textContent()).includes(`$${initial.toLocaleString('en-US')}`), 'Base-only estimate');
+    // Requirements change -> live recalculation (extra pages, expanded features, APIs, rush, ongoing).
+    await page.getByLabel('Home', { exact: true }).check();
+    await page.getByLabel('Booking', { exact: true }).check();
+    await page.getByLabel('Extra custom pages').fill('3');
+    await page.getByLabel('Payment gateway', { exact: true }).check();
+    await page.getByText('More features (multilingual, analytics, security…)').click();
+    await page.getByLabel('Analytics & reporting', { exact: true }).check();
+    await page.getByText('Third-party API integrations (optional)').click();
+    await page.getByLabel('Maps / Geolocation', { exact: true }).check();
+    await page.getByLabel('Rush / urgent delivery', { exact: false }).check();
+    await page.getByLabel('Maintenance & support', { exact: false }).selectOption('yearly');
+    await page.getByText('Domain & hosting (billed separately)').click();
+    await page.getByLabel('Domain', { exact: false }).selectOption('com1y');
+    await page.getByLabel('Hosting', { exact: false }).selectOption('h1y');
+    const expected = await page.evaluate(({ basePrice, complexity }) => {
+      const pc = window.PortfolioChatConfig.PRICING_CONFIG;
+      const extra = Math.max(0, 2 + 3 - pc.INCLUDED_PAGES) * pc.PER_EXTRA_PAGE;
+      const feat = pc.FEATURE_PRICES['Payment gateway'] + pc.FEATURE_PRICES['Analytics & reporting'];
+      const api = pc.API_PRICES['Maps / Geolocation'];
+      const build = Math.round((basePrice + extra + feat + api) * pc.COMPLEXITY_MULTIPLIER[complexity] * pc.RUSH_MULTIPLIER);
+      const ongoing = pc.MAINTENANCE.yearly.price + pc.DOMAINS.com1y.price + pc.HOSTING.h1y.price;
+      return { grand: build + ongoing, pkr: Math.round((build + ongoing) * pc.USD_TO_PKR_RATE) };
+    }, { basePrice: dental.basePrice, complexity: dental.complexity });
+    assert.ok((await estimate.textContent()).includes(`$${expected.grand.toLocaleString('en-US')}`), 'Live grand total after requirement changes');
+    // Currency toggle converts the same quote to PKR and back.
+    await page.locator('#portfolio-chat-widget .currency-btn[data-currency="PKR"]').click();
+    assert.ok((await estimate.textContent()).includes(`PKR ${expected.pkr.toLocaleString('en-US')}`), 'PKR conversion');
+    await page.locator('#portfolio-chat-widget .currency-btn[data-currency="USD"]').click();
+    assert.ok((await estimate.textContent()).includes(`$${expected.grand.toLocaleString('en-US')}`));
+    // ---- Remaining form fields, file pass and summary --------------------------
     const name = page.getByLabel('Full name', { exact: true });
     await name.fill('Test Client'); await page.getByLabel('WhatsApp number', { exact: true }).fill('+92 300 1234567');
-    await page.getByLabel('Home', { exact: true }).check();
-    await page.getByLabel('Payment gateway', { exact: true }).check();
-    await page.getByLabel('Estimated / agreed budget').fill('USD 800 — estimated');
+    await page.getByLabel('Apni Marzi ki Price', { exact: false }).fill('USD 800 — estimated');
     await page.getByLabel('Custom requirements', { exact: true }).fill('Booking & reminders <script>alert(1)</script>');
     const attachment = page.getByLabel('Project document or image');
     await attachment.setInputFiles({ name: 'requirements.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('test') });
@@ -69,11 +116,17 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await attachment.setInputFiles({ name: 'requirements.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF test') });
     assert.equal(await attachment.evaluate(e => e.validity.valid), true);
     await page.getByRole('button', { name: 'Review WhatsApp summary' }).click();
+    const filePass = page.getByLabel('File Pass', { exact: false });
+    assert.equal(await filePass.evaluate(e => e.validity.valid), false, 'File Pass required when a file is attached');
+    await filePass.fill('4-8-2');
+    await page.getByRole('button', { name: 'Review WhatsApp summary' }).click();
     const orderLink = page.getByRole('link', { name: 'Send Order via WhatsApp', exact: false });
     await orderLink.waitFor();
     const orderURL = new URL(await orderLink.getAttribute('href'));
     const summary = orderURL.searchParams.get('text');
-    for (const value of ['Test Client', '+92 300 1234567', 'Category: Education & E-Learning', 'Subcategory: Learning Management System (LMS)', 'Home', 'Payment gateway', 'USD 800', 'Booking & reminders <script>alert(1)</script>', 'requirements.pdf']) assert.ok(summary.includes(value), value);
+    const uploadRef = summary.match(/Upload Reference: (UP-\d+-[0-9A-F]+)/)?.[1];
+    assert.ok(uploadRef, 'Upload reference present');
+    for (const value of ['Test Client', '+92 300 1234567', 'Category: Healthcare & Medical', 'Subcategory: Dental Clinic & Orthodontics Site', 'Home, Booking (+3 extra custom pages)', 'Payment gateway', 'Analytics & reporting', 'Maps / Geolocation', 'Rush delivery: Yes', 'Maintenance: Yearly maintenance — USD 300 / year', 'Domain: .com — 1 year (Namecheap reference) — USD 12', 'Hosting: Shared starter — 1 year (Hostinger reference) — USD 42', `Auto estimate (provisional): USD ${expected.grand.toLocaleString('en-US')} grand total now`, 'approx PKR', 'Apni Marzi ki Price (client budget): USD 800', 'Booking & reminders <script>alert(1)</script>', 'File Name: requirements.pdf', 'Locked Status: Yes (File Pass Protected)', 'File Pass: 4-8-2', `Target Path / Reference: assets/chatbot/uploads/${uploadRef}-requirements.pdf`]) assert.ok(summary.includes(value), value);
     assert.equal(await page.locator('#portfolio-chat-widget .received script').count(), 0);
     const reminder = page.locator('#portfolio-chat-widget .file-reminder');
     assert.equal(await reminder.textContent(), 'Please attach your selected file (requirements.pdf) directly in the WhatsApp chat after it opens.');
@@ -84,7 +137,7 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await open.click();
     assert.equal(await page.getByRole('link', { name: 'Send Order via WhatsApp', exact: false }).count(), 1, 'Conversation persists while tab stays open');
     await page.waitForTimeout(300); // let the entry animation settle for the QA screenshot
-    await page.screenshot({ path: '.cache/qa/chat-desktop.png' });
+    await page.screenshot({ path: '.cache/qa/chat-desktop.png', animations: 'disabled' });
     await page.getByRole('button', { name: 'Close project assistant' }).click();
     // Contact-triggered auto-open: original link action preserved, 5000 ms timer, welcome message.
     const contact = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -146,17 +199,19 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     const mobileSummary = new URL(await mobileOrder.getAttribute('href')).searchParams.get('text');
     assert.ok(mobileSummary.includes('Category: Custom'));
     assert.ok(mobileSummary.includes('Subcategory: Custom'));
-    assert.ok(mobileSummary.includes('Selected file: None'));
+    assert.ok(mobileSummary.includes('Auto estimate (provisional): USD'));
+    assert.ok(mobileSummary.includes('File Name: None'));
+    assert.ok(mobileSummary.includes('Locked Status: No file selected'));
     assert.equal(await mobile.locator('#portfolio-chat-widget .file-reminder').count(), 0);
     await mobile.setViewportSize({ width: 390, height: 844 });
     await mobile.waitForTimeout(300); // let the layout settle for the QA screenshot
-    await mobile.screenshot({ path: '.cache/qa/chat-mobile.png' });
+    await mobile.screenshot({ path: '.cache/qa/chat-mobile.png', animations: 'disabled' });
     await mobile.getByRole('button', { name: 'Close project assistant' }).tap();
     await mobile.emulateMedia({ reducedMotion: 'reduce' });
     await mobile.getByRole('button', { name: 'Open project assistant' }).tap();
     assert.equal(await mobile.locator('#portfolio-chat-widget dialog').evaluate(e => getComputedStyle(e).animationName), 'none');
     assert.deepEqual(errors, [], 'No runtime errors');
-    assert.deepEqual(external, [], 'No third-party AI/API or file upload requests');
-    console.log('PASS: lazy local KB, unchanged desktop layout, structured multi-question answers, context, XSS safety, human/uncertain handoff, automatic form with dependent category->subcategory selects, validation, file handling/reminder, encoded summaries, no-file submission, contact-click 5000 ms auto-open with reset + preserved link action, keyboard focus, mobile modal sizing, reduced motion, failed fetch retry, and no external API requests.');
+    assert.deepEqual(external, [], 'No third-party AI/API, upload or webhook requests');
+    console.log('PASS: lazy local KB, unchanged desktop layout, structured multi-question answers, main-category/subcategory chips, context, XSS safety, human/uncertain handoff, dependent category->subcategory selects, live quote engine (extra pages, expanded features, APIs, rush, maintenance, domain/hosting, USD<->PKR toggle), Apni Marzi ki Price, file pass + upload reference summary, exact file reminder, no-file submission, contact-click 5000 ms auto-open with reset + preserved link action, keyboard focus, mobile modal sizing, reduced motion, failed fetch retry, and no external API/upload requests.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

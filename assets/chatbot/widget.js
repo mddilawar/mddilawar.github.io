@@ -3,7 +3,8 @@
   'use strict';
   const config = window.PortfolioChatConfig;
   const core = window.PortfolioChatCore;
-  if (!config || !core) return;
+  if (!config || !core || !config.PRICING_CONFIG) return;
+  const pc = config.PRICING_CONFIG;
   const base = new URL('.', document.currentScript.src);
   const host = document.createElement('div');
   host.id = 'portfolio-chat-widget';
@@ -35,13 +36,34 @@
           <label>Main category <select name="mainCategory" id="order-category" required aria-describedby="type-hint"><option value="" selected disabled>Choose a main category…</option></select></label>
           <label>Subcategory / website type <select name="subcategory" id="order-subcategory" required disabled aria-describedby="type-hint"><option value="" selected disabled>Choose a main category first…</option></select></label>
           <p id="type-hint" class="hint">Pick a main category, then a matching subcategory. Choose Custom if your project is not listed.</p>
+          <div class="estimate" aria-live="polite" aria-label="Live price estimate">
+            <div class="estimate-head"><strong>Live estimate</strong>
+              <span class="currency-toggle" role="group" aria-label="Estimate currency">
+                <button type="button" class="currency-btn" data-currency="USD" aria-pressed="true">USD $</button>
+                <button type="button" class="currency-btn" data-currency="PKR" aria-pressed="false">PKR ₨</button>
+              </span>
+            </div>
+            <div class="estimate-rows"></div>
+            <p class="hint estimate-note">${pc.RATES_NOTE}</p>
+          </div>
           <fieldset class="pages"><legend>Required pages</legend></fieldset>
-          <fieldset class="features"><legend>Required features</legend></fieldset>
-          <label>Estimated / agreed budget <input name="budget" maxlength="80" placeholder="e.g. USD 500 — estimated" aria-describedby="budget-hint"></label>
-          <p id="budget-hint" class="hint">Include currency. Any agreed rate must be confirmed with the developer.</p>
+          <fieldset class="features"><legend>Features &amp; requirements</legend></fieldset>
+          <details class="extra-group"><summary>More features (multilingual, analytics, security…)</summary><div class="extra-group-body"></div></details>
+          <details class="extra-group"><summary>Third-party API integrations (optional)</summary><div class="extra-group-body"></div><p class="hint">${pc.API_NOTE}</p></details>
+          <label class="check rush-check"><input type="checkbox" name="rush"> Rush / urgent delivery (priority build, +${Math.round((pc.RUSH_MULTIPLIER - 1) * 100)}%)</label>
+          <label>Maintenance &amp; support <select name="maintenance" id="order-maintenance" required></select></label>
+          <p class="hint maintenance-note" aria-live="polite"></p>
+          <details class="extra-group"><summary>Domain &amp; hosting (billed separately)</summary><div class="extra-group-body">
+            <label>Domain <select name="domain" id="order-domain"></select></label>
+            <label>Hosting <select name="hosting" id="order-hosting"></select></label>
+          </div><p class="hint">${pc.RATES_NOTE}</p></details>
+          <label>Apni Marzi ki Price (your own budget) <input name="budget" maxlength="80" placeholder="e.g. USD 500 — estimated" aria-describedby="budget-hint"></label>
+          <p id="budget-hint" class="hint">Optional. Your own budget is shown alongside the auto estimate. Include currency. Any agreed rate must be confirmed with the developer.</p>
           <label>Custom requirements <textarea name="notes" rows="4" maxlength="1000" placeholder="Your goals, extra pages, integrations or timeline…"></textarea></label>
           <label>Project document or image <input name="attachment" type="file" accept=".doc,.docx,.pdf,.txt,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic"></label>
-          <p class="hint">Optional · up to 10 MB. Only the filename goes into your summary. No file is uploaded, read or stored by this site.</p>
+          <label>File Pass (locks your package) <input name="filePass" maxlength="40" autocomplete="off" aria-describedby="filepass-hint"></label>
+          <p id="filepass-hint" class="hint">If you attach a file, enter a pass/reference so the developer can match it. Only the pass text goes into the WhatsApp summary; the file itself is never uploaded, read or stored by this site.</p>
+          <p class="hint">Optional file · up to 10 MB · doc/docx/pdf/txt/images. Only the filename goes into your summary.</p>
           <p class="form-error" role="alert"></p>
           <button type="submit" class="primary">Review WhatsApp summary</button>
         </form>
@@ -51,9 +73,12 @@
   const launcher = $('.launcher'), dialog = $('dialog'), log = $('.messages');
   const input = $('#chat-question'), composer = $('.composer'), orderForm = $('.order-form');
   const categorySelect = $('#order-category'), subcategorySelect = $('#order-subcategory');
+  const maintenanceSelect = $('#order-maintenance'), domainSelect = $('#order-domain'), hostingSelect = $('#order-hosting');
+  const estimateBox = $('.estimate'), estimateRows = $('.estimate-rows'), maintenanceNote = $('.maintenance-note');
   const mobile = matchMedia('(max-width: 600px)');
   let categories = [], types = [], loading = null, lastType = null, lastQuestion = '', pending = false, greeted = false;
   let contactTimer = null, welcomePending = false;
+  let quoteCurrency = 'USD', lastQuote = null, lastSelection = null;
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -110,15 +135,36 @@
     categorySelect.append(custom);
     subcategorySelect.replaceChildren(placeholder);
     subcategorySelect.disabled = true;
-    const checks = (selector, name, values) => {
+    const checks = (parent, name, values) => {
       values.forEach(value => {
         const label = el('label', 'check');
         const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.name = name; checkbox.value = value;
-        label.append(checkbox, document.createTextNode(value)); $(selector).append(label);
+        label.append(checkbox, document.createTextNode(value)); parent.append(label);
       });
     };
-    checks('.pages', 'pages', ['Home', 'About', 'Services', 'Products / Shop', 'Booking', 'Blog', 'Dashboard / Admin', 'Contact']);
-    checks('.features', 'features', ['Responsive design', 'Payment gateway', 'WhatsApp integration', 'SEO', 'User accounts', 'Dashboard', 'Automation', 'AI integration']);
+    checks($('.pages'), 'pages', ['Home', 'About', 'Services', 'Products / Shop', 'Booking', 'Blog', 'Dashboard / Admin', 'Contact']);
+    const extraPages = el('label', 'extra-pages');
+    extraPages.append('Extra custom pages (count): ');
+    const number = document.createElement('input');
+    number.type = 'number'; number.name = 'extraPages'; number.min = '0'; number.max = '20'; number.value = '0';
+    extraPages.append(number); $('.pages').append(extraPages);
+    checks($('.features'), 'features', pc.FEATURE_CORE);
+    checks($('.extra-group .extra-group-body'), 'features', pc.FEATURE_EXTRA);
+    const apiBody = shadow.querySelectorAll('.extra-group .extra-group-body')[1];
+    checks(apiBody, 'apis', pc.API_OPTIONS);
+    const fillSelect = (select, table, defaultKey) => {
+      Object.entries(table).forEach(([key, opt]) => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = opt.price ? `${opt.label} — USD ${opt.price}${opt.per ? ` / ${opt.per}` : ''}` : opt.label;
+        select.append(option);
+      });
+      select.value = defaultKey;
+    };
+    fillSelect(maintenanceSelect, pc.MAINTENANCE, 'none');
+    fillSelect(domainSelect, pc.DOMAINS, 'skip');
+    fillSelect(hostingSelect, pc.HOSTING, 'skip');
+    maintenanceNote.textContent = pc.MAINTENANCE.none.note || '';
   }
   function syncSubcategories() {
     const selected = categorySelect.value;
@@ -149,12 +195,84 @@
       build(category ? category.subcategories : []);
       subcategorySelect.value = '';
     }
+    updateEstimate();
   }
   function selectOrderType(type) {
     if (!type) return;
     categorySelect.value = type.category;
     syncSubcategories();
     subcategorySelect.value = type.name;
+    updateEstimate();
+  }
+  /* ---- Live quote engine wiring ------------------------------------------ */
+  const complexityFallback = { brochure: 'standard', commerce: 'commerce', application: 'application' };
+  function currentSelection() {
+    const form = new FormData(orderForm);
+    const sub = types.find(type => type.name === subcategorySelect.value && type.category === categorySelect.value);
+    const pageCount = form.getAll('pages').length + Math.max(0, Math.round(Number(form.get('extraPages')) || 0));
+    return {
+      sub,
+      basePrice: sub ? (sub.basePrice ?? pc.CATEGORY_BASE[sub.category] ?? pc.FALLBACK_BASE) : pc.FALLBACK_BASE,
+      includedPages: pc.INCLUDED_PAGES,
+      complexity: sub ? (sub.complexity || complexityFallback[sub.pricingProfile] || 'standard') : 'standard',
+      selectedPages: pageCount,
+      features: form.getAll('features'),
+      apis: form.getAll('apis'),
+      maintenance: maintenanceSelect.value || 'none',
+      domain: domainSelect.value || 'skip',
+      hosting: hostingSelect.value || 'skip',
+      rush: form.get('rush') === 'on'
+    };
+  }
+  function fmt(amount) {
+    return quoteCurrency === 'USD'
+      ? `$${Math.round(amount).toLocaleString('en-US')}`
+      : `PKR ${core.convertCurrency(amount, pc.USD_TO_PKR_RATE).toLocaleString('en-US')}`;
+  }
+  function renderEstimate() {
+    if (!lastQuote) return;
+    estimateRows.replaceChildren();
+    const row = (label, value, modifier) => {
+      const line = el('div', 'estimate-row' + (modifier ? ` ${modifier}` : ''));
+      line.append(el('span', 'estimate-label', label), el('span', 'estimate-value', value));
+      estimateRows.append(line);
+    };
+    const complexityLabel = pc.COMPLEXITY_LABELS[lastQuote.complexity] || lastQuote.complexity;
+    row(`Base build (${lastSelection.sub ? lastSelection.sub.name : 'Custom'})`, fmt(lastQuote.base));
+    row(`Extra pages (${lastQuote.extraPagesCount} × ${fmt(lastQuote.perExtraPage)})`, fmt(lastQuote.extraPages));
+    row(`Features (${lastQuote.features.length} selected)`, fmt(lastQuote.featuresTotal));
+    row(`API integrations (${lastQuote.apis.length} selected)`, fmt(lastQuote.apisTotal));
+    row(`Scope multiplier ×${lastQuote.multiplier} (${complexityLabel}${lastQuote.rush ? ' + rush' : ''})`, '—', 'estimate-muted');
+    row('Total build cost', fmt(lastQuote.buildCost), 'estimate-total');
+    row(`Maintenance — ${lastQuote.maintenance.label}`, fmt(lastQuote.maintenance.price));
+    row(`Domain — ${lastQuote.domain.label}`, fmt(lastQuote.domain.price));
+    row(`Hosting — ${lastQuote.hosting.label}`, fmt(lastQuote.hosting.price));
+    row('Ongoing cost (first bill)', fmt(lastQuote.ongoingCost), 'estimate-total');
+    row('Grand total (now)', fmt(lastQuote.grandTotal), 'estimate-grand');
+  }
+  // Recompute immediately (not rAF-deferred): this is state, not animation.
+  function updateEstimate() {
+    if (!types.length || $('.order-view').hidden) return;
+    lastSelection = currentSelection();
+    lastQuote = core.calculateQuote(lastSelection, pc);
+    renderEstimate();
+  }
+  function maintenanceText(key) {
+    const opt = pc.MAINTENANCE[key];
+    if (!opt) return 'To discuss';
+    const price = opt.price ? ` — USD ${opt.price}${opt.per ? ` / ${opt.per}` : ''}` : '';
+    return `${opt.label}${price}${opt.note ? ` (${opt.note})` : ''}`;
+  }
+  function optionText(key, table) {
+    const opt = table[key];
+    if (!opt) return 'To discuss';
+    const price = opt.price ? ` — USD ${opt.price}${opt.per ? ` / ${opt.per}` : ''}` : '';
+    return `${opt.label}${price}${opt.note ? ` (${opt.note})` : ''}`;
+  }
+  function estimateText() {
+    if (!lastQuote) return 'To discuss';
+    const rate = pc.USD_TO_PKR_RATE;
+    return `USD ${lastQuote.grandTotal.toLocaleString('en-US')} grand total now (build USD ${lastQuote.buildCost.toLocaleString('en-US')} + ongoing USD ${lastQuote.ongoingCost.toLocaleString('en-US')}) — approx PKR ${core.convertCurrency(lastQuote.grandTotal, rate).toLocaleString('en-US')} at reference rate ${rate} (configurable reference rates, subject to change)`;
   }
   async function loadKnowledge() {
     if (types.length) return true;
@@ -239,6 +357,7 @@
     if (!types.length) return;
     $('.chat-view').hidden = true; $('.order-view').hidden = false;
     if (type) selectOrderType(type);
+    updateEstimate();
     $('.order-view').scrollTop = 0;
     $('.back').focus({ preventScroll: true });
   }
@@ -246,6 +365,13 @@
     $('.order-view').hidden = true; $('.chat-view').hidden = false; scrollLog(); input.focus({ preventScroll: true });
   }
   $('.back').addEventListener('click', showChat);
+  function showCategoryTypes(categoryName) {
+    const category = categories.find(entry => entry.name === categoryName);
+    if (!category) return;
+    const response = bubble(`Main category: ${category.name}\n${category.subcategories.length} subcategories — tap one for pages, features and provisional pricing:`);
+    category.subcategories.forEach(name => action(name, () => ask(name), response));
+    action('Open quote form', () => showOrder(), response);
+  }
   async function ask(raw) {
     const question = raw.trim();
     if (!question || pending || !types.length) return;
@@ -271,7 +397,10 @@
         result.types.forEach(type => {
           lastType = type;
           const response = bubble(core.describe(type, config));
-          action('Request a quote for this', () => { selectOrderType(type); showOrder(type); }, response);
+          // Main category and subcategory stay separate, distinct controls.
+          action(`Main category: ${type.category}`, () => showCategoryTypes(type.category), response);
+          action(`Subcategory: ${type.name}`, () => ask(type.name), response);
+          action('Live estimate & order', () => { selectOrderType(type); showOrder(type); }, response);
         });
       } else if (!intent.order || result.ambiguous.length) {
         const response = bubble(result.ambiguous.length ? 'A few project types could fit. Choose one below or ask the developer on WhatsApp.' : 'I couldn’t confidently match that request in the local catalog. I won’t guess an answer. Please share more detail or ask the developer on WhatsApp.');
@@ -287,9 +416,21 @@
   composer.addEventListener('submit', event => { event.preventDefault(); ask(input.value.slice(0, 700)); });
   categorySelect.addEventListener('change', syncSubcategories);
   subcategorySelect.addEventListener('change', () => subcategorySelect.setCustomValidity(''));
+  maintenanceSelect.addEventListener('change', () => { maintenanceNote.textContent = pc.MAINTENANCE[maintenanceSelect.value]?.note || ''; updateEstimate(); });
+  shadow.querySelectorAll('.currency-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      quoteCurrency = button.dataset.currency === 'PKR' ? 'PKR' : 'USD';
+      shadow.querySelectorAll('.currency-btn').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      renderEstimate();
+    });
+  });
+  // Live pricing: any form edit recomputes the estimate immediately.
+  orderForm.addEventListener('input', updateEstimate);
+  orderForm.addEventListener('change', updateEstimate);
   orderForm.elements.phone.addEventListener('input', () => orderForm.elements.phone.setCustomValidity(''));
   orderForm.elements.fullName.addEventListener('input', () => orderForm.elements.fullName.setCustomValidity(''));
   const attachment = orderForm.elements.attachment;
+  const filePassInput = orderForm.elements.filePass;
   attachment.addEventListener('change', () => {
     attachment.setCustomValidity(''); $('.form-error').textContent = '';
     const file = attachment.files[0];
@@ -299,6 +440,35 @@
       attachment.setCustomValidity('Choose a supported document/image no larger than 10 MB.'); attachment.reportValidity();
     }
   });
+  filePassInput.addEventListener('input', () => filePassInput.setCustomValidity(''));
+  function genUploadRef() {
+    const bytes = new Uint8Array(4);
+    crypto.getRandomValues(bytes);
+    const hex = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    return `UP-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${hex}`;
+  }
+  function fileSizeText(size) {
+    return size >= 1024 * 1024 ? `${(size / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(size / 1024))} KB`;
+  }
+  /* Optional operator-owned upload endpoint (e.g. a GitHub Action commit service).
+     Empty UPLOAD_WEBHOOK_URL (default) means: no upload and no network call at all.
+     This frontend never embeds tokens; the endpoint must handle authentication itself. */
+  async function maybeUpload(file, fileInfo) {
+    const url = pc.UPLOAD_WEBHOOK_URL;
+    if (!url || !file) return;
+    try {
+      const body = new FormData();
+      body.append('file', file);
+      body.append('uploadRef', fileInfo.ref);
+      body.append('filePass', fileInfo.pass);
+      body.append('targetPath', fileInfo.targetPath);
+      const response = await fetch(url, { method: 'POST', body });
+      if (!response.ok) throw new Error('endpoint');
+      $('.form-error').textContent = `Package queued for upload (reference ${fileInfo.ref}).`;
+    } catch (_) {
+      $('.form-error').textContent = 'Upload endpoint unreachable; attach the file manually in WhatsApp.';
+    }
+  }
   orderForm.addEventListener('submit', event => {
     event.preventDefault();
     const category = categorySelect.value;
@@ -317,13 +487,30 @@
     phone.setCustomValidity(/^\+?[\d ()-]+$/.test(phoneValue) && digits.length >= 8 && digits.length <= 15 ? '' : 'Enter a WhatsApp number with 8–15 digits, including your country code.');
     const name = orderForm.elements.fullName;
     name.setCustomValidity(name.value.trim() ? '' : 'Enter your full name.');
+    const file = attachment.files[0];
+    const pass = filePassInput.value.trim();
+    filePassInput.setCustomValidity(file && !pass ? 'Enter a File Pass (reference) to lock your package, or remove the file.' : '');
     if (!orderForm.reportValidity()) return;
     const form = new FormData(orderForm);
-    const file = attachment.files[0];
+    updateEstimate();
+    let fileInfo = null;
+    if (file) {
+      const ref = genUploadRef();
+      fileInfo = { name: file.name, sizeText: fileSizeText(file.size), pass, ref, targetPath: `${pc.UPLOADS_PATH}${ref}-${file.name}` };
+      maybeUpload(file, fileInfo); // no-op unless an operator endpoint is configured
+    }
     const summary = core.orderSummary({
       name: form.get('fullName').trim(), phone: form.get('phone').trim(),
       category: category, subcategory: subcategory,
-      pages: form.getAll('pages'), features: form.getAll('features'), budget: form.get('budget').trim(), notes: form.get('notes').trim(), file: file?.name || ''
+      pages: form.getAll('pages'), extraPages: Math.max(0, Math.round(Number(form.get('extraPages')) || 0)),
+      features: form.getAll('features'), apis: form.getAll('apis'),
+      rush: form.get('rush') === 'on',
+      maintenanceText: maintenanceText(maintenanceSelect.value),
+      domainText: optionText(domainSelect.value, pc.DOMAINS),
+      hostingText: optionText(hostingSelect.value, pc.HOSTING),
+      estimateText: estimateText(),
+      budget: form.get('budget').trim(), notes: form.get('notes').trim(),
+      file: fileInfo
     });
     const response = bubble(summary);
     if (file) response.append(el('p', 'file-reminder', `Please attach your selected file (${file.name}) directly in the WhatsApp chat after it opens.`));
