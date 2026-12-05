@@ -13,8 +13,8 @@ A full-screen, WhatsApp-of-tech style 3D loading interstitial shown before the p
 
 1. On load the loader covers the viewport (body scroll locked). Progress advances through the three phase statuses to 100% (~8.6 s at the original pace on a normal device).
 2. **Hold at 92 %** freezes/jumps the run to 92 % (original behavior); pressing again resumes. **Replay** restarts from 0.
-3. At 100 % the status reads "PROFILE VERIFIED & PORTFOLIO READY" and **Launch Portfolio →** appears.
-4. **Launch Portfolio** dismisses the loader (fade, scroll unlocked, render loop stopped) and opens the original preview modal. **Return to 3D Loader** restores the loader; **Explore Portfolio →** closes the modal and browses the site.
+3. At 100 % the status reads "PROFILE VERIFIED & PORTFOLIO READY", **Launch Portfolio →** appears and, per user request, the **portfolio launches automatically** — the exact launch action (dismiss loader + open the preview modal) fires once per completed run. **Return to 3D Loader** therefore stays open afterwards; replaying the sequence auto-launches again at 100 %.
+4. **Launch Portfolio** can also be pressed manually and does the same: dismisses the loader (fade, scroll unlocked, render loop stopped) and opens the original preview modal. **Explore Portfolio →** closes the modal and browses the site.
 5. `prefers-reduced-motion`: loader CSS animations are disabled and the canvas/tilt loop is skipped; the progress bar and buttons remain fully functional. Without JavaScript the loader is hidden entirely (`<noscript>`), so the site is always reachable.
 
 ## QA speed parameter

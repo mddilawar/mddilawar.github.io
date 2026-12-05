@@ -4,10 +4,11 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
 const url = process.env.TEST_URL || 'http://127.0.0.1:8000/';
 const pageUrl = `${url}?loaderSpeed=10`; // QA-only loader speed multiplier (see LOADER.md).
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-// The integrated loading screen must be completed before interacting with the site.
+// The integrated loading screen auto-launches at 100 % (loader dismisses, preview
+// modal opens); leave the modal to interact with the site.
 async function dismissLoader(page) {
   await page.waitForFunction(() => document.getElementById('btn-enter').classList.contains('visible'), null, { timeout: 30000 });
-  await page.locator('#btn-enter').click();
+  await page.locator('#portfolio-modal.open').waitFor({ timeout: 10000 });
   await page.locator('#btn-enter-portfolio').click();
   await page.waitForFunction(() => getComputedStyle(document.getElementById('portfolio-loader')).visibility === 'hidden');
 }
