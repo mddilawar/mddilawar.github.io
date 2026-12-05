@@ -31,6 +31,9 @@ def content(html):
                         '<a class="button" href="mailto:mdhdilawardeo@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in Touch</a>')
     # Reverse the sanctioned background unification: body now paints the loader-style radial sky.
     body = body.replace('background:var(--bg);background-image:radial-gradient(circle at 50% 45%,#0b132b 0%,#030712 78%)', 'background:var(--bg)')
+    # Reverse the sanctioned nav emblem: the loader logo hub added to the left of the navbar.
+    body = re.sub(r'<nav class="nav" aria-label="Main navigation">\n    <!-- Nav emblem:.*?<!-- /Nav emblem --><a href="#home">',
+                  '<nav class="nav" aria-label="Main navigation"><a href="#home">', body, flags=re.S)
     return body
 
 
@@ -55,6 +58,15 @@ assert current.count('<div id="portfolio-loader">') == 1
 assert current.count('<canvas id="scene-canvas">') == 1
 assert current.count('<button class="btn-action" id="btn-enter-portfolio" type="button">') == 1
 assert '<noscript><style>#portfolio-loader{display:none!important}</style></noscript>' in current
+# Nav emblem (sanctioned addition): exactly one emblem link with the two-layer
+# loader logo — spinning tile layer + static {MD} core layer.
+assert current.count('<!-- Nav emblem: same loader logo, spinning; static {MD} core -->') == 1
+assert current.count('<!-- /Nav emblem -->') == 1
+assert current.count('<a class="nav-logo" href="#home"') == 1
+assert current.count('<svg class="nav-logo-spin"') == 1
+assert current.count('<svg class="nav-logo-core"') == 1
+assert current.count('{MD}</text>') == 2  # loader hub + nav emblem core
+assert current.count('id="nlHubBase"') == 1
 for name in ("assets/motion.css", "assets/motion.js", "assets/contact.css", "assets/loader.css", "assets/loader.js"):
     assert (ROOT / name).is_file(), f"Missing {name}"
     assert name in current, f"Unlinked {name}"

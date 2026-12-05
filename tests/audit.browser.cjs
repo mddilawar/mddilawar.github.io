@@ -42,6 +42,22 @@ const ok = name => results.push(`OK  ${name}`);
       assert.equal(await page.evaluate(() => location.hash), `#${id}`);
       ok(`Nav #${id} scrolls to its section`);
     }
+    // 2b. Nav emblem — the loader logo lives in the top-left corner, its tile
+    // ring spinning around a static {MD} core; clicking it returns to the hero.
+    assert.equal(await page.locator('.nav-logo').count(), 1);
+    const logoBox = await page.locator('.nav-logo').boundingBox();
+    assert.ok(logoBox.x >= 0 && logoBox.x < 210 && logoBox.y < 90, `Emblem in the top-left corner (x=${logoBox.x}, y=${logoBox.y})`);
+    assert.equal(await page.locator('.nav-logo-spin').evaluate(el => getComputedStyle(el).animationName), 'navLogoSpin');
+    assert.equal(await page.locator('.nav-logo-core').evaluate(el => getComputedStyle(el).animationName), 'none', '{MD} core stays static');
+    const spin1 = await page.locator('.nav-logo-spin').evaluate(el => getComputedStyle(el).transform);
+    await page.waitForTimeout(600);
+    const spin2 = await page.locator('.nav-logo-spin').evaluate(el => getComputedStyle(el).transform);
+    assert.notEqual(spin1, spin2, 'Emblem tiles actually rotate');
+    await page.evaluate(() => document.getElementById('experience').scrollIntoView());
+    await page.locator('.nav-logo').click();
+    await page.waitForFunction(() => Math.abs(document.getElementById('home').getBoundingClientRect().top) < innerHeight * 0.5, null, { timeout: 5000 });
+    ok('Nav emblem: loader logo in top-left, spinning tiles, static MD core, click returns to hero');
+
     await page.evaluate(() => scrollTo(0, 0));
     await page.getByRole('link', { name: 'View My Projects' }).click();
     await page.waitForFunction(() => Math.abs(document.getElementById('projects').getBoundingClientRect().top) < innerHeight * 0.5, null, { timeout: 5000 });
