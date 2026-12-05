@@ -42,6 +42,8 @@
   let progress = 0;
   let holdAt92 = false;
   let lastTime = performance.now();
+  // INTEGRATION (user request): auto-launch fires once per completed run.
+  let autoLaunched = false;
 
   // Mouse / Touch 3D Parallax State
   let targetTiltX = 0;
@@ -449,6 +451,14 @@
     } else {
       statusEl.innerHTML = `<span style="color:#fde047;">&#10003; PROFILE VERIFIED &amp; PORTFOLIO READY</span>`;
       btnEnter.classList.add('visible');
+      // INTEGRATION (user request): the moment the run reaches 100 %, launch the
+      // portfolio automatically by reusing the exact "Launch Portfolio" action
+      // (dismiss overlay + open the preview modal). Once per completed run only,
+      // so returning to the loader afterwards never auto-dismisses it again.
+      if (!autoLaunched) {
+        autoLaunched = true;
+        btnEnter.click();
+      }
     }
   }
 
@@ -481,6 +491,7 @@
   btnReplay.addEventListener('click', () => {
     progress = 0;
     holdAt92 = false;
+    autoLaunched = false;
     btnPause92.innerHTML = '&#9208; Hold at 92% Preview';
     btnEnter.classList.remove('visible');
   });

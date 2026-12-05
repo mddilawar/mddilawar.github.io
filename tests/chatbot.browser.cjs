@@ -11,10 +11,11 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await page.route(/https:\/\/(fonts\.|cdnjs\.)/, r => r.abort());
     page.on('request', r => { if (!r.url().startsWith(base) && !/https:\/\/(fonts\.|cdnjs\.)/.test(r.url())) external.push(r.url()); });
   }
-  // Complete the integrated loading screen (QA speed multiplier) before testing the widget.
+  // The integrated loading screen auto-launches at 100 % (loader dismisses, preview
+  // modal opens); leave the modal before testing the widget.
   async function dismissLoader(page) {
     await page.waitForFunction(() => document.getElementById('btn-enter').classList.contains('visible'), null, { timeout: 30000 });
-    await page.locator('#btn-enter').click();
+    await page.locator('#portfolio-modal.open').waitFor({ timeout: 10000 });
     await page.locator('#btn-enter-portfolio').click();
     await page.waitForFunction(() => getComputedStyle(document.getElementById('portfolio-loader')).visibility === 'hidden');
   }
