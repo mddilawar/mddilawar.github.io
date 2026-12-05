@@ -14,10 +14,18 @@ def original(name):
 current = (ROOT / "index.html").read_text()
 before = original("index.html").decode()
 # Every pre-existing body element, text node, ID, class, URL, and image is untouched.
-# Only the explicitly marked, user-requested contact addition may differ.
+# Only explicitly user-requested additions/edits may differ:
+#   1. the marked contact addition (contact batch),
+#   2. the marked portfolio loading-screen block (user-supplied design),
+#   3. the experience wording update (07 -> 10 years), requested verbatim by the user.
 def content(html):
     body = html.split("<body>", 1)[1].split("  <script>", 1)[0]
-    return re.sub(r"        <!-- Added contact information -->.*?        <!-- /Added contact information -->\n", "", body, flags=re.S)
+    body = re.sub(r"        <!-- Added contact information -->.*?        <!-- /Added contact information -->\n", "", body, flags=re.S)
+    body = re.sub(r"  <!-- Portfolio loading screen .*?  <!-- /Portfolio loading screen -->\n", "", body, flags=re.S)
+    # Reverse the sanctioned experience wording so both sides compare equal.
+    body = body.replace("10+ years of experience", "7+ years of experience")
+    body = body.replace("More than ten years in data operations", "More than seven years in data operations")
+    return body
 
 
 assert content(current) == content(before), "Original body content or layout markup changed"
@@ -27,10 +35,23 @@ assert current.count("<!-- Added contact information -->") == 1
 assert current.count('href="tel:+923040010809"') == 1
 assert current.count('href="tel:+447927458449"') == 1
 assert current.count('href="https://www.linkedin.com/in/muhammad-dilawar-vhr"') == 1
-for name in ("assets/motion.css", "assets/motion.js", "assets/contact.css"):
+# Loading screen: exactly one integrated block with its required pieces.
+assert current.count("<!-- Portfolio loading screen ") == 1
+assert current.count("<!-- /Portfolio loading screen -->") == 1
+assert current.count('<div id="portfolio-loader">') == 1
+assert current.count('<canvas id="scene-canvas">') == 1
+assert current.count('<button class="btn-action" id="btn-enter-portfolio" type="button">') == 1
+assert '<noscript><style>#portfolio-loader{display:none!important}</style></noscript>' in current
+for name in ("assets/motion.css", "assets/motion.js", "assets/contact.css", "assets/loader.css", "assets/loader.js"):
     assert (ROOT / name).is_file(), f"Missing {name}"
     assert name in current, f"Unlinked {name}"
+# The experience figure is the only sanctioned original-text change.
+assert current.count("10+ years of experience") == 2
+assert current.count("7+ years of experience") == 0
+assert current.count("More than ten years in data operations") == 1
+assert current.count("More than seven years in data operations") == 0
 subprocess.run(["node", "--check", "assets/motion.js"], cwd=ROOT, check=True)
+subprocess.run(["node", "--check", "assets/loader.js"], cwd=ROOT, check=True)
 # Check the retained inline controller too, without writing a scratch file.
 inline = current.split("  <script>", 1)[1].split("  </script>", 1)[0]
 subprocess.run(["node", "--check"], input=inline.encode(), check=True)
