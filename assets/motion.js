@@ -223,7 +223,7 @@
   const canvas = document.getElementById('ambient');
   const ctx = canvas?.getContext('2d', { alpha: true });
   const colors = ['76,229,239', '168,137,255', '255,112,189', '255,215,106'];
-  let width = innerWidth, height = innerHeight, particles = [], trails = [];
+  let width = innerWidth, height = innerHeight, particles = [], trails = [], stars = [];
   let resizeDirty = true, scrollDirty = true, raf = 0, lastTime = 0, elapsed = 0;
   function resize() {
     width = innerWidth; height = innerHeight;
@@ -237,10 +237,41 @@
       return { x: Math.random() * width, y: Math.random() * height, vx, vy, bx: vx, by: vy, r: Math.random() * 1.4 + .6, c: Math.floor(Math.random() * 4) };
     });
     trails = [0, 1].map((_, i) => ({ x: Math.random() * width, y: Math.random() * height * .6, phase: i * 2.7 }));
+    // User request: tiny star field, layered behind the particle network.
+    const starCount = Math.min(170, Math.max(80, Math.round(width * height / 11000)));
+    stars = Array.from({ length: starCount }, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      r: Math.random() * .9 + .4,
+      base: Math.random() * .45 + .25,
+      tw: Math.random() * .9 + .4,
+      phase: Math.random() * Math.PI * 2
+    }));
+    if (reduced && ctx) drawStars(0); // static sky for reduced motion (drawn once, no twinkle)
+  }
+  // Star layer (user request): tiny twinkling stars joined by faint short bonds.
+  function drawStars(time) {
+    if (!ctx || !stars.length) return;
+    ctx.lineWidth = .5;
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      for (let j = i + 1; j < stars.length; j++) {
+        const q = stars[j], dx = s.x - q.x, dy = s.y - q.y, d2 = dx * dx + dy * dy;
+        // Bonds only between close stars, hairline-thick and very faint.
+        if (d2 < 9025) {
+          ctx.strokeStyle = `rgba(186,214,255,${(1 - Math.sqrt(d2) / 95) * .16})`;
+          ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      const twinkle = reduced ? 1 : (.72 + .28 * Math.sin(time * .001 * s.tw + s.phase));
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(214,230,255,${s.base * twinkle})`;
+      ctx.fill();
+    }
   }
   function draw(dt) {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
+    drawStars(elapsed);
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       if (pointer.active) {
@@ -380,6 +411,7 @@
     }
     if (reduced) {
       ctx?.clearRect(0, 0, width, height);
+      drawStars(0); // static star sky, no animation
       document.querySelectorAll('.js-reveal').forEach(el => el.classList.add('is-visible'));
     }
     lastTime = 0; scrollDirty = true; schedule();
