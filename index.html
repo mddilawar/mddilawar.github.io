@@ -51,6 +51,27 @@
     @media(max-width:380px){.project-grid{grid-template-columns:1fr}.project{min-height:190px}.hero .actions{flex-direction:column}.hero .actions .button{width:100%}}
     @media(hover:none){.card{transform:none!important}.card:after{display:none}.skill-card{cursor:pointer}.skill-card:hover .skill-popups:not(.is-open){opacity:0;transform:translateY(12px) scale(.97)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-reveal{opacity:1;transform:none}}
+
+    /* Nav emblem: the loader's wired logo hub, compact, spinning around a static {MD} core. */
+    .nav a.nav-logo{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:58px;height:46px;display:block;padding:0;background:none;box-shadow:none}
+    .nav a.nav-logo:hover,.nav a.nav-logo:focus-visible{background:none;color:inherit}
+    .nav a.nav-logo:focus-visible{outline:2px solid rgba(76,229,239,.65);outline-offset:3px;border-radius:8px}
+    .nav a.nav-logo[aria-current="location"]{background:none;box-shadow:none}
+    .nav-logo svg{position:absolute;left:50%;top:50%;width:46px;height:36px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+    .nav-logo .nav-logo-spin{animation:navLogoSpin 26s linear infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+    .nav-logo .nav-logo-core{filter:drop-shadow(0 3px 6px rgba(0,0,0,.85))}
+    .nav-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid transparent;pointer-events:none}
+    .nav-ring-outer{width:46px;height:46px;margin:-23px 0 0 -23px;border-top:1.5px solid #fbbf24;border-bottom:1.5px solid #3b82f6;border-left:1px dashed rgba(251,191,36,.35);border-right:1px dashed rgba(59,130,246,.35);box-shadow:0 0 10px rgba(59,130,246,.22);animation:navRingCW 18s linear infinite}
+    .nav-ring-middle{width:37px;height:37px;margin:-18.5px 0 0 -18.5px;border-left:2px solid #10b981;border-right:2px solid #06b6d4;border-top:1px dotted rgba(16,185,129,.45);box-shadow:0 0 8px rgba(16,185,129,.22);animation:navRingCCW 12s linear infinite}
+    .nav-logo .wire-pulse{stroke-dasharray:8 14;animation:navWireFlow 1.8s linear infinite}
+    @keyframes navLogoSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+    @keyframes navRingCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes navRingCCW{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+    @keyframes navWireFlow{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
+    @media(max-width:700px){.nav a.nav-logo{position:relative;left:0;top:0;transform:none;width:40px;height:34px;flex-shrink:0;align-self:center;margin-right:2px}.nav-logo svg{width:36px;height:28px}.nav-ring-outer{width:34px;height:34px;margin:-17px 0 0 -17px}.nav-ring-middle{width:27px;height:27px;margin:-13.5px 0 0 -13.5px}}
+    /* While the 3D loader covers the site the emblem is hidden — pause its animations (zero wasted compositing). */
+    body.loader-open .nav-logo,body.loader-open .nav-logo *{animation-play-state:paused!important}
+    @media(prefers-reduced-motion:reduce){.nav-logo,.nav-logo *{animation:none!important}}
   </style>
   <link rel="stylesheet" href="assets/motion.css">
   <link rel="stylesheet" href="assets/contact.css">
@@ -289,7 +310,148 @@
   <canvas id="ambient" aria-hidden="true"></canvas>
   <div class="cursor-aura" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <nav class="nav" aria-label="Main navigation">
+    <!-- Nav emblem: same loader logo, spinning; static {MD} core -->
+    <a class="nav-logo" href="#home" aria-label="Muhammad Dilawar — back to top"><span class="nav-logo-rings" aria-hidden="true"><span class="nav-ring nav-ring-outer"></span><span class="nav-ring nav-ring-middle"></span></span>          <svg class="nav-logo-spin" aria-hidden="true" viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 3D Node Gradients -->
+              <linearGradient id="nlexcelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#065f46" />
+              </linearGradient>
+              <linearGradient id="nlhtmlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#c2410c" />
+              </linearGradient>
+              <linearGradient id="nljsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#ca8a04" />
+              </linearGradient>
+              <linearGradient id="nlphpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#4338ca" />
+              </linearGradient>
+              <linearGradient id="nlpyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0369a1" />
+              </linearGradient>
+              <linearGradient id="nlpyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <linearGradient id="hubBase" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#020617" />
+              </linearGradient>
+            </defs>
+
+            <!-- 3D Circuit Wires Connecting All 5 Tech Nodes to Central Core -->
+            <!-- Wire 1: Excel (Top-Center) to Core -->
+            <path d="M 160 52 L 160 92" stroke="#064e3b" stroke-width="5" fill="none" />
+            <path d="M 160 52 L 160 92" stroke="#10b981" stroke-width="2.2" fill="none" class="wire-pulse" />
+
+            <!-- Wire 2: HTML5 (Top-Left) to Core -->
+            <path d="M 62 66 L 106 66 L 130 105" stroke="#7c2d12" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 62 66 L 106 66 L 130 105" stroke="#f97316" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Wire 3: JavaScript / Vanilla (Top-Right) to Core -->
+            <path d="M 258 66 L 214 66 L 190 105" stroke="#713f12" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 258 66 L 214 66 L 190 105" stroke="#fde047" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Wire 4: PHP (Bottom-Left) to Core -->
+            <path d="M 62 184 L 106 184 L 130 145" stroke="#312e81" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 62 184 L 106 184 L 130 145" stroke="#818cf8" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Wire 5: Python (Bottom-Right) to Core -->
+            <path d="M 258 184 L 214 184 L 190 145" stroke="#0c4a6e" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 258 184 L 214 184 L 190 145" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Outer Perimeter Circuit Bus Linking All 5 Nodes -->
+            <polygon points="160,34 266,66 266,184 160,218 54,184 54,66"
+                     fill="none"
+                     stroke="rgba(148, 163, 184, 0.22)"
+                     stroke-width="1.5"
+                     stroke-dasharray="4 4" />
+
+            <!-- NODE 1 (TOP CENTER): MICROSOFT EXCEL 3D TILE -->
+            <g transform="translate(132, 10)">
+              <rect x="0" y="4" width="56" height="44" rx="11" fill="#022c22" />
+              <rect x="0" y="0" width="56" height="44" rx="11" fill="url(#nlexcelGrad)" stroke="#6ee7b7" stroke-width="1.6" />
+              <!-- Spreadsheet Grid Accent -->
+              <rect x="30" y="9" width="18" height="26" rx="2" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="30" y1="17" x2="48" y2="17" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="30" y1="26" x2="48" y2="26" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="39" y1="9" x2="39" y2="35" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <!-- Bold Excel X -->
+              <text x="17" y="27" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="18" text-anchor="middle">X</text>
+              <text x="28" y="40" fill="#d1fae5" font-family="Fira Code, monospace" font-weight="700" font-size="7.5" text-anchor="middle">EXCEL</text>
+            </g>
+
+            <!-- NODE 2 (TOP LEFT): HTML5 3D SHIELD TILE -->
+            <g transform="translate(22, 42)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#431407" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="url(#nlhtmlGrad)" stroke="#fdba74" stroke-width="1.6" />
+              <text x="29" y="23" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="14" text-anchor="middle">&lt;5&gt;</text>
+              <text x="29" y="37" fill="#ffedd5" font-family="Fira Code, monospace" font-weight="700" font-size="8.5" text-anchor="middle">HTML5</text>
+            </g>
+
+            <!-- NODE 3 (TOP RIGHT): JAVASCRIPT / VANILLA JS 3D TILE -->
+            <g transform="translate(240, 42)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#422006" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="url(#nljsGrad)" stroke="#fef08a" stroke-width="1.6" />
+              <text x="29" y="23" fill="#0f172a" font-family="Orbitron, sans-serif" font-weight="900" font-size="16" text-anchor="middle">JS</text>
+              <text x="29" y="37" fill="#1e293b" font-family="Fira Code, monospace" font-weight="700" font-size="8" text-anchor="middle">VANILLA</text>
+            </g>
+
+            <!-- NODE 4 (BOTTOM LEFT): PHP 3D TILE -->
+            <g transform="translate(22, 162)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#1e1b4b" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="url(#nlphpGrad)" stroke="#c7d2fe" stroke-width="1.6" />
+              <ellipse cx="29" cy="21" rx="21" ry="12" fill="rgba(15, 23, 42, 0.55)" stroke="#e0e7ff" stroke-width="1.2" />
+              <text x="29" y="25" fill="#ffffff" font-family="Fira Code, monospace" font-weight="700" font-size="12" text-anchor="middle">php</text>
+              <text x="29" y="41" fill="#e0e7ff" font-family="Fira Code, monospace" font-weight="700" font-size="7.5" text-anchor="middle">SERVER</text>
+            </g>
+
+            <!-- NODE 5 (BOTTOM RIGHT): PYTHON 3D TILE -->
+            <g transform="translate(240, 162)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#082f49" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+              <path d="M 19 9 h 15 a 4 4 0 0 1 4 4 v 6 h -13 v 2 h -10 v -8 a 4 4 0 0 1 4 -4 z" fill="url(#nlpyBlue)" />
+              <circle cx="23" cy="12.5" r="1.2" fill="#ffffff" />
+              <path d="M 39 31 h -15 a 4 4 0 0 1 -4 -4 v -6 h 13 v -2 h 10 v 8 a 4 4 0 0 1 -4 4 z" fill="url(#nlpyGold)" />
+              <circle cx="35" cy="27.5" r="1.2" fill="#0f172a" />
+              <text x="29" y="41" fill="#bae6fd" font-family="Fira Code, monospace" font-weight="700" font-size="8" text-anchor="middle">PYTHON</text>
+            </g>
+          </svg><svg class="nav-logo-core" viewBox="0 0 320 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+<linearGradient id="nlHubBase" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#020617" />
+              </linearGradient>
+            </defs>
+
+            <!-- CENTRAL 3D HEXAGONAL CORE HUB FUSING ALL WIRED LOGOS -->
+            <g transform="translate(160, 125)">
+              <!-- 3D Extruded Shadow Base -->
+              <polygon points="0,-40 36,-20 36,24 0,44 -36,24 -36,-20" fill="#020617" />
+              <!-- Main Hexagonal Core -->
+              <polygon points="0,-43 36,-22 36,21 0,42 -36,21 -36,-22"
+                       fill="url(#nlHubBase)"
+                       stroke="#fbbf24"
+                       stroke-width="2.5" />
+              <circle cx="0" cy="0" r="26" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+              <!-- Terminal Connector Solder Pins -->
+              <circle cx="0" cy="-35" r="3" fill="#10b981" />
+              <circle cx="-30" cy="-17" r="3" fill="#f97316" />
+              <circle cx="30" cy="-17" r="3" fill="#fde047" />
+              <circle cx="-30" cy="17" r="3" fill="#818cf8" />
+              <circle cx="30" cy="17" r="3" fill="#38bdf8" />
+
+              <text x="0" y="3" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="14" text-anchor="middle">{MD}</text>
+              <text x="0" y="16" fill="#10b981" font-family="Fira Code, monospace" font-weight="700" font-size="7" text-anchor="middle">CORE HUB</text>
+            </g>
+          </svg></a>
+    <!-- /Nav emblem --><a href="#home">Home</a><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   <main id="main-content">
     <header class="hero wrap" id="home">
       <div class="hero-copy">

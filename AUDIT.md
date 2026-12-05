@@ -7,10 +7,11 @@ headless browser and verifies the observable result (scroll position, popup URL,
 clipboard payload, expanded panel). Run it with the usual Chromium environment while
 `python3 -m http.server 8000` serves the repo root.
 
-It currently verifies 23 interaction groups:
+It currently verifies 24 interaction groups:
 
 - loader auto-launch, replay / hold / manual launch buttons;
 - all five nav links scroll to their sections;
+- the nav emblem (loader logo) returns to the hero, spins, keeps {MD} static;
 - hero "View My Projects" and "Get in Touch" buttons scroll to their sections;
 - every project card (6 live project sites + the GitHub profile card) opens a popup
   on the requested URL;
@@ -27,6 +28,28 @@ The hero **"Get in Touch"** button was a plain `mailto:` link. On machines witho
 configured mail client the button appeared dead, which is why it was reported as "not
 working". It now scrolls to the **#contact** section like the nav link; the contact
 section keeps the real `mailto:` / `tel:` / copy buttons.
+
+## Nav emblem: the loader logo, spinning, with a static {MD} core
+
+The exact 3D "wired logo hub" from the loading screen now also lives in the
+**top-left corner of the navbar** (`.nav-logo`, links back to `#home`):
+
+- the five tech tiles (Excel / HTML5 / JavaScript / PHP / Python) with their wires
+  were lifted verbatim from the loader SVG into a **spinning layer** (`nav-logo-spin`,
+  one slow 26s rotation);
+- the central hexagonal **{MD} core stays static** in a separate SVG layer so the
+  letters never rotate;
+- the two loader-style orbit rings spin around it (18s clockwise / 12s counter,
+  same colours and dash patterns as the loader rings);
+- compact sizing (46px desktop, 34px in the ≤700px inline mobile row, verified
+  no link overlap at 601–768px), no layout/overflow impact, keyboard-focusable;
+- animations pause while the loader covers the site (`body.loader-open`) and are
+  disabled under `prefers-reduced-motion`.
+
+`tests/check-preservation.py` reverses the marked emblem block before its
+byte-compare and asserts its structure; the browser audit gained a 24th group that
+clicks the emblem back to the hero, confirms the top-left placement, and verifies
+the tiles really rotate while the core animation stays `none`.
 
 ## Background unification (loader style)
 
