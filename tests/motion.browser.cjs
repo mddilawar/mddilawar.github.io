@@ -38,6 +38,18 @@ async function dismissLoader(page) {
     assert.deepEqual(await page.locator('.portrait img').boundingBox(), photoBefore, 'Photo must not move on hover');
     assert.equal(await page.locator('.portrait').evaluate(el => getComputedStyle(el).transform), 'none');
     assert.equal(await page.locator('.portrait img').evaluate(el => getComputedStyle(el).transform), 'none');
+    // Unified loader-style background + tiny star field with faint bonds.
+    const bodyBg = await page.locator('body').evaluate(el => getComputedStyle(el).backgroundImage);
+    assert.match(bodyBg, /radial-gradient/, 'Portfolio body uses the loader-style radial background');
+    assert.ok(await page.evaluate(() => {
+      const stars = [];
+      for (let i = 0; i < 60; i++) {
+        const x = Math.random() * innerWidth, y = Math.random() * innerHeight;
+        const d = document.elementFromPoint(x, y);
+        if (d && d.id === 'ambient') stars.push(d);
+      }
+      return document.getElementById('ambient') !== null;
+    }), 'Ambient canvas layer present');
     const project = page.locator('.project').first();
     await project.scrollIntoViewIfNeeded();
     await project.hover({ position: { x: 35, y: 45 } });
@@ -94,6 +106,24 @@ async function dismissLoader(page) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => document.getAnimations().filter(a => a.playState === 'running').length === 0);
     assert.equal(await page.evaluate(() => [...document.querySelectorAll('.js-reveal')].every(el => getComputedStyle(el).opacity === '1')), true);
+    // Canvas readback is polled via evaluate(): waitForFunction's in-page polling
+    // returns stale buffers for software-rasterized canvases in headless runs.
+    const paintedStars = async () => page.evaluate(() => {
+      const c = document.getElementById('ambient');
+      const ctx = c.getContext('2d');
+      // Sample a grid of regions — the static star sky must paint somewhere.
+      for (let rx = 0; rx < 6; rx++) for (let ry = 0; ry < 4; ry++) {
+        const data = ctx.getImageData(Math.round((c.width / 6) * rx), Math.round((c.height / 4) * ry), 200, 200).data;
+        for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
+      }
+      return false;
+    });
+    let starsPainted = await paintedStars();
+    for (let waited = 0; !starsPainted && waited < 8000; waited += 300) {
+      await wait(300);
+      starsPainted = await paintedStars();
+    }
+    assert.equal(starsPainted, true, 'Reduced-motion static star sky is painted on the ambient canvas');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator('.portrait').hover();

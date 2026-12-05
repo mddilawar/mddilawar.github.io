@@ -25,6 +25,12 @@ def content(html):
     # Reverse the sanctioned experience wording so both sides compare equal.
     body = body.replace("10+ years of experience", "7+ years of experience")
     body = body.replace("More than ten years in data operations", "More than seven years in data operations")
+    # Reverse the sanctioned hero fix: "Get in Touch" now scrolls to #contact instead
+    # of opening a mail client (user audit request: buttons must work properly).
+    body = body.replace('<a class="button" href="#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in Touch</a>',
+                        '<a class="button" href="mailto:mdhdilawardeo@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in Touch</a>')
+    # Reverse the sanctioned background unification: body now paints the loader-style radial sky.
+    body = body.replace('background:var(--bg);background-image:radial-gradient(circle at 50% 45%,#0b132b 0%,#030712 78%)', 'background:var(--bg)')
     return body
 
 
