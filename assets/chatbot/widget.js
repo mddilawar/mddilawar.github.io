@@ -112,6 +112,16 @@
     link.href = core.whatsappUrl(config.WHATSAPP_NUMBER, message);
     link.target = '_blank'; link.rel = 'noopener noreferrer';
     link.setAttribute('aria-label', `${label} (opens WhatsApp in a new tab)`);
+    /* Sandboxed preview frames refuse window.open for target="_blank"; fall back
+       to navigating the current frame so the action is never dead. */
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      let popup = null;
+      try { popup = window.open(link.href, '_blank'); } catch (_) { popup = null; }
+      if (popup) { popup.opener = null; } // manual rel=noopener
+      else window.location.assign(link.href); // sandboxed frame / blocked popup
+    });
     parent.append(link); scrollLog(); return link;
   }
   function handoff(question, parent) {

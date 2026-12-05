@@ -29,7 +29,7 @@
     .cursor-aura{position:fixed;z-index:0;left:var(--cursor-x,50%);top:var(--cursor-y,35%);width:360px;height:360px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(76,229,239,.055),transparent 68%);opacity:var(--aura-opacity,0);transition:opacity .4s}
     a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
     .skip-link{position:fixed;left:12px;top:12px;z-index:100;padding:9px 14px;border-radius:10px;background:var(--cyan);color:#061018;font-weight:700;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
-    .nav{position:sticky;top:12px;z-index:20;width:min(var(--max),calc(100% - 28px));margin:12px auto 0;padding:9px;display:flex;justify-content:center;gap:4px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:rgba(10,14,25,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+    .nav{position:sticky;top:12px;z-index:20;width:min(var(--max),calc(100% - 28px));margin:12px auto 0;padding:12px 9px;display:flex;justify-content:center;gap:4px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:rgba(10,14,25,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.2)}
     .nav a{text-decoration:none;white-space:nowrap;padding:8px 13px;border-radius:11px;color:var(--muted);font-size:.88rem;transition:color .2s,background .2s,transform .2s}.nav a:hover,.nav a:focus-visible,.nav a[aria-current="location"]{color:var(--text);background:rgba(76,229,239,.1)}.nav a[aria-current="location"]{box-shadow:inset 0 0 0 1px rgba(76,229,239,.14)}
     .hero{position:relative;min-height:80vh;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:54px;padding:82px 0 74px;z-index:1}
     .eyebrow,.tag{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700}.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid rgba(76,229,239,.22);border-radius:999px;background:rgba(76,229,239,.06)}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 2s infinite}
@@ -53,22 +53,22 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-reveal{opacity:1;transform:none}}
 
     /* Nav emblem: the loader's wired logo hub, compact, spinning around a static {MD} core. */
-    .nav a.nav-logo{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:58px;height:46px;display:block;padding:0;background:none;box-shadow:none}
+    .nav a.nav-logo{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:72px;height:60px;display:block;padding:0;background:none;box-shadow:none}
     .nav a.nav-logo:hover,.nav a.nav-logo:focus-visible{background:none;color:inherit}
     .nav a.nav-logo:focus-visible{outline:2px solid rgba(76,229,239,.65);outline-offset:3px;border-radius:8px}
     .nav a.nav-logo[aria-current="location"]{background:none;box-shadow:none}
-    .nav-logo svg{position:absolute;left:50%;top:50%;width:46px;height:36px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+    .nav-logo svg{position:absolute;left:50%;top:50%;width:54px;height:43px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
     .nav-logo .nav-logo-spin{animation:navLogoSpin 26s linear infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
     .nav-logo .nav-logo-core{filter:drop-shadow(0 3px 6px rgba(0,0,0,.85))}
     .nav-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid transparent;pointer-events:none}
-    .nav-ring-outer{width:46px;height:46px;margin:-23px 0 0 -23px;border-top:1.5px solid #fbbf24;border-bottom:1.5px solid #3b82f6;border-left:1px dashed rgba(251,191,36,.35);border-right:1px dashed rgba(59,130,246,.35);box-shadow:0 0 10px rgba(59,130,246,.22);animation:navRingCW 18s linear infinite}
-    .nav-ring-middle{width:37px;height:37px;margin:-18.5px 0 0 -18.5px;border-left:2px solid #10b981;border-right:2px solid #06b6d4;border-top:1px dotted rgba(16,185,129,.45);box-shadow:0 0 8px rgba(16,185,129,.22);animation:navRingCCW 12s linear infinite}
+    .nav-ring-outer{width:56px;height:56px;margin:-28px 0 0 -28px;border-top:1.5px solid #fbbf24;border-bottom:1.5px solid #3b82f6;border-left:1px dashed rgba(251,191,36,.35);border-right:1px dashed rgba(59,130,246,.35);box-shadow:0 0 10px rgba(59,130,246,.22);animation:navRingCW 18s linear infinite}
+    .nav-ring-middle{width:46px;height:46px;margin:-23px 0 0 -23px;border-left:2px solid #10b981;border-right:2px solid #06b6d4;border-top:1px dotted rgba(16,185,129,.45);box-shadow:0 0 8px rgba(16,185,129,.22);animation:navRingCCW 12s linear infinite}
     .nav-logo .wire-pulse{stroke-dasharray:8 14;animation:navWireFlow 1.8s linear infinite}
     @keyframes navLogoSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
     @keyframes navRingCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
     @keyframes navRingCCW{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
     @keyframes navWireFlow{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
-    @media(max-width:700px){.nav a.nav-logo{position:relative;left:0;top:0;transform:none;width:40px;height:34px;flex-shrink:0;align-self:center;margin-right:2px}.nav-logo svg{width:36px;height:28px}.nav-ring-outer{width:34px;height:34px;margin:-17px 0 0 -17px}.nav-ring-middle{width:27px;height:27px;margin:-13.5px 0 0 -13.5px}}
+    @media(max-width:700px){.nav a.nav-logo{position:relative;left:0;top:0;transform:none;width:46px;height:38px;flex-shrink:0;align-self:center;margin-right:2px}.nav-logo svg{width:42px;height:33px}.nav-ring-outer{width:40px;height:40px;margin:-20px 0 0 -20px}.nav-ring-middle{width:32px;height:32px;margin:-16px 0 0 -16px}}
     /* While the 3D loader covers the site the emblem is hidden — pause its animations (zero wasted compositing). */
     body.loader-open .nav-logo,body.loader-open .nav-logo *{animation-play-state:paused!important}
     @media(prefers-reduced-motion:reduce){.nav-logo,.nav-logo *{animation:none!important}}
@@ -570,6 +570,30 @@
       }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
       document.querySelectorAll('header[id], main section[id]').forEach(section => sectionObserver.observe(section));
     }
+
+    // Belt-and-braces anchor scroll: the default anchor navigation keeps working,
+    // this backup scrollIntoView guarantees the jump even where CSS smooth-scroll
+    // or scroll padding is unavailable (embedded preview frames).
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Sandboxed preview frames (and strict popup blockers) refuse window.open for
+    // target="_blank" links, leaving every project/contact button dead. Fallback:
+    // if no popup could be opened, navigate the current frame to the same URL.
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a[target="_blank"]') : null;
+      if (!link || !link.href) return;
+      event.preventDefault();
+      let popup = null;
+      try { popup = window.open(link.href, '_blank'); } catch (_) { popup = null; }
+      if (popup) { popup.opener = null; } // manual rel=noopener
+      else window.location.assign(link.href); // sandboxed frame / blocked popup
+    }, true);
 
     // Touch users can tap a skill card to toggle its floating badges.
     document.querySelectorAll('.skill-card').forEach(card => {
