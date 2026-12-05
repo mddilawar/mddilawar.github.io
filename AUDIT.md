@@ -29,6 +29,31 @@ configured mail client the button appeared dead, which is why it was reported as
 working". It now scrolls to the **#contact** section like the nav link; the contact
 section keeps the real `mailto:` / `tel:` / copy buttons.
 
+## Sandboxed preview fixes (why every button "did nothing" in the preview panel)
+
+The live preview embeds the site in a **sandboxed iframe** (opaque origin, no
+`allow-popups`). Verified there with an instrumented run:
+
+- every `target="_blank"` link (project cards, GitHub, LinkedIn, WhatsApp actions)
+  was refused by the sandbox — "Blocked opening … in a sandboxed frame";
+- the chatbot's `knowledge.json` fetch was refused by CORS on the null origin,
+  killing the catalog.
+
+Fixes, all verified inside the same sandboxed iframe:
+
+- **click-fallback:** a capture-phase document handler (and one per WhatsApp link
+  inside the widget) attempts `window.open` (with the opener severed) and, when the
+  sandbox/blocker refuses, navigates the current frame to the link instead — no
+  dead buttons anywhere; normal browsers still get real new tabs;
+- **anchor backup:** all in-page anchors also call `scrollIntoView` on click as a
+  belt-and-braces backup to CSS smooth scrolling;
+- **local preview server:** `.cache/qa/serve-cors.py` serves the repo with
+  `Access-Control-Allow-Origin: *` (mirroring GitHub Pages' production header) so
+  the chatbot catalog loads in the preview too;
+- nav emblem enlarged (58×46 → 72×60 desktop, 40×34 → 46×38 mobile; svg + rings
+  scaled to match) with the nav bar padding raised so nothing clips; no link
+  overlap at 601–820px, verified.
+
 ## Nav emblem: the loader logo, spinning, with a static {MD} core
 
 The exact 3D "wired logo hub" from the loading screen now also lives in the
@@ -41,8 +66,9 @@ The exact 3D "wired logo hub" from the loading screen now also lives in the
   letters never rotate;
 - the two loader-style orbit rings spin around it (18s clockwise / 12s counter,
   same colours and dash patterns as the loader rings);
-- compact sizing (46px desktop, 34px in the ≤700px inline mobile row, verified
-  no link overlap at 601–768px), no layout/overflow impact, keyboard-focusable;
+- compact sizing (72×60 desktop, 46×38 inline mobile at ≤700px after the
+  enlarge request, verified no link overlap at 601–820px), no layout/overflow
+  impact, keyboard-focusable;
 - animations pause while the loader covers the site (`body.loader-open`) and are
   disabled under `prefers-reduced-motion`.
 

@@ -82,18 +82,18 @@ const ok = name => results.push(`OK  ${name}`);
     }
 
     // 4. Contact directory links.
+    // The click-fallback handler opens popups during the capture phase, so the
+    // popup promise must be armed BEFORE the click (post-click registration races it).
     const github = page.locator('.contact a[href="https://github.com/mddilawar"]');
+    const ghPopup = page.waitForEvent('popup', { timeout: 8000 });
     await github.click();
-    await page.waitForEvent('popup', { timeout: 8000 });
-    assert.equal(popups[popups.length - 1].url().replace(/\/$/, ''), 'https://github.com/mddilawar');
-    await popups[popups.length - 1].close();
+    assert.equal((await ghPopup).url().replace(/\/$/, ''), 'https://github.com/mddilawar');
     ok('Contact GitHub profile opens in a new tab');
     const linkedin = page.locator('.contact-directory a[href^="https://www.linkedin.com"]');
     await linkedin.scrollIntoViewIfNeeded();
+    const liPopup = page.waitForEvent('popup', { timeout: 8000 });
     await linkedin.click();
-    await page.waitForEvent('popup', { timeout: 8000 });
-    assert.equal(popups[popups.length - 1].url().replace(/\/$/, ''), 'https://www.linkedin.com/in/muhammad-dilawar-vhr');
-    await popups[popups.length - 1].close();
+    assert.equal((await liPopup).url().replace(/\/$/, ''), 'https://www.linkedin.com/in/muhammad-dilawar-vhr');
     ok('Contact LinkedIn profile opens in a new tab');
     for (const tel of ['tel:+923040010809', 'tel:+447927458449']) {
       assert.equal(await page.locator(`a[href="${tel}"]`).count(), 1, tel);
