@@ -29,7 +29,14 @@ def content(html):
 
 
 assert content(current) == content(before), "Original body content or layout markup changed"
-for name in ("staff_1_1fa0420a.png", "Porftlio Dilawar.html", "sitemap.xml", "google8dd41935b972ecb2.html"):
+# staff_1_1fa0420a.png is user-replaced (sanctioned change: new #OpenToWork portrait,
+# same filename so every reference keeps working); it must remain a valid 400x400 PNG.
+png = (ROOT / "staff_1_1fa0420a.png").read_bytes()
+assert png[:8] == b"\x89PNG\r\n\x1a\n", "portrait must stay a real PNG"
+import struct as _struct
+_w, _h = _struct.unpack(">II", png[16:24])
+assert (_w, _h) == (400, 400), f"portrait dimensions changed: {_w}x{_h}"
+for name in ("Porftlio Dilawar.html", "sitemap.xml", "google8dd41935b972ecb2.html"):
     assert (ROOT / name).read_bytes() == original(name), f"{name} changed"
 assert current.count("<!-- Added contact information -->") == 1
 assert current.count('href="tel:+923040010809"') == 1
