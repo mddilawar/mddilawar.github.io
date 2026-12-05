@@ -58,8 +58,234 @@
   <script src="assets/chatbot/config.js" defer></script>
   <script src="assets/chatbot/core.js" defer></script>
   <script src="assets/chatbot/widget.js" defer></script>
+  <link rel="stylesheet" href="assets/loader.css">
+  <noscript><style>#portfolio-loader{display:none!important}</style></noscript>
+  <script src="assets/loader.js" defer></script>
 </head>
 <body>
+  <!-- Portfolio loading screen (integrated user-supplied design; the whole block is removable) -->
+  <div id="portfolio-loader">
+
+
+    <!-- 3D Particle, Math Formula, Giant Brackets & Code Canvas -->
+    <canvas id="scene-canvas"></canvas>
+    <div class="ambient-grid"></div>
+
+    <!-- Foreground 3D HUD Stage -->
+    <div class="stage-wrapper">
+      <div class="holo-container" id="holo-tilt">
+
+        <!-- Top Verification Pill -->
+        <div class="identity-badge">
+          <span class="status-dot"></span>
+          <span>SYSTEM CORE // MUHAMMAD DILAWAR</span>
+        </div>
+
+        <!-- Wired 3D Multi-Tech Logo Hub (Excel + PHP + JavaScript Vanilla + HTML5 + Python Connected via Circuit Wires) -->
+        <div class="wired-logo-stage" aria-label="Wired 3D Emblem Connecting Excel, PHP, JavaScript Vanilla, HTML5, and Python">
+          <div class="clock-ring ring-outer"></div>
+          <div class="clock-ring ring-middle"></div>
+
+          <svg class="wired-hub-svg" viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 3D Node Gradients -->
+              <linearGradient id="excelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#065f46" />
+              </linearGradient>
+              <linearGradient id="htmlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#c2410c" />
+              </linearGradient>
+              <linearGradient id="jsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#ca8a04" />
+              </linearGradient>
+              <linearGradient id="phpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#4338ca" />
+              </linearGradient>
+              <linearGradient id="pyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0369a1" />
+              </linearGradient>
+              <linearGradient id="pyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <linearGradient id="hubBase" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#020617" />
+              </linearGradient>
+            </defs>
+
+            <!-- 3D Circuit Wires Connecting All 5 Tech Nodes to Central Core -->
+            <!-- Wire 1: Excel (Top-Center) to Core -->
+            <path d="M 160 52 L 160 92" stroke="#064e3b" stroke-width="5" fill="none" />
+            <path d="M 160 52 L 160 92" stroke="#10b981" stroke-width="2.2" fill="none" class="wire-pulse" />
+
+            <!-- Wire 2: HTML5 (Top-Left) to Core -->
+            <path d="M 62 66 L 106 66 L 130 105" stroke="#7c2d12" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 62 66 L 106 66 L 130 105" stroke="#f97316" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Wire 3: JavaScript / Vanilla (Top-Right) to Core -->
+            <path d="M 258 66 L 214 66 L 190 105" stroke="#713f12" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 258 66 L 214 66 L 190 105" stroke="#fde047" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Wire 4: PHP (Bottom-Left) to Core -->
+            <path d="M 62 184 L 106 184 L 130 145" stroke="#312e81" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 62 184 L 106 184 L 130 145" stroke="#818cf8" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Wire 5: Python (Bottom-Right) to Core -->
+            <path d="M 258 184 L 214 184 L 190 145" stroke="#0c4a6e" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M 258 184 L 214 184 L 190 145" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linejoin="round" class="wire-pulse" />
+
+            <!-- Outer Perimeter Circuit Bus Linking All 5 Nodes -->
+            <polygon points="160,34 266,66 266,184 160,218 54,184 54,66"
+                     fill="none"
+                     stroke="rgba(148, 163, 184, 0.22)"
+                     stroke-width="1.5"
+                     stroke-dasharray="4 4" />
+
+            <!-- NODE 1 (TOP CENTER): MICROSOFT EXCEL 3D TILE -->
+            <g transform="translate(132, 10)">
+              <rect x="0" y="4" width="56" height="44" rx="11" fill="#022c22" />
+              <rect x="0" y="0" width="56" height="44" rx="11" fill="url(#excelGrad)" stroke="#6ee7b7" stroke-width="1.6" />
+              <!-- Spreadsheet Grid Accent -->
+              <rect x="30" y="9" width="18" height="26" rx="2" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="30" y1="17" x2="48" y2="17" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="30" y1="26" x2="48" y2="26" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="39" y1="9" x2="39" y2="35" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <!-- Bold Excel X -->
+              <text x="17" y="27" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="18" text-anchor="middle">X</text>
+              <text x="28" y="40" fill="#d1fae5" font-family="Fira Code, monospace" font-weight="700" font-size="7.5" text-anchor="middle">EXCEL</text>
+            </g>
+
+            <!-- NODE 2 (TOP LEFT): HTML5 3D SHIELD TILE -->
+            <g transform="translate(22, 42)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#431407" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="url(#htmlGrad)" stroke="#fdba74" stroke-width="1.6" />
+              <text x="29" y="23" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="14" text-anchor="middle">&lt;5&gt;</text>
+              <text x="29" y="37" fill="#ffedd5" font-family="Fira Code, monospace" font-weight="700" font-size="8.5" text-anchor="middle">HTML5</text>
+            </g>
+
+            <!-- NODE 3 (TOP RIGHT): JAVASCRIPT / VANILLA JS 3D TILE -->
+            <g transform="translate(240, 42)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#422006" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="url(#jsGrad)" stroke="#fef08a" stroke-width="1.6" />
+              <text x="29" y="23" fill="#0f172a" font-family="Orbitron, sans-serif" font-weight="900" font-size="16" text-anchor="middle">JS</text>
+              <text x="29" y="37" fill="#1e293b" font-family="Fira Code, monospace" font-weight="700" font-size="8" text-anchor="middle">VANILLA</text>
+            </g>
+
+            <!-- NODE 4 (BOTTOM LEFT): PHP 3D TILE -->
+            <g transform="translate(22, 162)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#1e1b4b" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="url(#phpGrad)" stroke="#c7d2fe" stroke-width="1.6" />
+              <ellipse cx="29" cy="21" rx="21" ry="12" fill="rgba(15, 23, 42, 0.55)" stroke="#e0e7ff" stroke-width="1.2" />
+              <text x="29" y="25" fill="#ffffff" font-family="Fira Code, monospace" font-weight="700" font-size="12" text-anchor="middle">php</text>
+              <text x="29" y="41" fill="#e0e7ff" font-family="Fira Code, monospace" font-weight="700" font-size="7.5" text-anchor="middle">SERVER</text>
+            </g>
+
+            <!-- NODE 5 (BOTTOM RIGHT): PYTHON 3D TILE -->
+            <g transform="translate(240, 162)">
+              <rect x="0" y="4" width="58" height="46" rx="11" fill="#082f49" />
+              <rect x="0" y="0" width="58" height="46" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+              <path d="M 19 9 h 15 a 4 4 0 0 1 4 4 v 6 h -13 v 2 h -10 v -8 a 4 4 0 0 1 4 -4 z" fill="url(#pyBlue)" />
+              <circle cx="23" cy="12.5" r="1.2" fill="#ffffff" />
+              <path d="M 39 31 h -15 a 4 4 0 0 1 -4 -4 v -6 h 13 v -2 h 10 v 8 a 4 4 0 0 1 -4 4 z" fill="url(#pyGold)" />
+              <circle cx="35" cy="27.5" r="1.2" fill="#0f172a" />
+              <text x="29" y="41" fill="#bae6fd" font-family="Fira Code, monospace" font-weight="700" font-size="8" text-anchor="middle">PYTHON</text>
+            </g>
+
+            <!-- CENTRAL 3D HEXAGONAL CORE HUB FUSING ALL WIRED LOGOS -->
+            <g transform="translate(160, 125)">
+              <!-- 3D Extruded Shadow Base -->
+              <polygon points="0,-40 36,-20 36,24 0,44 -36,24 -36,-20" fill="#020617" />
+              <!-- Main Hexagonal Core -->
+              <polygon points="0,-43 36,-22 36,21 0,42 -36,21 -36,-22"
+                       fill="url(#hubBase)"
+                       stroke="#fbbf24"
+                       stroke-width="2.5" />
+              <circle cx="0" cy="0" r="26" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+              <!-- Terminal Connector Solder Pins -->
+              <circle cx="0" cy="-35" r="3" fill="#10b981" />
+              <circle cx="-30" cy="-17" r="3" fill="#f97316" />
+              <circle cx="30" cy="-17" r="3" fill="#fde047" />
+              <circle cx="-30" cy="17" r="3" fill="#818cf8" />
+              <circle cx="30" cy="17" r="3" fill="#38bdf8" />
+
+              <text x="0" y="3" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="14" text-anchor="middle">{MD}</text>
+              <text x="0" y="16" fill="#10b981" font-family="Fira Code, monospace" font-weight="700" font-size="7" text-anchor="middle">CORE HUB</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Main Title Overlay -->
+        <p class="main-title">LOADING MUHAMMAD DILAWAR'S PROFILE &amp; PORTFOLIO</p>
+        <div class="role-highlight">Data Entry Specialist &amp; PHP Web Developer</div>
+
+        <!-- 3D Physical Progress Deck -->
+        <section class="progress-deck">
+          <!-- Recessed 3D Animated Progress Bar -->
+          <div class="bar-track-outer">
+            <div class="bar-track-inner">
+              <div class="bar-fill" id="progress-fill"></div>
+            </div>
+            <div class="bar-overlay-content">
+              <div class="bar-stream-status" id="stream-status">
+                <span>[XLSX &rarr; SQL] Parsing Data Matrices...</span>
+              </div>
+              <div class="percentage-pill" id="percent-counter">0%</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subtitle Below Loading Bar (Without 10+ Years) -->
+        <p class="subtitle-text">
+          Expertise: <strong>Data Management, Excel</strong> &amp; <span class="dev-accent">PHP Web Development.</span>
+        </p>
+
+        <!-- Interactive Action Bar -->
+        <div class="controls-footer">
+          <button class="btn-action" id="btn-replay" type="button">
+            &#8635; Replay 3D Sequence
+          </button>
+          <button class="btn-action" id="btn-pause-92" type="button">
+            &#9208; Hold at 92% Preview
+          </button>
+          <button class="btn-action btn-enter" id="btn-enter" type="button">
+            Launch Portfolio &rarr;
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Portfolio Summary Preview Modal -->
+    <div class="portfolio-modal" id="portfolio-modal">
+      <div class="modal-card">
+        <h2>MUHAMMAD DILAWAR</h2>
+        <p>
+          Portfolio sequence complete! Ready to showcase verified excellence in high-volume Data Entry, Advanced Excel Automation, Relational SQL Databases, and Full-Stack PHP, JavaScript, HTML5 &amp; Python Solutions.
+        </p>
+        <div class="skill-pills">
+          <span>Advanced Excel / VBA</span>
+          <span>PHP 8+ &amp; Laravel</span>
+          <span>Vanilla JavaScript (ES6+)</span>
+          <span>HTML5 &amp; CSS3</span>
+          <span>Python Data Scripts</span>
+          <span>MySQL &amp; GitHub</span>
+        </div>
+        <button class="btn-action" id="btn-close-modal" type="button">
+          Return to 3D Loader
+        </button>
+        <button class="btn-action" id="btn-enter-portfolio" type="button">
+          Explore Portfolio &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /Portfolio loading screen -->
   <canvas id="ambient" aria-hidden="true"></canvas>
   <div class="cursor-aura" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -70,7 +296,7 @@
         <div class="eyebrow">Available for web projects &amp; remote opportunities</div>
         <h1><span class="name-first">Muhammad</span> <span class="name-last">Dilawar</span></h1>
         <p class="role">PHP Web Developer <span class="gradient-text">·</span> Custom Website Builder <span class="gradient-text">·</span> Data Professional</p>
-        <p class="intro">I build custom websites with practical PHP backends and responsive frontends. I also bring 7+ years of experience in data entry, Excel automation, reporting, and data management—combining technical skills with reliable, real-world operations.</p>
+        <p class="intro">I build custom websites with practical PHP backends and responsive frontends. I also bring 10+ years of experience in data entry, Excel automation, reporting, and data management—combining technical skills with reliable, real-world operations.</p>
         <div class="actions"><a class="button primary" href="#projects"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View My Projects</a><a class="button" href="mailto:mdhdilawardeo@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in Touch</a></div>
       </div>
       <div class="portrait"><img src="staff_1_1fa0420a.png" alt="Portrait of Muhammad Dilawar" width="300" height="300"></div>
@@ -80,7 +306,7 @@
       <div class="section-head"><span class="tag">About me</span><h2>Web development backed by <span class="gradient-text">real-world experience</span></h2><p>From custom business websites to data workflows, I bring a practical, detail-focused approach to every project.</p></div>
       <div class="about-card">
         <article class="card skill-card" tabindex="0" aria-label="Custom PHP website development. Tap to show related skills." aria-expanded="false"><div class="skill-popups" aria-hidden="true"><span class="skill-pill"><i class="fa-brands fa-php" style="--pill-color:#a889ff"></i>PHP 8+</span><span class="skill-pill"><i class="fa-solid fa-database" style="--pill-color:#4ce5ef"></i>MySQL</span><span class="skill-pill"><i class="fa-brands fa-js" style="--pill-color:#ffd76a"></i>JavaScript (Vanilla JS)</span><span class="skill-pill"><i class="fa-solid fa-table" style="--pill-color:#69f0ae"></i>phpMyAdmin</span><span class="skill-pill"><i class="fa-brands fa-html5" style="--pill-color:#ff825c"></i>HTML5</span><span class="skill-pill"><i class="fa-brands fa-css3-alt" style="--pill-color:#78a9ff"></i>CSS3</span><span class="skill-pill"><i class="fa-solid fa-plug" style="--pill-color:#ff70bd"></i>REST APIs</span><span class="skill-pill"><i class="fa-solid fa-server" style="--pill-color:#a889ff"></i>cPanel / InfinityFree</span></div><div class="card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div><h3>Custom PHP website development</h3><p>I work across frontend and backend development to build responsive websites, practical business features, and custom PHP solutions.</p><span class="skill-hint">Tap to explore related skills</span></article>
-        <article class="card skill-card" tabindex="0" aria-label="Data and reporting. Tap to show related skills." aria-expanded="false"><div class="skill-popups" aria-hidden="true"><span class="skill-pill"><i class="fa-solid fa-file-excel" style="--pill-color:#69f0ae"></i>MS Excel</span><span class="skill-pill"><i class="fa-solid fa-gears" style="--pill-color:#ffd76a"></i>VBA &amp; Macros</span><span class="skill-pill"><i class="fa-solid fa-keyboard" style="--pill-color:#4ce5ef"></i>Online Data Entry</span><span class="skill-pill"><i class="fa-solid fa-keyboard" style="--pill-color:#a889ff"></i>Offline Data Entry</span><span class="skill-pill"><i class="fa-solid fa-filter" style="--pill-color:#ff70bd"></i>Data Cleaning</span><span class="skill-pill"><i class="fa-solid fa-chart-line" style="--pill-color:#69f0ae"></i>Automated Reports</span><span class="skill-pill"><i class="fa-brands fa-google" style="--pill-color:#78a9ff"></i>Google Sheets</span><span class="skill-pill"><i class="fa-solid fa-database" style="--pill-color:#4ce5ef"></i>Database Management</span></div><div class="card-icon"><i class="fa-solid fa-table-list" aria-hidden="true"></i></div><h3>Data &amp; reporting</h3><p>Alongside web development, I have 7+ years of experience in data entry, Excel, records, data management, and clear reporting.</p><span class="skill-hint">Tap to explore related skills</span></article>
+        <article class="card skill-card" tabindex="0" aria-label="Data and reporting. Tap to show related skills." aria-expanded="false"><div class="skill-popups" aria-hidden="true"><span class="skill-pill"><i class="fa-solid fa-file-excel" style="--pill-color:#69f0ae"></i>MS Excel</span><span class="skill-pill"><i class="fa-solid fa-gears" style="--pill-color:#ffd76a"></i>VBA &amp; Macros</span><span class="skill-pill"><i class="fa-solid fa-keyboard" style="--pill-color:#4ce5ef"></i>Online Data Entry</span><span class="skill-pill"><i class="fa-solid fa-keyboard" style="--pill-color:#a889ff"></i>Offline Data Entry</span><span class="skill-pill"><i class="fa-solid fa-filter" style="--pill-color:#ff70bd"></i>Data Cleaning</span><span class="skill-pill"><i class="fa-solid fa-chart-line" style="--pill-color:#69f0ae"></i>Automated Reports</span><span class="skill-pill"><i class="fa-brands fa-google" style="--pill-color:#78a9ff"></i>Google Sheets</span><span class="skill-pill"><i class="fa-solid fa-database" style="--pill-color:#4ce5ef"></i>Database Management</span></div><div class="card-icon"><i class="fa-solid fa-table-list" aria-hidden="true"></i></div><h3>Data &amp; reporting</h3><p>Alongside web development, I have 10+ years of experience in data entry, Excel, records, data management, and clear reporting.</p><span class="skill-hint">Tap to explore related skills</span></article>
       </div>
     </section>
 
@@ -112,7 +338,7 @@
     </section>
 
     <section class="content wrap" id="experience">
-      <div class="section-head"><span class="tag">Experience</span><h2>More than seven years in data operations</h2><p>Professional experience with academic data, records, reporting, and Excel workflows—paired with a Bachelor of Science in Computer Science.</p></div>
+      <div class="section-head"><span class="tag">Experience</span><h2>More than ten years in data operations</h2><p>Professional experience with academic data, records, reporting, and Excel workflows—paired with a Bachelor of Science in Computer Science.</p></div>
       <div class="grid">
         <article class="card"><div class="card-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div><h3>Data Entry / Computer Operator</h3><p class="tag">Govt. Graduate College, Vehari</p><p>Supporting academic data operations, record keeping, data entry, and reporting with accuracy and care.</p></article>
         <article class="card"><div class="card-icon"><i class="fa-solid fa-school" aria-hidden="true"></i></div><h3>Data Entry Operator</h3><p class="tag">Deputy Director Colleges, District Vehari</p><p>Experience working with educational records, data management, and administrative reporting.</p></article>

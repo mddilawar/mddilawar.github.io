@@ -11,9 +11,16 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await page.route(/https:\/\/(fonts\.|cdnjs\.)/, r => r.abort());
     page.on('request', r => { if (!r.url().startsWith(base) && !/https:\/\/(fonts\.|cdnjs\.)/.test(r.url())) external.push(r.url()); });
   }
+  // Complete the integrated loading screen (QA speed multiplier) before testing the widget.
+  async function dismissLoader(page) {
+    await page.waitForFunction(() => document.getElementById('btn-enter').classList.contains('visible'), null, { timeout: 30000 });
+    await page.locator('#btn-enter').click();
+    await page.locator('#btn-enter-portfolio').click();
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('portfolio-loader')).visibility === 'hidden');
+  }
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-    await setup(page); await page.goto(base);
+    await setup(page); await page.goto(`${base}?loaderSpeed=10`); await dismissLoader(page);
     assert.equal(await page.locator('dialog').isVisible(), false);
     assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('knowledge.json'))), false, 'Knowledge must load lazily');
     const photo = await page.locator('.portrait img').boundingBox();
@@ -141,7 +148,7 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await page.getByRole('button', { name: 'Close project assistant' }).click();
     // Contact-triggered auto-open: original link action preserved, 5000 ms timer, welcome message.
     const contact = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-    await setup(contact); await contact.goto(base);
+    await setup(contact); await contact.goto(`${base}?loaderSpeed=10`); await dismissLoader(contact);
     const contactLink = contact.getByRole('link', { name: 'Contact', exact: true });
     await contactLink.click();
     await contact.waitForTimeout(600);
@@ -163,14 +170,14 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     // Test catalog failure + retry with no external API fallback.
     const failed = await browser.newPage(); await setup(failed);
     await failed.route('**/chatbot/knowledge.json', r => r.fulfill({ status: 503, body: 'Unavailable' }));
-    await failed.goto(base); await failed.getByRole('button', { name: 'Open project assistant' }).click();
+    await failed.goto(`${base}?loaderSpeed=10`); await dismissLoader(failed); await failed.getByRole('button', { name: 'Open project assistant' }).click();
     await failed.getByRole('button', { name: 'Retry catalog' }).waitFor();
     assert.equal(await failed.getByRole('link', { name: 'Chat on WhatsApp', exact: false }).count(), 1);
     await failed.unroute('**/chatbot/knowledge.json');
     await failed.getByRole('button', { name: 'Retry catalog' }).click();
     await failed.getByText('Explore 16 categories', { exact: false }).waitFor();
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    await setup(mobile); await mobile.goto(base);
+    await setup(mobile); await mobile.goto(`${base}?loaderSpeed=10`); await dismissLoader(mobile);
     await mobile.getByRole('button', { name: 'Open project assistant' }).tap();
     await mobile.getByText('Explore 16 categories', { exact: false }).waitFor();
     assert.equal(await mobile.locator('#portfolio-chat-widget dialog').evaluate(e => e.matches(':modal')), true);

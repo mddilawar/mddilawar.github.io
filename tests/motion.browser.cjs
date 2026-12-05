@@ -2,7 +2,15 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(require.resolve('playwright-core', { paths: [process.cwd(), `${process.cwd()}/.cache/browser`] }));
 const url = process.env.TEST_URL || 'http://127.0.0.1:8000/';
+const pageUrl = `${url}?loaderSpeed=10`; // QA-only loader speed multiplier (see LOADER.md).
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+// The integrated loading screen must be completed before interacting with the site.
+async function dismissLoader(page) {
+  await page.waitForFunction(() => document.getElementById('btn-enter').classList.contains('visible'), null, { timeout: 30000 });
+  await page.locator('#btn-enter').click();
+  await page.locator('#btn-enter-portfolio').click();
+  await page.waitForFunction(() => getComputedStyle(document.getElementById('portfolio-loader')).visibility === 'hidden');
+}
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.BROWSER_EXECUTABLE_PATH || undefined,
@@ -18,7 +26,8 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   };
   try {
     await setup(page);
-    await page.goto(url, { waitUntil: 'load' });
+    await page.goto(pageUrl, { waitUntil: 'load' });
+    await dismissLoader(page);
     assert.equal(await page.locator('.orbit-track').count(), 4);
     assert.equal(await page.locator('.motion-card').count(), 23);
     assert.equal(await page.locator('.portrait img').getAttribute('src'), 'staff_1_1fa0420a.png');
@@ -89,7 +98,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.locator('.portrait').hover();
     await page.waitForFunction(() => document.querySelector('.orbital-system').getAnimations({ subtree: true }).some(a => a.animationName === 'kinetic-orbit' && a.playbackRate > 1.3));
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    await setup(mobile); await mobile.goto(url);
+    await setup(mobile); await mobile.goto(pageUrl); await dismissLoader(mobile);
     const mobileSkill = mobile.locator('.skill-card').first();
     await mobileSkill.scrollIntoViewIfNeeded(); await mobileSkill.tap();
     assert.equal(await mobileSkill.getAttribute('aria-expanded'), 'true');

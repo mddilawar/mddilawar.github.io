@@ -1,0 +1,545 @@
+/* Portfolio loading screen (user-supplied design, integrated 1:1).
+   Every rule from the original standalone "portflio loadings.html" is scoped
+   under #portfolio-loader so nothing can leak into the existing portfolio.
+   Only structural adaptations: :root -> wrapper, html/body -> fixed wrapper,
+   fixed canvas/grid/modal -> absolute (identical rendering inside the wrapper). */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+body.loader-open { overflow: hidden; }
+
+#portfolio-loader {
+  --bg-deep: #030712;
+  --bg-radial: #0b132b;
+  --green-electric: #10b981;
+  --green-glow: rgba(16, 185, 129, 0.55);
+  --blue-electric: #3b82f6;
+  --blue-cyan: #06b6d4;
+  --blue-glow: rgba(59, 130, 246, 0.55);
+  --gold-accent: #fbbf24;
+  --gold-glow: rgba(251, 191, 36, 0.65);
+  --glass-bg: rgba(15, 23, 42, 0.58);
+  --glass-border: rgba(148, 163, 184, 0.18);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  /* Integration: full-viewport fixed overlay above all portfolio content. */
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, var(--bg-radial) 0%, var(--bg-deep) 78%);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: opacity .45s ease, visibility 0s;
+}
+
+#portfolio-loader.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* Hide waits for the fade; re-showing (removing this class) uses the immediate base transition. */
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+/* Paused (not running) animations while dismissed: zero CPU and no hidden motion. */
+#portfolio-loader.is-dismissed *,
+#portfolio-loader.is-dismissed *::before,
+#portfolio-loader.is-dismissed *::after { animation-play-state: paused !important; }
+/* The preview modal stays visible above the revealed portfolio after dismissal. */
+#portfolio-loader.is-dismissed .portfolio-modal.open { visibility: visible; pointer-events: auto; }
+
+#portfolio-loader *,
+#portfolio-loader *::before,
+#portfolio-loader *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+/* 3D Canvas Layer */
+#portfolio-loader #scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+}
+
+/* Ambient Vignette & Grid Overlay */
+#portfolio-loader .ambient-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 85%);
+}
+
+/* Main 3D Perspective Stage */
+#portfolio-loader .stage-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  perspective: 1300px;
+}
+
+/* Central 3D Card Container (Tilts on mouse/touch move) */
+#portfolio-loader .holo-container {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out;
+}
+
+/* Top Brand Pill */
+#portfolio-loader .identity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.65),
+    inset 0 0 12px rgba(251, 191, 36, 0.15);
+  margin-bottom: 1.1rem;
+  transform: translateZ(42px);
+  backdrop-filter: blur(10px);
+}
+
+#portfolio-loader .status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green-electric);
+  box-shadow: 0 0 10px var(--green-electric), 0 0 20px var(--green-electric);
+  animation: pulseDot 1.6s infinite ease-in-out;
+}
+
+#portfolio-loader .identity-badge span {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  font-weight: 600;
+}
+
+/* Wired 3D Multi-Tech Logo Hub (Excel + PHP + JS Vanilla + HTML5 + Python Connected by Glowing Circuit Wires) */
+#portfolio-loader .wired-logo-stage {
+  position: relative;
+  width: 295px;
+  height: 245px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(68px);
+  transform-style: preserve-3d;
+}
+
+#portfolio-loader .clock-ring {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  pointer-events: none;
+}
+
+#portfolio-loader .ring-outer {
+  border-top: 2px solid var(--gold-accent);
+  border-bottom: 2px solid var(--blue-electric);
+  border-left: 1px dashed rgba(251, 191, 36, 0.35);
+  border-right: 1px dashed rgba(59, 130, 246, 0.35);
+  box-shadow: 0 0 32px rgba(59, 130, 246, 0.25), inset 0 0 20px rgba(251, 191, 36, 0.12);
+  animation: spinClockwise 18s linear infinite;
+}
+
+#portfolio-loader .ring-middle {
+  width: 202px;
+  height: 202px;
+  border-left: 2.5px solid var(--green-electric);
+  border-right: 2.5px solid var(--blue-cyan);
+  border-top: 1px dotted rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+  animation: spinCounter 12s linear infinite;
+}
+
+#portfolio-loader .wired-hub-svg {
+  width: 290px;
+  height: 240px;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.85));
+  animation: float3DMedallion 4.2s ease-in-out infinite;
+}
+
+/* Animated Electric Pulse Flowing Through Connecting Wires */
+#portfolio-loader .wire-pulse {
+  stroke-dasharray: 8 14;
+  animation: wireFlow 1.8s linear infinite;
+}
+
+/* Main Heading Above Loading Bar */
+#portfolio-loader .main-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(59, 130, 246, 0.45);
+  margin-bottom: 0.45rem;
+  transform: translateZ(35px);
+}
+
+#portfolio-loader .role-highlight {
+  font-size: clamp(0.8rem, 1.4vw, 0.98rem);
+  font-weight: 600;
+  color: var(--gold-accent);
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  transform: translateZ(28px);
+}
+
+/* 3D Physical Tactile Progress Bar Module */
+#portfolio-loader .progress-deck {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(19, 29, 51, 0.88) 0%, rgba(7, 11, 24, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.26);
+  border-radius: 22px;
+  padding: 1.4rem 1.75rem;
+  box-shadow:
+    0 28px 65px -10px rgba(0, 0, 0, 0.92),
+    0 8px 0 rgba(2, 6, 23, 0.9),
+    0 0 42px rgba(59, 130, 246, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  transform: translateZ(48px);
+  transform-style: preserve-3d;
+}
+
+/* Recessed 3D Progress Track */
+#portfolio-loader .bar-track-outer {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  background: #020617;
+  padding: 5px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow:
+    inset 0 5px 14px rgba(0, 0, 0, 0.98),
+    0 1.5px 0 rgba(255, 255, 255, 0.14);
+}
+
+#portfolio-loader .bar-track-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.35) 0px,
+    rgba(30, 41, 59, 0.35) 18px,
+    rgba(15, 23, 42, 0.5) 18px,
+    rgba(15, 23, 42, 0.5) 20px
+  );
+}
+
+/* Tri-Phase Glowing Fill Bar */
+#portfolio-loader .bar-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #059669 0%,
+    #10b981 30%,
+    #2563eb 55%,
+    #06b6d4 78%,
+    #f59e0b 93%,
+    #fde047 100%
+  );
+  background-size: 900px 100%;
+  box-shadow:
+    0 0 22px rgba(16, 185, 129, 0.55),
+    0 0 35px rgba(59, 130, 246, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+  transition: width 0.08s linear;
+}
+
+/* Moving Light Shimmer Across Fill */
+#portfolio-loader .bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 2.2s infinite linear;
+}
+
+/* Embedded Bar Icons & Dynamic Percentage Overlay */
+#portfolio-loader .bar-overlay-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.15rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#portfolio-loader .bar-stream-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+#portfolio-loader .percentage-pill {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: rgba(2, 6, 23, 0.82);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  padding: 0.15rem 0.78rem;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+  text-shadow: 0 0 10px var(--gold-accent);
+  letter-spacing: 0.05em;
+}
+
+/* Subtitle Below Loading Bar */
+#portfolio-loader .subtitle-text {
+  margin-top: 1.35rem;
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  font-weight: 500;
+  color: #cbd5e1;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  transform: translateZ(24px);
+}
+
+#portfolio-loader .subtitle-text strong {
+  color: var(--green-electric);
+  font-weight: 700;
+}
+
+#portfolio-loader .subtitle-text span.dev-accent {
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+/* Interactive Action Bar */
+#portfolio-loader .controls-footer {
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  transform: translateZ(38px);
+}
+
+#portfolio-loader .btn-action {
+  cursor: pointer;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+  color: #e2e8f0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65), 0 3px 0 #020617;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#portfolio-loader .btn-action:hover {
+  border-color: var(--gold-accent);
+  color: var(--gold-accent);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.35), 0 3px 0 #020617;
+  transform: translateY(-2px);
+}
+
+#portfolio-loader .btn-enter {
+  display: none;
+  background: linear-gradient(135deg, #10b981 0%, #2563eb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.55), 0 3px 0 #064e3b;
+}
+
+#portfolio-loader .btn-enter.visible {
+  display: inline-flex;
+  animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Portfolio Summary Preview Modal */
+#portfolio-loader .portfolio-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+#portfolio-loader .portfolio-modal.open {
+  display: flex;
+}
+
+#portfolio-loader .modal-card {
+  max-width: 580px;
+  width: 100%;
+  background: linear-gradient(160deg, #0f172a, #020617);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(59, 130, 246, 0.25);
+}
+
+#portfolio-loader .modal-card h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--gold-accent);
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
+}
+
+#portfolio-loader .modal-card p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+#portfolio-loader .skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#portfolio-loader .skill-pills span {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+}
+
+@keyframes spinClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes wireFlow {
+  from { stroke-dashoffset: 44; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes float3DMedallion {
+  0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+  50% { transform: translateY(-7px) rotateX(-2deg) rotateY(2deg); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.65; }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 768px) {
+  #portfolio-loader .wired-logo-stage {
+    width: 245px;
+    height: 205px;
+    margin-bottom: 0.9rem;
+  }
+  #portfolio-loader .wired-hub-svg {
+    width: 240px;
+    height: 200px;
+  }
+  #portfolio-loader .clock-ring {
+    width: 190px;
+    height: 190px;
+  }
+  #portfolio-loader .ring-middle {
+    width: 165px;
+    height: 165px;
+  }
+  #portfolio-loader .progress-deck {
+    padding: 1.1rem;
+  }
+  #portfolio-loader .bar-stream-status {
+    font-size: 0.68rem;
+  }
+}
+
+/* Reduced motion: keep the progress bar and buttons functional, drop decorative motion. */
+@media (prefers-reduced-motion: reduce) {
+  #portfolio-loader *,
+  #portfolio-loader *::before,
+  #portfolio-loader *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
