@@ -137,6 +137,9 @@
     }
     notify(copied ? `${label} copied to clipboard` : `Please copy: ${value}`);
   }
+  /* Exposed for the sandboxed-preview fallback: tel:/mailto: navigations are
+     refused in opaque-origin preview frames, so those links copy instead. */
+  window.portfolioCopyContact = (value, label) => copyContact(value, label, document.body);
   const mail = document.querySelector('.contact a[href^="mailto:"]');
   if (mail) {
     const copy = make('button', 'button copy-email', mail.parentElement, false);

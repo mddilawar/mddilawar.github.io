@@ -54,6 +54,18 @@ Fixes, all verified inside the same sandboxed iframe:
   scaled to match) with the nav bar padding raised so nothing clips; no link
   overlap at 601–820px, verified.
 
+## Full working-status pass (tel:/mailto: in previews + emblem enlarge round 2)
+
+- **tel:/mailto: buttons** were the last dead controls in opaque-origin preview
+  frames (external-scheme navigation is refused there). They now copy the phone
+  number / email to the clipboard with a toast ("Phone number (preview) — copied
+  to clipboard") when `self.origin === 'null'`; normal browsers keep the native
+  dial/email behaviour. `motion.js` exposes its existing 3-level copy helper
+  (`window.portfolioCopyContact`) for this, with an inline notifier fallback.
+- **Navbar emblem enlarged again** per request: 72×60 → **84×72** desktop
+  (svg 64×51, rings 66/54), mobile 46×38 → **52×44** at ≤720px (svg 46×36,
+  rings 44/35). No link overlap at 601–820px, no overflow at any width.
+
 ## Nav emblem: the loader logo, spinning, with a static {MD} core
 
 The exact 3D "wired logo hub" from the loading screen now also lives in the
