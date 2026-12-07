@@ -92,6 +92,24 @@ const setup = async page => {
     await fresh.locator('#btn-enter-portfolio').click();
     assert.equal(await fresh.locator('.card').count(), 19, 'Portfolio reachable after reduced-motion loader run');
     await fresh.close();
+    // Page D (regression): the drawing API is broken the way it is on older
+    // browsers (ctx.roundRect missing / throwing). The loader must STILL complete,
+    // auto-launch and reveal the site — progress can never depend on drawing.
+    const brokenCanvas = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await setup(brokenCanvas);
+    await brokenCanvas.addInitScript(() => {
+      // Simulate an old browser: the roundRect call inside the loader's drawing
+      // loop throws on every frame.
+      CanvasRenderingContext2D.prototype.roundRect = function () { throw new Error('boom: old browser'); };
+    });
+    await brokenCanvas.goto(fastUrl);
+    await brokenCanvas.waitForFunction(() => document.getElementById('btn-enter').classList.contains('visible'), null, { timeout: 30000 });
+    await brokenCanvas.locator('#portfolio-modal.open').waitFor({ timeout: 10000 });
+    await brokenCanvas.locator('#btn-enter-portfolio').click();
+    assert.equal(await brokenCanvas.locator('.card').count(), 19, 'Site reachable even with a crashing drawing API');
+    assert.equal(await brokenCanvas.evaluate(() => document.body.classList.contains('loader-open')), false, 'Loader fully dismissed despite canvas errors');
+    await brokenCanvas.close();
+
     // No-JS visitors: the loader is hidden by the noscript fallback and the site is fully visible.
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await setup(staticPage); await staticPage.goto(fastUrl);
@@ -100,6 +118,6 @@ const setup = async page => {
     assert.equal(await staticPage.locator('.contact a[href^="mailto:"]').isVisible(), true);
     assert.deepEqual(errors, [], 'No browser JavaScript errors');
     assert.deepEqual(external, [], 'Loader must not call third-party services (fonts CDN aside)');
-    console.log('PASS: loader covers site + scroll lock, hold at 92% freeze, resume completes, automatic launch at 100% (loader dismisses + preview modal, once per run, no re-fire after return), replay re-launches automatically, manual launch works, explore path, no overflow at key widths, reduced-motion completion, no-JS fallback, no external calls, no errors.');
+    console.log('PASS: loader covers site + scroll lock, hold at 92% freeze, resume completes, automatic launch at 100% (loader dismisses + preview modal, once per run, no re-fire after return), replay re-launches automatically, manual launch works, explore path, no overflow at key widths, reduced-motion completion, no-JS fallback, crashing-canvas resilience, no external calls, no errors.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

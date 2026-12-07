@@ -45,6 +45,10 @@ assert png[:8] == b"\x89PNG\r\n\x1a\n", "portrait must stay a real PNG"
 import struct as _struct
 _w, _h = _struct.unpack(">II", png[16:24])
 assert (_w, _h) == (400, 400), f"portrait dimensions changed: {_w}x{_h}"
+# Document health: every id must be unique (SVG gradient ids included) and the
+# page must stay well-formed enough for strict parsing of the SVG section.
+_all_ids = re.findall(r'id="([^"]+)"', current)
+assert len(_all_ids) == len(set(_all_ids)), f"duplicate ids in document: {sorted(i for i in set(_all_ids) if _all_ids.count(i) > 1)}"
 for name in ("Porftlio Dilawar.html", "sitemap.xml", "google8dd41935b972ecb2.html"):
     assert (ROOT / name).read_bytes() == original(name), f"{name} changed"
 assert current.count("<!-- Added contact information -->") == 1
