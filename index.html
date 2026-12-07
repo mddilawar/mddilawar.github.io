@@ -53,22 +53,22 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-reveal{opacity:1;transform:none}}
 
     /* Nav emblem: the loader's wired logo hub, compact, spinning around a static {MD} core. */
-    .nav a.nav-logo{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:72px;height:60px;display:block;padding:0;background:none;box-shadow:none}
+    .nav a.nav-logo{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:84px;height:72px;display:block;padding:0;background:none;box-shadow:none}
     .nav a.nav-logo:hover,.nav a.nav-logo:focus-visible{background:none;color:inherit}
     .nav a.nav-logo:focus-visible{outline:2px solid rgba(76,229,239,.65);outline-offset:3px;border-radius:8px}
     .nav a.nav-logo[aria-current="location"]{background:none;box-shadow:none}
-    .nav-logo svg{position:absolute;left:50%;top:50%;width:54px;height:43px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+    .nav-logo svg{position:absolute;left:50%;top:50%;width:64px;height:51px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
     .nav-logo .nav-logo-spin{animation:navLogoSpin 26s linear infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
     .nav-logo .nav-logo-core{filter:drop-shadow(0 3px 6px rgba(0,0,0,.85))}
     .nav-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid transparent;pointer-events:none}
-    .nav-ring-outer{width:56px;height:56px;margin:-28px 0 0 -28px;border-top:1.5px solid #fbbf24;border-bottom:1.5px solid #3b82f6;border-left:1px dashed rgba(251,191,36,.35);border-right:1px dashed rgba(59,130,246,.35);box-shadow:0 0 10px rgba(59,130,246,.22);animation:navRingCW 18s linear infinite}
-    .nav-ring-middle{width:46px;height:46px;margin:-23px 0 0 -23px;border-left:2px solid #10b981;border-right:2px solid #06b6d4;border-top:1px dotted rgba(16,185,129,.45);box-shadow:0 0 8px rgba(16,185,129,.22);animation:navRingCCW 12s linear infinite}
+    .nav-ring-outer{width:66px;height:66px;margin:-33px 0 0 -33px;border-top:1.5px solid #fbbf24;border-bottom:1.5px solid #3b82f6;border-left:1px dashed rgba(251,191,36,.35);border-right:1px dashed rgba(59,130,246,.35);box-shadow:0 0 10px rgba(59,130,246,.22);animation:navRingCW 18s linear infinite}
+    .nav-ring-middle{width:54px;height:54px;margin:-27px 0 0 -27px;border-left:2px solid #10b981;border-right:2px solid #06b6d4;border-top:1px dotted rgba(16,185,129,.45);box-shadow:0 0 8px rgba(16,185,129,.22);animation:navRingCCW 12s linear infinite}
     .nav-logo .wire-pulse{stroke-dasharray:8 14;animation:navWireFlow 1.8s linear infinite}
     @keyframes navLogoSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
     @keyframes navRingCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
     @keyframes navRingCCW{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
     @keyframes navWireFlow{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
-    @media(max-width:700px){.nav a.nav-logo{position:relative;left:0;top:0;transform:none;width:46px;height:38px;flex-shrink:0;align-self:center;margin-right:2px}.nav-logo svg{width:42px;height:33px}.nav-ring-outer{width:40px;height:40px;margin:-20px 0 0 -20px}.nav-ring-middle{width:32px;height:32px;margin:-16px 0 0 -16px}}
+    @media(max-width:720px){.nav a.nav-logo{position:relative;left:0;top:0;transform:none;width:52px;height:44px;flex-shrink:0;align-self:center;margin-right:2px}.nav-logo svg{width:46px;height:36px}.nav-ring-outer{width:44px;height:44px;margin:-22px 0 0 -22px}.nav-ring-middle{width:35px;height:35px;margin:-17.5px 0 0 -17.5px}}
     /* While the 3D loader covers the site the emblem is hidden — pause its animations (zero wasted compositing). */
     body.loader-open .nav-logo,body.loader-open .nav-logo *{animation-play-state:paused!important}
     @media(prefers-reduced-motion:reduce){.nav-logo,.nav-logo *{animation:none!important}}
@@ -571,6 +571,15 @@
       document.querySelectorAll('header[id], main section[id]').forEach(section => sectionObserver.observe(section));
     }
 
+    function notifyFallback(value) {
+      const note = document.createElement('div');
+      note.setAttribute('role', 'status');
+      note.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;padding:10px 16px;border-radius:12px;background:rgba(12,17,29,.95);border:1px solid rgba(76,229,239,.4);color:#eaf1ff;font:600 .85rem sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.4)';
+      note.textContent = `Preview mode: please copy ${value}`;
+      document.body.append(note);
+      setTimeout(() => note.remove(), 3000);
+    }
+
     // Belt-and-braces anchor scroll: the default anchor navigation keeps working,
     // this backup scrollIntoView guarantees the jump even where CSS smooth-scroll
     // or scroll padding is unavailable (embedded preview frames).
@@ -594,6 +603,23 @@
       if (popup) { popup.opener = null; } // manual rel=noopener
       else window.location.assign(link.href); // sandboxed frame / blocked popup
     }, true);
+
+    // Sandboxed preview frames (opaque origin, e.g. embedded live previews) refuse
+    // tel:/mailto: external navigations entirely, leaving those buttons dead there.
+    // In that environment copy the value to the clipboard with a toast instead;
+    // normal browsers keep the native phone/email behaviour.
+    if (self.origin === 'null') {
+      document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          const href = link.getAttribute('href');
+          const value = href.startsWith('tel:') ? href.slice(4) : decodeURIComponent(href.slice(7).split('?')[0]);
+          const label = href.startsWith('tel:') ? 'Phone number' : 'Email address';
+          if (window.portfolioCopyContact) window.portfolioCopyContact(value, `${label} (preview) —`);
+          else notifyFallback(value);
+        });
+      });
+    }
 
     // Touch users can tap a skill card to toggle its floating badges.
     document.querySelectorAll('.skill-card').forEach(card => {
