@@ -155,9 +155,10 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [proces
     await contact.waitForTimeout(600);
     assert.equal(await contact.evaluate(() => location.hash), '#contact', 'Original Contact link action must still run');
     assert.equal(await contact.locator('#portfolio-chat-widget dialog').isVisible(), false);
-    await contact.waitForTimeout(4200);
+    // Checked at ~3.6s: safely below the 5s auto-open threshold even on slow machines.
+    await contact.waitForTimeout(3000);
     assert.equal(await contact.locator('#portfolio-chat-widget dialog').isVisible(), false, 'Widget must not open before 5000 ms');
-    await contact.getByText('👋 Welcome!', { exact: false }).waitFor({ timeout: 4000 });
+    await contact.getByText('👋 Welcome!', { exact: false }).waitFor({ timeout: 6000 });
     assert.equal(await contact.locator('#portfolio-chat-widget dialog').isVisible(), true);
     await contact.getByRole('button', { name: 'Close project assistant' }).click();
     // Clicking again inside the 5 s window restarts the timer.

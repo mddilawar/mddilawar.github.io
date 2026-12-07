@@ -167,6 +167,21 @@
     };
   }
 
+  /* Compatibility: ctx.roundRect is a recent canvas API (Chrome 99+/Safari 16+).
+     On older browsers it is undefined and threw inside the render loop, which used
+     to freeze the loading progress and leave the overlay covering the whole page.
+     This helper falls back to a manual rounded path so drawing can never break. */
+  function safeRoundRect(c, x, y, w, h, r) {
+    if (typeof c.roundRect === 'function') { c.roundRect(x, y, w, h, r); return; }
+    const radius = Math.min(r, w / 2, h / 2);
+    c.moveTo(x + radius, y);
+    c.arcTo(x + w, y, x + w, y + h, radius);
+    c.arcTo(x + w, y + h, x, y + h, radius);
+    c.arcTo(x, y + h, x, y, radius);
+    c.arcTo(x, y, x + w, y, radius);
+    c.closePath();
+  }
+
   // Draw Giant Oversized Multi-Style Mathematical Brackets ([ ], { }, ( )) around Equations
   function drawGiantBrackets(ctx, textWidth, textHeight, color, style = 'square') {
     const bh = textHeight * 1.85;
@@ -274,12 +289,37 @@
     ctx.restore();
   }
 
-  // Render Loop for 3D Canvas
+  // Render Loop for 3D Canvas — decorative drawing only.
+  // INTEGRATION (robustness): progress is driven by its own interval timer below,
+  // so a failure anywhere in the drawing code can no longer freeze the loading
+  // bar or leave the overlay stuck over the portfolio.
   function renderScene(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
 
     if (!reducedMotion) {
+      try {
+        drawScene();
+      } catch (_) {
+        /* Decorative layer failed (old browser API, GPU hiccup) — ignore:
+           the progress bar and buttons keep working regardless. */
+      }
+    } else {
+      // INTEGRATION: reduced motion — clear once; only the progress bar runs.
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    // Smooth 3D Tilt Interpolation
+    if (!reducedMotion) {
+      currentTiltX += (targetTiltX - currentTiltX) * 0.08;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.08;
+      holoTilt.style.transform = `rotateX(${currentTiltX}deg) rotateY(${currentTiltY}deg)`;
+    }
+
+    if (running) rafId = requestAnimationFrame(renderScene);
+  }
+
+  function drawScene() {
       ctx.clearRect(0, 0, width, height);
 
       const cx = width / 2 + currentTiltY * 18;
@@ -395,7 +435,7 @@
         // Physical 3D Glass Tile Backing with Highlight Edge
         ctx.fillStyle = 'rgba(5, 10, 24, 0.72)';
         ctx.beginPath();
-        ctx.roundRect(-tw / 2 - 20, -th / 2 - 8, tw + 40, th + 16, 8);
+        safeRoundRect(ctx, -tw / 2 - 20, -th / 2 - 8, tw + 40, th + 16, 8);
         ctx.fill();
 
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
@@ -412,22 +452,35 @@
         ctx.fillText(node.text, 0, 0);
         ctx.restore();
       }
-    } else {
-      // INTEGRATION: reduced motion — clear once; only the progress bar runs.
-      ctx.clearRect(0, 0, width, height);
+  }
+
+  // INTEGRATION (robustness): the progress driver runs on an interval, fully
+  // independent of the decorative canvas loop, and a stuck timer force-completes
+  // the run if progress ever stalls (unless the user intentionally holds at 92%).
+  let progressTime = performance.now();
+  let progressTimerId = 0;
+  let lastSeenProgress = 0;
+  let stuckSeconds = 0;
+
+  function progressTick() {
+    try {
+      const now = performance.now();
+      const dt = Math.min((now - progressTime) / 1000, 0.2);
+      progressTime = now;
+      updateProgress(dt);
+      // Stuck failsafe: if the percentage has not moved for 20s while the run is
+      // meant to be advancing, jump straight to completion so the portfolio can
+      // never stay trapped behind the loading screen.
+      if (progress < 100 && !holdAt92) {
+        if (progress === lastSeenProgress) {
+          stuckSeconds += dt;
+          if (stuckSeconds >= 20) { progress = 100; stuckSeconds = 0; updateProgress(0.016); }
+        } else { stuckSeconds = 0; lastSeenProgress = progress; }
+      }
+    } catch (_) {
+      /* Progress bookkeeping itself failed — force the completion state once. */
+      try { progress = 100; btnEnter.classList.add('visible'); if (!autoLaunched) { autoLaunched = true; btnEnter.click(); } } catch (_) {}
     }
-
-    // 4. Update Progress Bar
-    updateProgress(dt);
-
-    // Smooth 3D Tilt Interpolation
-    if (!reducedMotion) {
-      currentTiltX += (targetTiltX - currentTiltX) * 0.08;
-      currentTiltY += (targetTiltY - currentTiltY) * 0.08;
-      holoTilt.style.transform = `rotateX(${currentTiltX}deg) rotateY(${currentTiltY}deg)`;
-    }
-
-    if (running) rafId = requestAnimationFrame(renderScene);
   }
 
   function updateProgress(dt) {
@@ -479,12 +532,15 @@
     if (running) return;
     running = true;
     lastTime = performance.now();
+    progressTime = lastTime;
+    if (!progressTimerId) progressTimerId = setInterval(progressTick, 50);
     rafId = requestAnimationFrame(renderScene);
   }
 
   function stopLoop() {
     running = false;
     cancelAnimationFrame(rafId);
+    if (progressTimerId) { clearInterval(progressTimerId); progressTimerId = 0; }
   }
 
   // Interactive Controls
@@ -556,4 +612,15 @@
   resizeCanvas();
   init3DObjects();
   showLoader();
+
+  // INTEGRATION (robustness): last-resort boot failsafe. If the loader is still
+  // covering the page after 30s without having completed (and the user is not
+  // intentionally holding at 92%), force completion so the portfolio always
+  // becomes reachable.
+  setTimeout(() => {
+    if (!autoLaunched && !holdAt92 && progress < 100 && document.body.classList.contains('loader-open')) {
+      progress = 100;
+      progressTick();
+    }
+  }, 30000);
 })();

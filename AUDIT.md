@@ -54,6 +54,37 @@ Fixes, all verified inside the same sandboxed iframe:
   scaled to match) with the nav bar padding raised so nothing clips; no link
   overlap at 601–820px, verified.
 
+## Loader unblockable + site script indestructible (root-cause pass for "no button works")
+
+The worst possible failure mode was structural: the loading screen's progress bar
+was driven by the same requestAnimationFrame loop as its decorative 3D canvas, and
+the canvas used `ctx.roundRect` (a recent browser API). On any browser where a
+drawing call throws, the loop died and the progress froze — leaving the loader
+overlay covering the page forever with **zero working buttons**. Hardened so that
+failure class cannot exist again:
+
+- **Progress is now driven by its own `setInterval` timer**, fully independent of
+  the decorative drawing loop; drawing failures can no longer stall the bar.
+- Every per-frame drawing call is wrapped in try/catch — the 3D scene is purely
+  decorative and may fail safely.
+- `ctx.roundRect` is feature-detected with a manual rounded-path fallback for
+  older browsers.
+- **Stuck failsafes:** if the percentage stops moving for 20s (and the user is not
+  intentionally holding at 92%) the run force-completes; a 30s boot failsafe does
+  the same if the loader is somehow still covering the page.
+- Regression test `loader.browser.cjs` Page D: with the drawing API throwing on
+  every frame (simulated old browser), the loader still completes, auto-launches
+  and reveals the full site.
+- The inline site script's feature blocks (year stamp, progressive reveal, nav
+  highlight, anchor backup, popup fallback, tel/mailto fallback, skill toggles)
+  are each isolated in try/catch; reveal failure falls back to showing all
+  content, and a global `error` listener reveals any still-hidden content — one
+  script error can never hide the site or kill every handler again.
+- HTML hardening: strict html5lib validation now passes; removed a duplicated
+  `hubBase` SVG gradient id (my emblem extraction left an unused copy) and made
+  the Google Fonts URL ampersands proper entities; the preservation test now
+  permanently asserts **no duplicate ids** in the document.
+
 ## Full working-status pass (tel:/mailto: in previews + emblem enlarge round 2)
 
 - **tel:/mailto: buttons** were the last dead controls in opaque-origin preview

@@ -16,7 +16,7 @@
   <title>Muhammad Dilawar | Web Developer &amp; Data Professional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root{color-scheme:dark;--bg:#080b14;--surface:rgba(17,23,37,.78);--line:rgba(255,255,255,.1);--text:#f4f6ff;--muted:#a9b2c7;--cyan:#4ce5ef;--purple:#a889ff;--pink:#ff70bd;--gold:#ffd76a;--green:#69f0ae;--max:1120px;--radius:22px}
@@ -339,10 +339,6 @@
                 <stop offset="0%" stop-color="#fbbf24" />
                 <stop offset="100%" stop-color="#b45309" />
               </linearGradient>
-              <linearGradient id="hubBase" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1e293b" />
-                <stop offset="100%" stop-color="#020617" />
-              </linearGradient>
             </defs>
 
             <!-- 3D Circuit Wires Connecting All 5 Tech Nodes to Central Core -->
@@ -541,35 +537,43 @@
   </main>
   <footer class="footer"><div class="wrap">© <span id="year"></span> Muhammad Dilawar · Vehari, Punjab, Pakistan</div></footer>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Robustness: every feature block below is isolated in its own try/catch so a
+    // single failure can never disable the rest of the page's interactivity.
+    try { const yearEl = document.getElementById('year'); if (yearEl) yearEl.textContent = new Date().getFullYear(); } catch (_) {}
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const touchDevice = window.matchMedia('(pointer: coarse)').matches;
 
     // Progressive reveal: content remains visible if observers are unavailable.
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-      const items = document.querySelectorAll('.section-head, .card, .project-note, .contact .button');
-      items.forEach((item, index) => { item.classList.add('js-reveal'); item.style.transitionDelay = `${(index % 4) * 55}ms`; });
-      const revealObserver = new IntersectionObserver((entries, observer) => entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-      }), { threshold: .12 });
-      items.forEach(item => revealObserver.observe(item));
+    try {
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const items = document.querySelectorAll('.section-head, .card, .project-note, .contact .button');
+        items.forEach((item, index) => { item.classList.add('js-reveal'); item.style.transitionDelay = `${(index % 4) * 55}ms`; });
+        const revealObserver = new IntersectionObserver((entries, observer) => entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        }), { threshold: .12 });
+        items.forEach(item => revealObserver.observe(item));
+      }
+    } catch (_) {
+      document.querySelectorAll('.js-reveal').forEach(el => el.classList.add('is-visible'));
     }
 
     // Keep the navigation highlight in sync with the section currently in view.
-    if ('IntersectionObserver' in window) {
-      const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
-      const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach(link => {
-            if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
+    try {
+      if ('IntersectionObserver' in window) {
+        const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+              if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
           });
-        });
-      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
-      document.querySelectorAll('header[id], main section[id]').forEach(section => sectionObserver.observe(section));
-    }
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        document.querySelectorAll('header[id], main section[id]').forEach(section => sectionObserver.observe(section));
+      }
+    } catch (_) { /* highlight is cosmetic only */ }
 
     function notifyFallback(value) {
       const note = document.createElement('div');
@@ -583,61 +587,75 @@
     // Belt-and-braces anchor scroll: the default anchor navigation keeps working,
     // this backup scrollIntoView guarantees the jump even where CSS smooth-scroll
     // or scroll padding is unavailable (embedded preview frames).
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', () => {
-        const target = document.getElementById(link.getAttribute('href').slice(1));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try {
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+          const target = document.getElementById(link.getAttribute('href').slice(1));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       });
-    });
+    } catch (_) { /* native anchor navigation still works */ }
 
     // Sandboxed preview frames (and strict popup blockers) refuse window.open for
     // target="_blank" links, leaving every project/contact button dead. Fallback:
     // if no popup could be opened, navigate the current frame to the same URL.
-    document.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = event.target instanceof Element ? event.target.closest('a[target="_blank"]') : null;
-      if (!link || !link.href) return;
-      event.preventDefault();
-      let popup = null;
-      try { popup = window.open(link.href, '_blank'); } catch (_) { popup = null; }
-      if (popup) { popup.opener = null; } // manual rel=noopener
-      else window.location.assign(link.href); // sandboxed frame / blocked popup
-    }, true);
+    try {
+      document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target instanceof Element ? event.target.closest('a[target="_blank"]') : null;
+        if (!link || !link.href) return;
+        event.preventDefault();
+        let popup = null;
+        try { popup = window.open(link.href, '_blank'); } catch (_) { popup = null; }
+        if (popup) { popup.opener = null; } // manual rel=noopener
+        else window.location.assign(link.href); // sandboxed frame / blocked popup
+      }, true);
+    } catch (_) { /* native target=_blank still works in normal browsers */ }
 
     // Sandboxed preview frames (opaque origin, e.g. embedded live previews) refuse
     // tel:/mailto: external navigations entirely, leaving those buttons dead there.
     // In that environment copy the value to the clipboard with a toast instead;
     // normal browsers keep the native phone/email behaviour.
-    if (self.origin === 'null') {
-      document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]').forEach(link => {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          const href = link.getAttribute('href');
-          const value = href.startsWith('tel:') ? href.slice(4) : decodeURIComponent(href.slice(7).split('?')[0]);
-          const label = href.startsWith('tel:') ? 'Phone number' : 'Email address';
-          if (window.portfolioCopyContact) window.portfolioCopyContact(value, `${label} (preview) —`);
-          else notifyFallback(value);
+    try {
+      if (self.origin === 'null') {
+        document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]').forEach(link => {
+          link.addEventListener('click', event => {
+            event.preventDefault();
+            const href = link.getAttribute('href');
+            const value = href.startsWith('tel:') ? href.slice(4) : decodeURIComponent(href.slice(7).split('?')[0]);
+            const label = href.startsWith('tel:') ? 'Phone number' : 'Email address';
+            if (window.portfolioCopyContact) window.portfolioCopyContact(value, `${label} (preview) —`);
+            else notifyFallback(value);
+          });
         });
-      });
-    }
+      }
+    } catch (_) { /* native tel:/mailto: still works in normal browsers */ }
 
     // Touch users can tap a skill card to toggle its floating badges.
-    document.querySelectorAll('.skill-card').forEach(card => {
-      const toggle = () => {
-        const open = card.classList.toggle('is-open');
-        card.setAttribute('aria-expanded', String(open));
-      };
-      card.addEventListener('click', event => {
-        if (touchDevice) { event.preventDefault(); toggle(); }
+    try {
+      document.querySelectorAll('.skill-card').forEach(card => {
+        const toggle = () => {
+          const open = card.classList.toggle('is-open');
+          card.setAttribute('aria-expanded', String(open));
+        };
+        card.addEventListener('click', event => {
+          if (touchDevice) { event.preventDefault(); toggle(); }
+        });
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
+          if (event.key === 'Escape') { card.classList.remove('is-open'); card.setAttribute('aria-expanded', 'false'); }
+        });
       });
-      card.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
-        if (event.key === 'Escape') { card.classList.remove('is-open'); card.setAttribute('aria-expanded', 'false'); }
+      document.addEventListener('click', event => {
+        if (!touchDevice || event.target.closest('.skill-card')) return;
+        document.querySelectorAll('.skill-card.is-open').forEach(card => { card.classList.remove('is-open'); card.setAttribute('aria-expanded', 'false'); });
       });
-    });
-    document.addEventListener('click', event => {
-      if (!touchDevice || event.target.closest('.skill-card')) return;
-      document.querySelectorAll('.skill-card.is-open').forEach(card => { card.classList.remove('is-open'); card.setAttribute('aria-expanded', 'false'); });
+    } catch (_) { /* skill popups stay hover-only if this fails */ }
+
+    // Global safety net: if ANY script error slips through anywhere, never leave
+    // the page's content hidden behind the reveal animation.
+    window.addEventListener('error', () => {
+      try { document.querySelectorAll('.js-reveal:not(.is-visible)').forEach(el => el.classList.add('is-visible')); } catch (_) {}
     });
 
     // Pointer, orbital, and canvas effects live in assets/motion.js (one shared animation loop).
